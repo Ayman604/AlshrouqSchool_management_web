@@ -57,12 +57,75 @@
     </div>
     <div class="about-copy"><span class="section-kicker">من نحن</span>
       <h2>مدرسة تُلهم أبناءها ليصبحوا قادة الغد</h2>
+      <h4>من أجل جيل متميز علميا...أخلاقيا....تقنيا</h4>
       <p>في مدارس الشروق نمنح أبناءنا أكثر من المعرفة؛ نبني شخصيات واثقة، فضولية، وقادرة على التفكير والإبداع ضمن بيئة
         آمنة تضع الطالب في قلب التجربة التعليمية.</p>
       <div class="mission-points">
         <div><i class="fa-solid fa-eye"></i><span><strong>رؤيتنا</strong>تعليم نوعي لمستقبل أفضل</span></div>
         <div><i class="fa-solid fa-compass"></i><span><strong>رسالتنا</strong>تعليم أصيل بأدوات عصرية</span></div>
       </div><a routerLink="/about" class="text-link">المزيد عن المدرسة <i class="fa-solid fa-arrow-left"></i></a>
+    </div>
+  </div>
+</section>
+<section class="news-section">
+  <div class="container">
+    <div class="section-heading">
+      <div><span class="section-kicker">نبض المدرسة</span>
+        <h2>آخر الأخبار والفعاليات</h2>
+      </div><a routerLink="/news" class="text-link">عرض جميع الأخبار <i class="fa-solid fa-arrow-left"></i></a>
+    </div>@if (newsLoading()) {<p class="mini-loading">جاري تحميل الأخبار...</p>} @else {<div class="news-grid">@for
+      (item of newsItems(); track item.id; let first = $first) {<article class="news-story" [class.featured]="first"><a
+          [routerLink]="['/news', item.id]"><img [src]="mediaUrl(item.mediaAttachments?.[0]?.filePath)" [alt]="item.title" loading="lazy"
+            (error)="onImageError($event)">
+          <div><span class="news-meta">أخبار المدرسة · {{ item.createdAtUtc | date: 'yyyy/MM/dd' }}</span>
+            <h3>{{ item.title }}</h3>
+            <p>نشارككم أحدث الأخبار والفعاليات واللحظات التعليمية الملهمة في مدارس الشروق.</p><b>اقرأ الخبر <i
+                class="fa-solid fa-arrow-left"></i></b>
+          </div>
+        </a></article>} @empty {<p class="mini-empty">لا توجد أخبار حالياً.</p>}</div>}
+  </div>
+</section>
+<section class="achievements">
+  <div class="container">
+    <div class="section-heading light">
+      <div><span class="section-kicker">إنجاز يستحق الاحتفاء</span>
+        <h2>طلابنا مصدر فخرنا</h2>
+      </div><a routerLink="/pride" class="text-link light-link">عرض جميع الإنجازات <i
+          class="fa-solid fa-arrow-left"></i></a>
+    </div>@if (prideLoading()) {<p class="loading-light">جاري تحميل الإنجازات...</p>} @else {<div
+      class="achievement-grid">@for (item of prideItems(); track item.id) {<a [routerLink]="['/pride', item.id]"
+        class="achievement-card"><img [src]="mediaUrl(item.imageUrl)" [alt]="item.title" loading="lazy"
+          (error)="onImageError($event)">
+        <div><span><i class="fa-solid fa-award"></i> إنجاز طلابي</span>
+          <h3>{{ item.title }}</h3>
+        </div>
+      </a>} @empty {<p class="loading-light">قريباً نشارككم أحدث إنجازات طلابنا.</p>}</div>}
+  </div>
+</section>
+<section class="why-section">
+  <div class="container why-layout">
+    <div class="why-copy"><span class="section-kicker">لماذا الشروق؟</span>
+      <h2>كل ما يحتاجه طالب اليوم ليزدهر غداً</h2>
+      <p>نوازن بين صلابة القيم ومتطلبات العصر لنمنح كل طالب مساحة ينمو فيها علمياً وإنسانياً.</p><a
+        routerLink="/contact" class="btn navy-btn">تواصل معنا</a>
+    </div>
+    <div class="why-features">
+      <div><i class="fa-solid fa-lightbulb"></i>
+        <h3>تعليم حديث</h3>
+        <p>أساليب تدريس تفاعلية ومناهج ملهمة.</p>
+      </div>
+      <div><i class="fa-solid fa-user-group"></i>
+        <h3>كوادر متميزة</h3>
+        <p>معلمون مؤهلون وشغوفون بالتعليم.</p>
+      </div>
+      <div><i class="fa-solid fa-shield-heart"></i>
+        <h3>بيئة آمنة</h3>
+        <p>رعاية واهتمام في كل تفاصيل اليوم الدراسي.</p>
+      </div>
+      <div><i class="fa-solid fa-rocket"></i>
+        <h3>أنشطة ثرية</h3>
+        <p>فرص متنوعة لاكتشاف المواهب.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -104,68 +167,9 @@
     </div>
   </div>
 </section>
-<section class="why-section">
-  <div class="container why-layout">
-    <div class="why-copy"><span class="section-kicker">لماذا الشروق؟</span>
-      <h2>كل ما يحتاجه طالب اليوم ليزدهر غداً</h2>
-      <p>نوازن بين صلابة القيم ومتطلبات العصر لنمنح كل طالب مساحة ينمو فيها علمياً وإنسانياً.</p><a
-        routerLink="/contact" class="btn navy-btn">تواصل معنا</a>
-    </div>
-    <div class="why-features">
-      <div><i class="fa-solid fa-lightbulb"></i>
-        <h3>تعليم حديث</h3>
-        <p>أساليب تدريس تفاعلية ومناهج ملهمة.</p>
-      </div>
-      <div><i class="fa-solid fa-user-group"></i>
-        <h3>كوادر متميزة</h3>
-        <p>معلمون مؤهلون وشغوفون بالتعليم.</p>
-      </div>
-      <div><i class="fa-solid fa-shield-heart"></i>
-        <h3>بيئة آمنة</h3>
-        <p>رعاية واهتمام في كل تفاصيل اليوم الدراسي.</p>
-      </div>
-      <div><i class="fa-solid fa-rocket"></i>
-        <h3>أنشطة ثرية</h3>
-        <p>فرص متنوعة لاكتشاف المواهب.</p>
-      </div>
-    </div>
-  </div>
-</section>
-<section class="achievements">
-  <div class="container">
-    <div class="section-heading light">
-      <div><span class="section-kicker">إنجاز يستحق الاحتفاء</span>
-        <h2>طلابنا مصدر فخرنا</h2>
-      </div><a routerLink="/pride" class="text-link light-link">عرض جميع الإنجازات <i
-          class="fa-solid fa-arrow-left"></i></a>
-    </div>@if (prideLoading()) {<p class="loading-light">جاري تحميل الإنجازات...</p>} @else {<div
-      class="achievement-grid">@for (item of prideItems(); track item.id) {<a [routerLink]="['/pride', item.id]"
-        class="achievement-card"><img [src]="mediaUrl(item.imageUrl)" [alt]="item.title" loading="lazy"
-          (error)="onImageError($event)">
-        <div><span><i class="fa-solid fa-award"></i> إنجاز طلابي</span>
-          <h3>{{ item.title }}</h3>
-        </div>
-      </a>} @empty {<p class="loading-light">قريباً نشارككم أحدث إنجازات طلابنا.</p>}</div>}
-  </div>
-</section>
-<section class="news-section">
-  <div class="container">
-    <div class="section-heading">
-      <div><span class="section-kicker">نبض المدرسة</span>
-        <h2>آخر الأخبار والفعاليات</h2>
-      </div><a routerLink="/news" class="text-link">عرض جميع الأخبار <i class="fa-solid fa-arrow-left"></i></a>
-    </div>@if (newsLoading()) {<p class="mini-loading">جاري تحميل الأخبار...</p>} @else {<div class="news-grid">@for
-      (item of newsItems(); track item.id; let first = $first) {<article class="news-story" [class.featured]="first"><a
-          [routerLink]="['/news', item.id]"><img [src]="mediaUrl(item.mediaAttachments?.[0]?.filePath)" [alt]="item.title" loading="lazy"
-            (error)="onImageError($event)">
-          <div><span class="news-meta">أخبار المدرسة · {{ item.createdAtUtc | date: 'yyyy/MM/dd' }}</span>
-            <h3>{{ item.title }}</h3>
-            <p>نشارككم أحدث الأخبار والفعاليات واللحظات التعليمية الملهمة في مدارس الشروق.</p><b>اقرأ الخبر <i
-                class="fa-solid fa-arrow-left"></i></b>
-          </div>
-        </a></article>} @empty {<p class="mini-empty">لا توجد أخبار حالياً.</p>}</div>}
-  </div>
-</section>
+
+
+
 <section class="enroll-cta">
   <div class="container">
     <div><span class="section-kicker">ابدأ من هنا</span>
