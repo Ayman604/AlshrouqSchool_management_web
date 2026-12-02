@@ -1,0 +1,1 @@
+@if(open()){<div class="shade"><section class="dialog admin-card"><h2>{{title()}}</h2><p>{{message()}}</p><button class="admin-btn admin-btn--danger" (click)="confirmed.emit();open.set(false)">تأكيد</button><button class="admin-btn" (click)="cancelled.emit();open.set(false)">إلغاء</button></section></div>}

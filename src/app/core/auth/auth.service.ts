@@ -1,0 +1,188 @@
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable, catchError, finalize, of, tap } from 'rxjs';
+
+import { environment } from '../../../environments/environment';
+import { AuthStateService } from './auth-state.service';
+import {
+  AuthenticationResponse,
+  ChangePasswordRequest,
+  DeleteAccountRequest,
+  ForgotPasswordRequest,
+  LoginRequest,
+  RegisterRequest,
+  ResetPasswordRequest,
+  VerifyEmailRequest,
+  VerifyOtpRequest,
+} from '../models/auth.models';
+import { User } from '../models/user.model';
+import { SKIP_GLOBAL_ERROR } from '../tokens/http-context.tokens';
+import { HttpContext } from '@angular/common/http';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class AuthService {
+  private readonly http = inject(HttpClient);
+  private readonly state = inject(AuthStateService);
+
+  private readonly baseUrl =
+    `${environment.apiUrl}/Authentication`;
+
+  private publicContext(skipGlobalError = false): HttpContext {
+    let context = new HttpContext();
+
+    if (skipGlobalError) {
+      context = context.set(SKIP_GLOBAL_ERROR, true);
+    }
+
+    return context;
+  }
+
+  login(request: LoginRequest): Observable<AuthenticationResponse> {
+    return this.http
+      .post<AuthenticationResponse>(
+        `${this.baseUrl}/login`,
+        request,
+      )
+      .pipe(
+        tap((response) => {
+          this.applyAuthResponse(response);
+        }),
+      );
+  }
+
+  register(
+    request: RegisterRequest,
+  ): Observable<AuthenticationResponse> {
+    return this.http
+      .post<AuthenticationResponse>(
+        `${this.baseUrl}/register`,
+        request,
+      )
+      .pipe(
+        tap((response) => {
+          this.applyAuthResponse(response);
+        }),
+      );
+  }
+
+  loadCurrentUser(): Observable<User | null> {
+    return this.http
+      .get<User>(`${this.baseUrl}/CurrentUser`, {
+        context: this.publicContext(true),
+      })
+      .pipe(
+        tap((user) => {
+          this.state.setUser(user);
+          this.state.markInitialized();
+        }),
+        catchError(() => {
+          this.state.clear();
+          this.state.markInitialized();
+          return of(null);
+        }),
+      );
+  }
+
+  logout(): Observable<void> {
+    return this.http
+      .post<void>(
+        `${this.baseUrl}/logout`,
+        {},
+        {
+          context: this.publicContext(true),
+        },
+      )
+      .pipe(
+        finalize(() => {
+          this.state.clear();
+        }),
+      );
+  }
+
+  forgotPassword(
+    request: ForgotPasswordRequest,
+  ): Observable<void> {
+    return this.http.post<void>(
+      `${this.baseUrl}/forgot-password`,
+      request,
+      {
+        context: this.publicContext(),
+      },
+    );
+  }
+
+  verifyResetOtp(
+    request: VerifyOtpRequest,
+  ): Observable<void> {
+    return this.http.post<void>(
+      `${this.baseUrl}/verify-reset-otp`,
+      request,
+      {
+        context: this.publicContext(),
+      },
+    );
+  }
+
+  resetPassword(
+    request: ResetPasswordRequest,
+  ): Observable<void> {
+    return this.http.post<void>(
+      `${this.baseUrl}/reset-password`,
+      request,
+      {
+        context: this.publicContext(),
+      },
+    );
+  }
+
+  changePassword(
+    request: ChangePasswordRequest,
+  ): Observable<void> {
+    return this.http.put<void>(
+      `${this.baseUrl}/change-password`,
+      request,
+    );
+  }
+
+  deleteAccount(
+    request: DeleteAccountRequest,
+  ): Observable<void> {
+    return this.http.delete<void>(
+      `${this.baseUrl}/delete-account`,
+      {
+        body: request,
+      },
+    );
+  }
+
+  verifyEmail(
+    request: VerifyEmailRequest,
+  ): Observable<void> {
+    return this.http.post<void>(
+      `${this.baseUrl}/verify-email`,
+      request,
+      {
+        context: this.publicContext(),
+      },
+    );
+  }
+
+  clearLocalState(): void {
+    this.state.clear();
+  }
+
+  private applyAuthResponse(
+    response: AuthenticationResponse,
+  ): void {
+    const user: User = {
+      nationalID: response.nationalID,
+      displayName: response.displayName,
+      roles: response.roles ?? [],
+    };
+
+    this.state.setUser(user);
+    this.state.markInitialized();
+  }
+}

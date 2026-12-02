@@ -1,0 +1,1 @@
+<h1>إنجازاتنا</h1><a class="admin-btn admin-btn--primary" routerLink="/admin/our-pride/new">إضافة إنجاز</a><div class="admin-card">@for(item of items();track item.id){<p>{{item.title}} — {{item.isPublished?'منشور':'مسودة'}}</p>}@empty{<p>لا توجد إنجازات</p>}</div>

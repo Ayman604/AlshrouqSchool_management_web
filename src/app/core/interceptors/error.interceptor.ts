@@ -1,0 +1,87 @@
+import {
+  HttpErrorResponse,
+  HttpInterceptorFn,
+} from '@angular/common/http';
+import { inject } from '@angular/core';
+import { Router } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
+import { catchError, throwError } from 'rxjs';
+
+import { AuthStateService } from '../auth/auth-state.service';
+import { SKIP_GLOBAL_ERROR } from '../tokens/http-context.tokens';
+
+// export const errorInterceptor: HttpInterceptorFn = (request, next) => {
+//   const toastr = inject(ToastrService);
+//   const router = inject(Router);
+//   const authState = inject(AuthStateService);
+
+//   return next(request).pipe(
+//     catchError((error: HttpErrorResponse) => {
+//       if (error.status === 401) {
+//         authState.clear();
+
+//         if (!request.url.includes('/CurrentUser')) {
+//           void router.navigate(['/login']);
+//         }
+//       }
+
+//       if (
+//         error.status === 403 &&
+//         !request.context.get(SKIP_GLOBAL_ERROR)
+//       ) {
+//         void router.navigate(['/unauthorized']);
+//       }
+
+//       if (
+//         error.status !== 401 &&
+//         error.status !== 403 &&
+//         !request.context.get(SKIP_GLOBAL_ERROR)
+//       ) {
+//         const message =
+//           error.error?.message ??
+//           'حدث خطأ غير متوقع.';
+
+//         toastr.error(message);
+//       }
+
+//       return throwError(() => error);
+//     }),
+//   );
+// };
+
+export const errorInterceptor: HttpInterceptorFn = (request, next) => {
+  const toastr = inject(ToastrService);
+  const router = inject(Router);
+  const authState = inject(AuthStateService);
+
+  return next(request).pipe(
+    catchError((error: HttpErrorResponse) => {
+      const isCurrentUserRequest =
+        request.url.includes('/Authentication/CurrentUser');
+
+      if (error.status === 401) {
+        authState.clear();
+
+        if (!isCurrentUserRequest) {
+          void router.navigate(['/login']);
+        }
+
+        return throwError(() => error);
+      }
+
+      if (error.status === 403) {
+        toastr.error('ليس لديك صلاحية لتنفيذ هذه العملية.');
+        return throwError(() => error);
+      }
+
+      if (!request.context.get(SKIP_GLOBAL_ERROR)) {
+        toastr.error(
+          error.error?.message ??
+            'حدث خطأ غير متوقع.',
+        );
+      }
+
+      return throwError(() => error);
+    }),
+  );
+};

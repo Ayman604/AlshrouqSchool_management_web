@@ -15,17 +15,17 @@ export class AuthService {
   readonly currentUser$ = this.userSubject.asObservable();
   get currentUser(): AuthUser | null { return this.userSubject.value; }
 
-  login(request: LoginRequest): Observable<AuthUser> {
-    // Replace the mock block with the HTTP call when the backend is connected.
-    // The server must validate the password and compare actualRole to requestedRole.
-    const response$ = environment.production
-      ? this.http.post<LoginResponse>(`${environment.apiUrl}/auth/login`, request)
-      : of({ user: { id: 'admin-demo', name: 'مدير المدرسة', email: request.email, role: request.requestedRole } }).pipe(delay(700));
-    return response$.pipe(map(response => {
-      if (response.user.role !== request.requestedRole) throw new Error('ROLE_MISMATCH');
-      return response.user;
-    }), tap(user => this.setUser(user)));
-  }
+  // login(request: LoginRequest): Observable<AuthUser> {
+  //   // Replace the mock block with the HTTP call when the backend is connected.
+  //   // The server must validate the password and compare actualRole to requestedRole.
+  //   const response$ = environment.production
+  //     ? this.http.post<LoginResponse>(`${environment.apiUrl}/auth/login`, request)
+  //     : of({ user: { id: 'admin-demo', name: 'مدير المدرسة', email: request.email, role: request.requestedRole } }).pipe(delay(700));
+  //   return response$.pipe(map(response => {
+  //     if (response.user.role !== request.requestedRole) throw new Error('ROLE_MISMATCH');
+  //     return response.user;
+  //   }), tap(user => this.setUser(user)));
+  // }
 
   forgotPassword(email: string, requestedRole: UserRole): Observable<void> {
     return environment.production ? this.http.post<void>(`${environment.apiUrl}/auth/forgot-password`, { email, requestedRole }) : of(void 0).pipe(delay(700));
@@ -34,7 +34,5 @@ export class AuthService {
     return environment.production ? this.http.post<void>(`${environment.apiUrl}/auth/reset-password`, { token, password }) : of(void 0).pipe(delay(700));
   }
   isAdmin(): boolean { return this.currentUser?.role === 'ADMIN'; }
-  logout(): void { localStorage.removeItem('alshoruq_current_user'); this.userSubject.next(null); }
-  private setUser(user: AuthUser): void { localStorage.setItem('alshoruq_current_user', JSON.stringify(user)); this.userSubject.next(user); }
   private readStoredUser(): AuthUser | null { try { return JSON.parse(localStorage.getItem('alshoruq_current_user') ?? 'null'); } catch { return null; } }
 }

@@ -1,0 +1,1 @@
+<h1>الوسائط</h1><a class="admin-btn admin-btn--primary" href="/admin/gallery">إضافة وسائط</a><div class="media-grid">@for(item of items();track item.id){<article class="admin-card"><img [src]="item.filePath" [alt]="item.altText"><b>{{item.fileName}}</b><span class="admin-badge">{{item.type}}</span></article>}@empty{<p>لا توجد وسائط</p>}</div>

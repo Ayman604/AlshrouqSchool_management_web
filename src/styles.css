@@ -1,4 +1,5 @@
 @import 'bootstrap/dist/css/bootstrap.rtl.min.css';
+@import './app/features/admin/styles/admin-theme.css';
 
 :root {
   --navy: #0A286B;

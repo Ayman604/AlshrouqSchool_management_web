@@ -1,0 +1,1 @@
+import { Component } from '@angular/core'; @Component({selector:'app-pride-form',standalone:true,templateUrl:'./our-pride-form.component.html',styleUrl:'./our-pride-form.component.css'}) export class OurPrideFormComponent{}

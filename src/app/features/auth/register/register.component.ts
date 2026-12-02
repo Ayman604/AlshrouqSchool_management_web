@@ -1,0 +1,9 @@
+import { Component, inject, signal } from '@angular/core';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
+import { AuthService } from '../../../core/auth/auth.service';
+import { SessionTempService, TEMP_KEYS, TEMP_TTL } from '../../../core/services/session-temp.service';
+import { passwordMatchValidator } from '../../../shared/validators/password-match.validator';
+@Component({ selector: 'app-register', standalone: true, imports: [ReactiveFormsModule], templateUrl: './register.component.html', styleUrl: './register.component.css' })
+export class RegisterComponent { private readonly fb=inject(NonNullableFormBuilder); private readonly auth=inject(AuthService); private readonly temp=inject(SessionTempService); private readonly router=inject(Router); private readonly toastr=inject(ToastrService); readonly loading=signal(false); readonly form=this.fb.group({nationalID:['',[Validators.required,Validators.pattern(/^[12]\d{9}$/)]],displayName:['',[Validators.required,Validators.minLength(3)]],email:['',[Validators.required,Validators.email]],userName:['',[Validators.required,Validators.minLength(3)]],phoneNumber:['',[Validators.required,Validators.pattern(/^01[0-9]{9}$/)]],password:['',[Validators.required,Validators.minLength(8)]],confirmPassword:['',[Validators.required]]},{validators:passwordMatchValidator('password','confirmPassword')}); submit():void{if(this.form.invalid){this.form.markAllAsTouched();return;}this.loading.set(true);const data=this.form.getRawValue();this.auth.register(data).subscribe({next:()=>{this.temp.set(TEMP_KEYS.pendingVerificationEmail,data.email,TEMP_TTL.verification);void this.router.navigate(['/verify-email'],{queryParams:{email:data.email}});},error:()=>this.toastr.error('تعذر إنشاء الحساب.'),complete:()=>this.loading.set(false)});}}

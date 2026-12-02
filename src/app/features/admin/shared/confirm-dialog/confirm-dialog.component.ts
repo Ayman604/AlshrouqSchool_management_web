@@ -1,0 +1,2 @@
+import { Component, input, model, output } from '@angular/core';
+@Component({selector:'app-confirm-dialog',standalone:true,templateUrl:'./confirm-dialog.component.html',styleUrl:'./confirm-dialog.component.css'}) export class ConfirmDialogComponent { readonly open=model(false); readonly title=input('تأكيد العملية'); readonly message=input('هل أنت متأكد؟'); readonly confirmed=output<void>(); readonly cancelled=output<void>(); }

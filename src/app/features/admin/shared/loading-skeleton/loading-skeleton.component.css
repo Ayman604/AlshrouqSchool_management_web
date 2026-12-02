@@ -1,0 +1,1 @@
+.skeleton{height:120px;border-radius:12px;background:linear-gradient(90deg,#e5e7eb,#f8fafc,#e5e7eb);background-size:200% 100%;animation:shine 1.2s infinite}.table{height:240px}.form{height:360px}.gallery{height:300px}@keyframes shine{to{background-position:-200% 0}}

@@ -1,11 +1,90 @@
-import { Component, inject } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
-import { AuthService } from '../../services/auth.service';
-@Component({ selector: 'app-admin-login', imports: [ReactiveFormsModule, RouterLink], templateUrl: './admin-login.component.html', styleUrl: './admin-auth.css' })
+import { Component, inject, signal } from '@angular/core';
+import {
+  NonNullableFormBuilder,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import {
+  ActivatedRoute,
+  Router,
+  RouterLink,
+} from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
+
+import { AuthService } from '../../core/auth/auth.service';
+import { AuthStateService } from '../../core/auth/auth-state.service';
+
+@Component({
+  selector: 'app-admin-login',
+  standalone: true,
+  imports: [ReactiveFormsModule, RouterLink],
+  templateUrl: './admin-login.component.html',
+  styleUrl: './admin-auth.css',
+})
 export class AdminLoginComponent {
-  private readonly fb = inject(FormBuilder); private readonly auth = inject(AuthService); private readonly router = inject(Router);
-  readonly form = this.fb.nonNullable.group({ email: ['', [Validators.required, Validators.email]], password: ['', Validators.required], remember: [false] });
-  submitted=false; loading=false; showPassword=false; error='';
-  login(): void { this.submitted=true; this.error=''; if(this.form.invalid || this.loading) return; this.loading=true; const {email,password}=this.form.getRawValue(); this.auth.login({email,password,requestedRole:'ADMIN'}).subscribe({ next:()=>this.router.navigateByUrl('/admin/dashboard'), error:()=>{this.error='بيانات الدخول لا تسمح بالدخول من بوابة الإدارة.';this.loading=false;} }); }
+  private readonly fb = inject(NonNullableFormBuilder);
+  private readonly auth = inject(AuthService);
+  private readonly state = inject(AuthStateService);
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
+  private readonly toastr = inject(ToastrService);
+
+  readonly loading = signal(false);
+
+  readonly form = this.fb.group({
+    nationalID: [
+      '',
+      [
+        Validators.required,
+        Validators.pattern(/^[12]\d{9}$/),
+      ],
+    ],
+    password: [
+      '',
+      [
+        Validators.required,
+        Validators.minLength(8),
+      ],
+    ],
+  });
+
+  login(): void {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+
+    this.loading.set(true);
+
+    this.auth.login(this.form.getRawValue()).subscribe({
+      next: () => {
+        if (!this.state.isSuperAdmin()) {
+          this.toastr.warning(
+            'ليس لديك صلاحية الوصول إلى لوحة الإدارة.',
+          );
+
+          this.auth.logout().subscribe({
+            complete: () => this.loading.set(false),
+          });
+
+          return;
+        }
+
+        const returnUrl =
+          this.route.snapshot.queryParamMap.get(
+            'returnUrl',
+          ) ?? '/admin/dashboard';
+
+        this.loading.set(false);
+        void this.router.navigateByUrl(returnUrl);
+      },
+
+      error: () => {
+        this.loading.set(false);
+        this.toastr.error(
+          'رقم الهوية أو كلمة المرور غير صحيحة.',
+        );
+      },
+    });
+  }
 }

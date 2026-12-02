@@ -1,0 +1,1 @@
+import { Component } from '@angular/core'; @Component({selector:'app-gallery-create',standalone:true,templateUrl:'./gallery-create.component.html',styleUrl:'./gallery-create.component.css'}) export class GalleryCreateComponent{}
