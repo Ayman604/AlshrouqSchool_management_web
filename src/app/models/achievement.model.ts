@@ -1,4 +1,4 @@
-/** List item — proposed: GET {apiUrl}/achievements (paginated). */
+/** Home view model mapped from GET {apiUrl}/OurPride. */
 export interface StudentAchievementListItem {
   id: number;
   studentName: string;
@@ -9,7 +9,7 @@ export interface StudentAchievementListItem {
   imageUrl?: string | null;
 }
 
-/** Detail — proposed: GET {apiUrl}/achievements/{id}. */
+/** Detail view model mapped from GET {apiUrl}/OurPride/{id}. */
 export interface StudentAchievementDetail extends StudentAchievementListItem {
   description: string;
 }
