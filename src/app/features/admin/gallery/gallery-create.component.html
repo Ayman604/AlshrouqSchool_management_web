@@ -1,1 +1,6 @@
-<div class="admin-card"><h1>إضافة وسائط</h1><p>اختر ملفًا من صفحة الوسائط لإضافته.</p></div>
+<form class="admin-card content-form" [formGroup]="form" (ngSubmit)="save()">
+  <h1>إضافة وسائط</h1>
+  <label>الوصف البديل<input class="admin-input" formControlName="altText"></label>
+  <label>الملف<input class="admin-input" type="file" accept="image/*,video/*" (change)="onFileSelected($event)"></label>
+  <button class="admin-btn admin-btn--primary" [disabled]="loading()">{{ loading() ? 'جارٍ الرفع...' : 'رفع' }}</button>
+</form>

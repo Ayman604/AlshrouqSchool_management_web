@@ -1,33 +1,12 @@
-// import { Component } from '@angular/core';
-// import { FormsModule } from '@angular/forms';
-
-// @Component({
-//   selector: 'app-footer',
-//   imports: [FormsModule],
-//   templateUrl: './footer.component.html',
-//   styleUrl: './footer.component.css'
-// })
-// export class FooterComponent {
-//   email = '';
-
-//   onSubscribe(event: Event): void {
-//     event.preventDefault();
-//     if (this.email) {
-//       alert('<i class="fa-solid fa-check-circle"></i> تم الاشتراك بنجاح! شكراً لانضمامك.');
-//       this.email = '';
-//     }
-//   }
-// }
-
-
-
-/*
-القديم 
-*/
-
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
+
+export interface SocialLink {
+  icon: 'facebook' | 'twitter-x' | 'instagram' | 'snapchat' | 'tiktok' | 'whatsapp' | 'email' | 'youtube';
+  url: string;
+  label: string;
+}
 
 @Component({
   selector: 'app-footer',
@@ -38,17 +17,21 @@ import { RouterModule } from '@angular/router';
 })
 export class FooterComponent {
   currentYear = new Date().getFullYear();
+  qrCodeSrc = '/images/icons/qrcode.png';
+  isQrPreviewOpen = false;
 
-  socialLinks = [
-    { icon: 'facebook', url: 'https://facebook.com', label: 'فيسبوك' },
-    { icon: 'youtube', url: 'https://youtube.com', label: 'يوتيوب' },
-    { icon: 'instagram', url: 'https://instagram.com', label: 'انستغرام' },
-    { icon: 'twitter-x', url: 'https://x.com', label: 'إكس' },
-    { icon: 'snapchat', url: 'https://snapchat.com', label: 'سناب شات' },
+  socialLinks: SocialLink[] = [
+    { icon: 'facebook',  url: 'https://www.facebook.com/alshoroqschool',          label: 'فيسبوك' },
+    { icon: 'twitter-x', url: 'https://x.com/alshoruqedu',                        label: 'إكس' },
+    { icon: 'instagram', url: 'https://www.instagram.com/alshrooqedu',            label: 'انستغرام' },
+    { icon: 'snapchat',  url: 'https://www.snapchat.com/@alshrooqedu',            label: 'سناب شات' },
+    { icon: 'tiktok',    url: 'https://www.tiktok.com/@alshrooqedu',              label: 'تيك توك' },
+    { icon: 'whatsapp',  url: 'https://api.whatsapp.com/send?phone=966557000532', label: 'واتساب' },
+    { icon: 'email',     url: 'mailto:alshoruqedu@gmail.com',                     label: 'البريد الإلكتروني' },
   ];
 
   contactInfo = [
-    { icon: 'location', text: 'العنوان: المملكة العربية السعودية' },
+    { icon: 'location', text: 'العنوان: دحضة ، نجران ، المملكة العربية السعودية' },
     { icon: 'phone', text: '+966 548 437 888' },
     { icon: 'email', text: 'alshoruqedu@gmail.com' },
   ];
@@ -68,4 +51,8 @@ export class FooterComponent {
     { label: 'معرض الصور', url: '/gallery' },
     { label: 'اتصل بنا', url: '/contact' },
   ];
+
+  toggleQrPreview(state?: boolean): void {
+    this.isQrPreviewOpen = state !== undefined ? state : !this.isQrPreviewOpen;
+  }
 }

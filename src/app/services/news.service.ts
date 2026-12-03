@@ -13,20 +13,7 @@ export interface NewsQuery extends PaginationParams {
   sortBy?: NewsSortField;
   sortDirection?: SortDirection;
 }
-// export interface NewsQuery extends PaginationParams {
-//   category?: string;
-//   contentType?: 'News' | 'Event';
-// }
 
-/**
- * Backend contract (ASP.NET Core):
- * - GET {apiUrl}/news?pageNumber=&pageSize=&category=&contentType=
- *   → PaginatedResponse<NewsListItem>
- * - GET {apiUrl}/news/{id} → NewsDetail
- *
- * The list endpoint extends the existing `/news` route referenced in this project;
- * pagination query parameters must be supported by the API.
- */
 @Injectable({ providedIn: 'root' })
 export class NewsService {
   private readonly http = inject(HttpClient);

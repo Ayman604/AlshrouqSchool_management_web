@@ -71,9 +71,9 @@ export class GalleryComponent {
         this.loadPage();
   }
 
-  // mediaUrl(path: string | null | undefined): string {
-  //   return resolveMediaUrl(path, this.apiBaseUrl);
-  // }
+  mediaUrl(path: string | null | undefined): string {
+    return resolveMediaUrl(path, this.apiBaseUrl);
+  }
 
   // thumbnailUrl(item: GalleryMedia): string {
   //   return resolveMediaUrl(item.thumbnailUrl ?? item.url, this.apiBaseUrl);

@@ -17,22 +17,33 @@
         {{ pride.updatedAtUtc | date: 'fullDate' : '' : 'ar' }}
       </time>
 
-      <div class="detail-media">
-        @for (
-          media of pride.mediaAttachments;
-          track media.mediaId
-        ) {
-          <img
-            [src]="mediaUrl(media.filePath)"
-            [alt]="media.altText || pride.title"
-            (error)="onImageError($event)"
-          />
-        }
-      </div>
+      @if (pride.mediaAttachments?.length) {
+  <div class="detail-media">
+    @for (
+      media of pride.mediaAttachments;
+      track media.mediaId
+    ) {
+      <img
+        [src]="mediaUrl(media.filePath)"
+        [alt]="media.altText || pride.title"
+        loading="lazy"
+        class="detail-image"
+        (error)="onImageError($event)"
+      />
+    }
+  </div>
+}
 
-      <div class="detail-content">
-        {{ cleanContent(pride.content, pride.title) }}
-      </div>
+      @if (pride.content?.trim()) {
+  <div
+    class="detail-content"
+    [innerHTML]="cleanContent(pride.content, pride.title)"
+  ></div>
+} @else {
+  <p class="detail-content">
+    لا توجد تفاصيل لهذا الإنجاز.
+  </p>
+}
     </div>
   </article>
 }

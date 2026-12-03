@@ -60,14 +60,27 @@ export const errorInterceptor: HttpInterceptorFn = (request, next) => {
         request.url.includes('/Authentication/CurrentUser');
 
       if (error.status === 401) {
-        authState.clear();
+  const isCurrentUserRequest =
+    request.url.includes('/Authentication/CurrentUser');
 
-        if (!isCurrentUserRequest) {
-          void router.navigate(['/login']);
-        }
+  const isAdminApiRequest =
+    request.url.includes('/News/admin') ||
+    request.url.includes('/OurPride/admin') ||
+    request.url.includes('/Gallery/admin') ||
+    request.url.includes('/Media/');
 
-        return throwError(() => error);
-      }
+  authState.clear();
+
+  if (!isCurrentUserRequest) {
+    void router.navigateByUrl(
+      isAdminApiRequest
+        ? '/admin/login'
+        : '/login',
+    );
+  }
+
+  return throwError(() => error);
+}
 
       if (error.status === 403) {
         toastr.error('ليس لديك صلاحية لتنفيذ هذه العملية.');

@@ -4,9 +4,9 @@ import { RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { catchError, of } from 'rxjs';
 import { NewsService } from '../../services/news.service';
-import { AchievementService } from '../../services/achievement.service';
+import { PrideService } from '../../services/pride.service';
 import { NewsListItem } from '../../models/news.model';
-import { StudentAchievementListItem } from '../../models/achievement.model';
+import { PrideListItem } from '../../models/pride.model';
 import { environment } from '../../../environments/environment';
 import { placeholderImageUrl, resolveMediaUrl } from '../../core/utils/media-url.util';
 
@@ -36,7 +36,7 @@ interface QuickLink {
 })
 export class HomeComponent implements OnInit, OnDestroy {
   private readonly newsService = inject(NewsService);
-  private readonly achievementService = inject(AchievementService);
+  private readonly prideService = inject(PrideService);
   private readonly destroyRef = inject(DestroyRef);
   private slideInterval?: ReturnType<typeof setInterval>;
 
@@ -77,7 +77,7 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   newsItems = signal<NewsListItem[]>([]);
   newsLoading = signal(true);
-  prideItems = signal<StudentAchievementListItem[]>([]);
+  prideItems = signal<PrideListItem[]>([]);
   prideLoading = signal(true);
 
   readonly apiBaseUrl = environment.apiUrl;
@@ -94,7 +94,7 @@ export class HomeComponent implements OnInit, OnDestroy {
         this.newsLoading.set(false);
       });
 
-    this.achievementService
+    this.prideService
       .getPage({ pageIndex: 1, pageSize: 4 })
       .pipe(
         catchError(() => of({ items: [] })),

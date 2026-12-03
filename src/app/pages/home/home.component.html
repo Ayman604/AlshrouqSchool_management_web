@@ -4,7 +4,7 @@
     [style.background-image]="'url(' + slide.image + ')'">
     <div class="hero-overlay"></div>
     <div class="container hero-content"><span class="eyebrow"><i class="fa-solid fa-sparkles"></i> مدارس الشروق
-        النموذجية الحديثة</span>
+        النموذجية التعليمية</span>
       <h1>{{ i === 0 ? 'نبني العلم...' : slide.title }} <em>{{ i === 0 ? 'ونصنع المستقبل' : '' }}</em></h1>
       <p>{{ i === 0 ? 'بيئة تعليمية متكاملة تجمع بين التميز الأكاديمي، والقيم، والإبداع لبناء جيل يواكب المستقبل.' :
         slide.subtitle }}</p>
@@ -38,7 +38,7 @@
       <div><b>+<span>1,200</span></b>
         <p>طالب وطالبة</p>
       </div>
-      <div><b>+<span>95</span></b>
+      <div><b>+<span>120</span></b>
         <p>معلماً ومعلمة</p>
       </div>
       <div><b><span>18</span></b>
@@ -52,7 +52,13 @@
 </section>
 <section class="about-premium">
   <div class="container about-layout">
-    <div class="about-photo"><img src="/images/hero/hero_1.webp" alt="بيئة تعليمية في مدارس الشروق" loading="lazy">
+    <div class="about-photo">
+      <!-- <img src="" alt="بيئة تعليمية في مدارس الشروق" loading="lazy"> -->
+      <video autoplay muted loop controls width="640" height="360">
+        <source src="videos/ShrouqAlmarefah.mp4" type="video/mp4" />
+        <source src="videos/ShrouqAlmarefah.webm" type="video/webm" />
+        المتصفح الخاص بك لا يدعم تشغيل الفيديو.
+      </video>
       <div class="about-seal"><i class="fa-solid fa-graduation-cap"></i><span>تعليم يصنع<br>الفرق</span></div>
     </div>
     <div class="about-copy"><span class="section-kicker">من نحن</span>
@@ -75,8 +81,8 @@
       </div><a routerLink="/news" class="text-link">عرض جميع الأخبار <i class="fa-solid fa-arrow-left"></i></a>
     </div>@if (newsLoading()) {<p class="mini-loading">جاري تحميل الأخبار...</p>} @else {<div class="news-grid">@for
       (item of newsItems(); track item.id; let first = $first) {<article class="news-story" [class.featured]="first"><a
-          [routerLink]="['/news', item.id]"><img [src]="mediaUrl(item.mediaAttachments?.[0]?.filePath)" [alt]="item.title" loading="lazy"
-            (error)="onImageError($event)">
+          [routerLink]="['/news', item.id]"><img [src]="mediaUrl(item.mediaAttachments?.[0]?.filePath)"
+            [alt]="item.title" loading="lazy" (error)="onImageError($event)">
           <div><span class="news-meta">أخبار المدرسة · {{ item.createdAtUtc | date: 'yyyy/MM/dd' }}</span>
             <h3>{{ item.title }}</h3>
             <p>نشارككم أحدث الأخبار والفعاليات واللحظات التعليمية الملهمة في مدارس الشروق.</p><b>اقرأ الخبر <i
@@ -94,8 +100,8 @@
           class="fa-solid fa-arrow-left"></i></a>
     </div>@if (prideLoading()) {<p class="loading-light">جاري تحميل الإنجازات...</p>} @else {<div
       class="achievement-grid">@for (item of prideItems(); track item.id) {<a [routerLink]="['/pride', item.id]"
-        class="achievement-card"><img [src]="mediaUrl(item.imageUrl)" [alt]="item.title" loading="lazy"
-          (error)="onImageError($event)">
+        class="achievement-card"><img [src]="mediaUrl(item.mediaAttachments?.[0]?.filePath)" [alt]="item.title"
+          loading="lazy" (error)="onImageError($event)">
         <div><span><i class="fa-solid fa-award"></i> إنجاز طلابي</span>
           <h3>{{ item.title }}</h3>
         </div>

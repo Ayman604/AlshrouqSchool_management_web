@@ -311,7 +311,7 @@
 .stage-card img {
   height: 180px;
   width: 100%;
-  object-fit: contain;
+  object-fit: cover;
 }
 .stage-card > div {
   padding: 1.15rem;

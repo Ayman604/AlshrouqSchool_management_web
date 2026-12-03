@@ -24,7 +24,7 @@
               <span class="media-type-badge"><i class="fa-solid fa-play"></i> فيديو</span>
             }
             <img
-              [src]="item.filePath"
+              [src]="mediaUrl(item.filePath)"
               [alt]="item.altText"
               loading="lazy"
               (error)="onImageError($event)"
@@ -56,10 +56,10 @@
       </button>
       <h2>{{ active.fileName }}</h2>
       @if (active.type === 2) {
-        <video controls [src]="active.filePath" class="lightbox-media"></video>
+        <video controls [src]="mediaUrl(active.filePath)" class="lightbox-media"></video>
       } @else {
         <img
-          [src]="active.filePath"
+          [src]="mediaUrl(active.filePath)"
           [alt]="active.altText"
           class="lightbox-media"
           (error)="onImageError($event)"

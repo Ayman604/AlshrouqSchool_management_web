@@ -58,33 +58,3 @@ export const appConfig: ApplicationConfig = {
     },
   ],
 };
-
-
-// export const appConfig: ApplicationConfig = {
-//   providers: [
-//     provideBrowserGlobalErrorListeners(),
-
-//     provideRouter(
-//       routes,
-//       withInMemoryScrolling({
-//         scrollPositionRestoration: 'top',
-//       }),
-//     ),
-
-//     provideAnimations(),
-
-//     provideToastr({
-//       timeOut: 4000,
-//       positionClass: 'toast-top-left',
-//       preventDuplicates: true,
-//       closeButton: true,
-//     }),
-
-//     provideHttpClient(
-//       withInterceptors([
-//         credentialsInterceptor,
-//         errorInterceptor,
-//       ]),
-//     ),
-//   ],
-// };

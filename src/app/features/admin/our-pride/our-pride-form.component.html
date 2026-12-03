@@ -1,1 +1,9 @@
-<div class="admin-card"><h1>نموذج الإنجاز</h1><p>سيتم إدخال المحتوى والوسائط هنا.</p></div>
+<form class="admin-card content-form" [formGroup]="form" (ngSubmit)="save()">
+  <h1>{{ editingId ? 'تعديل الإنجاز' : 'إنشاء إنجاز' }}</h1>
+  <label>العنوان<input class="admin-input" formControlName="title"></label>
+  <label>التفاصيل<textarea class="admin-input" rows="10" formControlName="content"></textarea></label>
+  <label>الوصف البديل للصورة<input class="admin-input" formControlName="altText"></label>
+  <label>الصورة<input class="admin-input" type="file" accept="image/*,video/*" (change)="onFileSelected($event)"></label>
+  <label><input type="checkbox" formControlName="isPublished"> منشور</label>
+  <button class="admin-btn admin-btn--primary" [disabled]="loading()">{{ loading() ? 'جارٍ الحفظ...' : 'حفظ' }}</button>
+</form>

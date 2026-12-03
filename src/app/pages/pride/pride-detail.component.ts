@@ -17,7 +17,8 @@ import { DatePipe } from '@angular/common';
 })
 export class PrideDetailComponent {
   private readonly route = inject(ActivatedRoute);
-private readonly prideService = inject(PrideService);  private readonly destroyRef = inject(DestroyRef);
+  private readonly prideService = inject(PrideService);  
+  private readonly destroyRef = inject(DestroyRef);
 
   readonly item = signal<NewsDetail | null>(null);
   readonly loading = signal(true);
@@ -64,7 +65,7 @@ cleanContent(
   }
 
   cleaned = cleaned.replace(/^محتوى الإنجاز:\s*/i, '');
-  cleaned = cleaned.replace(/^محتوى الخبر:\s*/i, '');
+  // cleaned = cleaned.replace(/^محتوى الخبر:\s*/i, '');
 
   return cleaned.trim();
 }
