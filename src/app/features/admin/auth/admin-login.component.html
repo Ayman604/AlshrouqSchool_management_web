@@ -1,1 +1,7 @@
-<section class="login admin-card"><h1>لوحة الإدارة</h1><form [formGroup]="form" (ngSubmit)="submit()"><label>رقم الهوية<input class="admin-input" formControlName="nationalID"></label><label>كلمة المرور<input class="admin-input" type="password" formControlName="password"></label><button class="admin-btn admin-btn--primary" [disabled]="loading()">دخول</button></form></section>
+<section class="login admin-card">
+    <h1>لوحة الإدارة</h1>
+    <form [formGroup]="form" (ngSubmit)="submit()"><label>رقم الهوية<input class="admin-input"
+                formControlName="nationalID"></label><label>كلمة المرور<input class="admin-input" type="password"
+                formControlName="password"></label><button class="admin-btn admin-btn--primary"
+            [disabled]="loading()">دخول</button></form>
+</section>

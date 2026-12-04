@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject , ViewChild, ElementRef } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter } from 'rxjs';
 
@@ -15,6 +15,9 @@ interface NavLink {
 })
 export class HeaderComponent {
   private readonly router = inject(Router);
+
+  @ViewChild('mobileMenu') mobileMenu!: ElementRef; 
+  
   registerMenuOpen = false;
   portal: 'public' | 'teacher' | 'student' = 'public';
   readonly teacherLinks: NavLink[] = [
@@ -57,6 +60,12 @@ export class HeaderComponent {
   logout(): void {
     this.portal = 'public';
     this.router.navigateByUrl('/');
+  }
+
+  closeMobileMenu(): void {
+    if (this.mobileMenu && this.mobileMenu.nativeElement.classList.contains('show')) {
+      this.mobileMenu.nativeElement.classList.remove('show');
+    }
   }
 
   private updatePortal(url: string): void {

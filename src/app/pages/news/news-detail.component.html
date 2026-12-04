@@ -12,8 +12,8 @@
     <div class="detail-body">
       <h1>{{ news.title }}</h1>
 
-      <time [attr.datetime]="news.createdAtUtc">
-        {{ news.createdAtUtc | date: 'fullDate' : '' : 'ar' }}
+      <time [attr.datetime]="news.updatedAtUtc">
+        {{ news.updatedAtUtc | date: 'fullDate' : '' : 'ar' }}
       </time>
 
       <div class="detail-media">

@@ -26,7 +26,7 @@ export class FooterComponent {
     { icon: 'instagram', url: 'https://www.instagram.com/alshrooqedu',            label: 'انستغرام' },
     { icon: 'snapchat',  url: 'https://www.snapchat.com/@alshrooqedu',            label: 'سناب شات' },
     { icon: 'tiktok',    url: 'https://www.tiktok.com/@alshrooqedu',              label: 'تيك توك' },
-    { icon: 'whatsapp',  url: 'https://api.whatsapp.com/send?phone=966557000532', label: 'واتساب' },
+    { icon: 'whatsapp',  url: 'https://api.whatsapp.com/send?phone=966548437888', label: 'واتساب' },
     { icon: 'email',     url: 'mailto:alshoruqedu@gmail.com',                     label: 'البريد الإلكتروني' },
   ];
 

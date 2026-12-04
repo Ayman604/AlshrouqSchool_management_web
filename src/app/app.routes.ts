@@ -95,7 +95,7 @@ export const routes: Routes = [
       ),
   },
   {
-    path: 'admin/login',
+    path: 'aymanzoghby/login',
     canActivate: [guestGuard],
     loadComponent: () =>
       import('./features/admin/auth/admin-login.component').then((m) => m.AdminLoginComponent),

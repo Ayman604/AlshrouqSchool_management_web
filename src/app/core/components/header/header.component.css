@@ -1,9 +1,10 @@
 .site-header {
   background: #fff;
-  position: sticky;
+  position: fixed; /* sticky */
   top: 0;
   z-index: 1000;
   box-shadow: 0 2px 18px #0a286b0d;
+  width: 100%;
 }
 .main-nav {
   min-height: 86px;
@@ -62,6 +63,8 @@
   font-weight: 800;
   padding: 0.65rem 1rem;
   border-radius: 7px;
+  display: inline-block;
+  text-align: center;
 }
 .register-menu {
   position: relative;
@@ -127,6 +130,12 @@
   .register-options {
     left: 50%;
     transform: translateX(-50%);
+  }
+   .btn-register {
+    display: block !important;       
+    width: fit-content;  
+    text-align: center; 
+    margin: 1rem auto 0.5rem;  
   }
   .portal-actions {
     flex-direction: column;

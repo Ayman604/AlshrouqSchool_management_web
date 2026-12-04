@@ -54,7 +54,7 @@
       <button type="button" class="lightbox-close" (click)="closePreview()" aria-label="إغلاق">
         <i class="fa-solid fa-xmark"></i>
       </button>
-      <h2>{{ active.fileName }}</h2>
+      <h2>{{ active.fileName.split('.')[0] }}</h2>
       @if (active.type === 2) {
         <video controls [src]="mediaUrl(active.filePath)" class="lightbox-media"></video>
       } @else {
