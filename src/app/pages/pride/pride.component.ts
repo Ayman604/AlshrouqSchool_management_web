@@ -25,12 +25,12 @@ export class PrideComponent {
   readonly loading = signal(true);
   readonly error = signal<string | null>(null);
   readonly pageNumber = signal(1);
-  readonly pageSize = signal(8);
+  readonly pageSize = signal(6);
   readonly totalPages = signal(0);
   readonly totalCount = signal(0);
   readonly categoryFilter = signal('');
   readonly yearFilter = signal('');
-  readonly sortBy = signal<'title' | 'updatedAtUtc'>('updatedAtUtc');
+  readonly sortBy = signal<'title' | 'createdAt'>('createdAt');
   readonly sortDirection = signal<'asc' | 'desc'>('desc');
 
   readonly apiBaseUrl = environment.apiUrl;
@@ -70,6 +70,7 @@ export class PrideComponent {
       .subscribe((response) => {
         this.items.set(response.items);
         this.pageNumber.set(response.pageIndex);
+        this.pageSize.set(response.pageSize);
         this.totalPages.set(response.totalPages);
         this.totalCount.set(response.totalCount);
       });
@@ -86,7 +87,7 @@ export class PrideComponent {
   }
 
   onSortChange(event: Event): void {
-    this.sortBy.set((event.target as HTMLSelectElement).value as 'title' | 'updatedAtUtc');
+    this.sortBy.set((event.target as HTMLSelectElement).value as 'title' | 'createdAt');
 
     this.pageNumber.set(1);
     this.loadPage();

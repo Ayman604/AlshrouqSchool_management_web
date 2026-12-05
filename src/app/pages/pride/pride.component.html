@@ -6,7 +6,7 @@
       <label>
         <span>ترتيب حسب</span>
         <select (change)="onSortChange($event)" [disabled]="loading()">
-          <option value="updatedAtUtc">التاريخ</option>
+          <option value="createdAt">التاريخ</option>
           <option value="title">العنوان</option>
         </select>
       </label>
@@ -33,7 +33,12 @@
       <p>لا توجد إنجازات متاحة حالياً.</p>
     </div>
     } @else {
-    <div class="pride-grid">
+    <div
+  class="pride-grid"
+  [class.pride-grid--6]="pageSize() === 6"
+  [class.pride-grid--9]="pageSize() === 9"
+  [class.pride-grid--12]="pageSize() === 12"
+>
       @for (item of items(); track item.id) {
       <article class="pride-card">
         <a [routerLink]="['/pride', item.id]" class="pride-link">

@@ -36,10 +36,13 @@ export class HeaderComponent {
   ];
   readonly navLinks: NavLink[] = [
     { path: '/', label: 'الرئيسية' },
+    { path: '/team', label: 'فريقنا' },
     { path: '/about', label: 'عن المدارس' },
     { path: '/news', label: 'الأخبار والفعاليات' },
     { path: '/gallery', label: 'المعرض' },
     { path: '/pride', label: 'الإنجازات' },
+    { path: '/careers', label: 'وظائفنا' },
+
     { path: '/contact', label: 'تواصل معنا' },
     // { path: '/teachersGate/teacher-dashboard', label: 'بوابة المعلمين' },
     // { path: '/studentsGate/student-dashboard', label: 'بوابة الطلاب' }

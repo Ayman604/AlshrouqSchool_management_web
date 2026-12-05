@@ -6,7 +6,7 @@ import { PaginatedResponse, PaginationParams } from '../models/paginated-respons
 import { environment } from '../../environments/environment';
 import { toHttpParams } from '../core/utils/http-params.util';
 
-export type PrideSortBy = 'title' | 'updatedAtUtc';
+export type PrideSortBy = 'title' | 'createdAt';
 export type SortDirection = 'asc' | 'desc';
 
 export interface PrideQuery extends PaginationParams {

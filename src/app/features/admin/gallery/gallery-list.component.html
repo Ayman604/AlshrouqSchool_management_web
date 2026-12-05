@@ -1,1 +1,7 @@
-<h1>الوسائط</h1><a class="admin-btn admin-btn--primary" routerLink="/admin/gallery/new">إضافة وسائط</a><div class="media-grid">@for(item of items();track item.id){<article class="admin-card"><img [src]="item.filePath" [alt]="item.altText"><b>{{item.fileName}}</b><span class="admin-badge">{{item.type}}</span><div>@if(item.isDeleted){<button (click)="restore(item.id)">استرجاع</button>} @else {<button (click)="hide(item.id)">إخفاء</button>}<button (click)="permanentDelete(item.id)">حذف نهائي</button></div></article>}@empty{<p>لا توجد وسائط</p>}</div>
+<h1>الوسائط</h1><a class="admin-btn admin-btn--primary" routerLink="/admin/gallery/new">إضافة وسائط</a>
+<div class="media-grid">@for(item of items();track item.id){<article class="admin-card"><img [src]="item.filePath"
+            [alt]="item.altText"><b>{{item.fileName}}</b><span class="admin-badge">{{item.type}}</span>
+        <div>@if(item.isDeleted){<button (click)="restore(item.id)">استرجاع</button>} @else {<button
+                (click)="hide(item.id)">إخفاء</button>}<button (click)="permanentDelete(item.id)">حذف نهائي</button>
+        </div>
+    </article>}@empty{<p>لا توجد وسائط</p>}</div>

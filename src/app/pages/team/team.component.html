@@ -1,0 +1,89 @@
+<section class="page-section">
+  <div class="container">
+    <h1 class="page-title">
+      <i class="fa-solid fa-people-group"></i>
+      فريقنا
+    </h1>
+
+    <div class="team-filters">
+      <label>
+        <span>بحث</span>
+        <input
+          type="search"
+          placeholder="ابحث عن التخصص أو اسم المعلم"
+          (change)="onSearch($event)"
+          [disabled]="loading()"
+        />
+      </label>
+
+      <label>
+        <span>ترتيب حسب</span>
+        <select (change)="onSortChange($event)" [disabled]="loading()">
+          <option value="title">التخصص</option>
+          <option value="createdAt">تاريخ الإضافة</option>
+        </select>
+      </label>
+
+      <label>
+        <span>الاتجاه</span>
+        <select
+          (change)="onSortDirectionChange($event)"
+          [disabled]="loading()"
+        >
+          <option value="asc">تصاعدي</option>
+          <option value="desc">تنازلي</option>
+        </select>
+      </label>
+    </div>
+
+    @if (loading()) {
+      <app-content-skeleton [count]="pageSize()" variant="card" />
+    } @else if (error()) {
+      <div class="state-message state-error">
+        {{ error() }}
+      </div>
+    } @else if (items().length === 0) {
+      <div class="state-message state-empty">
+        لا توجد بيانات للمعلمين حالياً.
+      </div>
+    } @else {
+      <div class="team-grid">
+        @for (item of items(); track item.id) {
+          <article class="team-card">
+            <a [routerLink]="['/team', item.id]" class="team-card-link">
+              <div class="team-image">
+                <img
+                  [src]="teacherImage(item)"
+                  [alt]="teacherName(item)"
+                  loading="lazy"
+                  (error)="onImageError($event)"
+                />
+              </div>
+
+              <div class="team-content">
+                <h2>{{ teacherName(item) }}</h2>
+                <p>{{ item.title }}</p>
+
+                <span class="team-more">
+                  عرض المزيد
+                  <i class="fa-solid fa-arrow-left"></i>
+                </span>
+              </div>
+            </a>
+          </article>
+        }
+      </div>
+
+      <app-pagination
+        [pageNumber]="pageNumber()"
+        [totalPages]="totalPages()"
+        [totalCount]="totalCount()"
+        [pageSize]="pageSize()"
+        [loading]="loading()"
+        [pageSizeOptions]="[6, 9, 12]"
+        (pageChange)="onPageChange($event)"
+        (pageSizeChange)="onPageSizeChange($event)"
+      />
+    }
+  </div>
+</section>

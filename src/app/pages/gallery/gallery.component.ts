@@ -25,7 +25,7 @@ export class GalleryComponent {
   readonly loading = signal(true);
   readonly error = signal<string | null>(null);
   readonly pageIndex = signal(1);
-  readonly pageSize = signal(12);
+  readonly pageSize = signal(8);
   readonly totalPages = signal(0);
   readonly totalCount = signal(0);
   readonly preview = signal<GalleryMedia | null>(null);
@@ -62,11 +62,12 @@ export class GalleryComponent {
         takeUntilDestroyed(this.destroyRef)
       )
       .subscribe(response => {
-        this.items.set(response.items);
-        this.pageIndex.set(response.pageIndex);
-        this.totalPages.set(response.totalPages);
-        this.totalCount.set(response.totalCount);
-      });
+  this.items.set(response.items);
+  this.pageIndex.set(response.pageIndex);
+  this.pageSize.set(response.pageSize);
+  this.totalPages.set(response.totalPages);
+  this.totalCount.set(response.totalCount);
+});
 
         this.loadPage();
   }
@@ -94,11 +95,15 @@ export class GalleryComponent {
     this.loadPage();
   }
 
-  onPageSizeChange(size: number): void {
-    this.pageSize.set(size);
-    this.pageIndex.set(1);
-    this.loadPage();
+ onPageSizeChange(size: number): void {
+  if (![8, 12, 16, 24].includes(size)) {
+    return;
   }
+
+  this.pageSize.set(size);
+  this.pageIndex.set(1);
+  this.loadPage();
+}
 
   openPreview(item: GalleryMedia): void {
     this.preview.set(item);

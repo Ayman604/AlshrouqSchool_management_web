@@ -1,0 +1,63 @@
+<form
+  class="admin-card content-form"
+  [formGroup]="form"
+  (ngSubmit)="save()"
+>
+  <h1>
+    {{ editingId ? 'تعديل معلم' : 'إضافة معلم' }}
+  </h1>
+
+  <label>
+    التخصص
+    <input
+      class="admin-input"
+      formControlName="title"
+      placeholder="مثال: مدرس رياضيات"
+    />
+  </label>
+
+  <label>
+    النبذة
+    <textarea
+      class="admin-input"
+      rows="8"
+      formControlName="content"
+      placeholder="اكتب نبذة عن المعلم وخبراته"
+    ></textarea>
+  </label>
+
+  <label>
+    الوصف البديل للصورة
+    <input
+      class="admin-input"
+      formControlName="altText"
+      placeholder="صورة المعلم ..."
+    />
+  </label>
+
+  <label>
+    صورة المعلم
+    <input
+      class="admin-input"
+      type="file"
+      accept="image/*"
+      (change)="onFileSelected($event)"
+    />
+  </label>
+
+  <label class="checkbox-field">
+    <input
+      type="checkbox"
+      formControlName="isPublished"
+    />
+    نشر المعلم في الموقع
+  </label>
+
+  <button
+    class="admin-btn admin-btn--primary"
+    type="submit"
+    [disabled]="loading()"
+  >
+    {{ loading() ? 'جارٍ الحفظ...' : 'حفظ' }}
+  </button>
+</form>

@@ -5,7 +5,7 @@ import { adminGuard } from './core/guards/admin.guard';
 import { canDeactivateGuard } from './features/admin/shared/can-deactivate.guard';
 export const routes: Routes = [
   {
-    path: '',
+    path: 'home',
     loadComponent: () => import('./pages/home/home.component').then((m) => m.HomeComponent),
   },
   {
@@ -120,7 +120,6 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/admin/layout/admin-layout.component').then((m) => m.AdminLayoutComponent),
     children: [
-      { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
       {
         path: 'dashboard',
         loadComponent: () =>
@@ -183,11 +182,31 @@ export const routes: Routes = [
           ),
       },
       {
-        path: 'account/change-password',
+        path: 'our-team',
         loadComponent: () =>
+          import('./features/admin/our-team/our-team-list.component')
+            .then((m) => m.OurTeamListComponent),
+      },
+      {
+        path: 'our-team/new',
+        canDeactivate: [canDeactivateGuard],
+        loadComponent: () =>
+          import('./features/admin/our-team/our-team-form.component')
+            .then((m) => m.OurTeamFormComponent),
+      },
+      {
+        path: 'our-team/:id/edit',
+        canDeactivate: [canDeactivateGuard],
+        loadComponent: () =>
+          import('./features/admin/our-team/our-team-form.component')
+            .then((m) => m.OurTeamFormComponent),
+      },
+      {
+        path: 'account/change-password',
+          loadComponent: () =>
           import('./features/admin/account/change-password.component').then(
             (m) => m.AdminChangePasswordComponent,
-          ),
+   ),
       },
       {
         path: 'account/delete-account',
@@ -199,9 +218,22 @@ export const routes: Routes = [
     ],
   },
   {
-    path: 'teacher-login',
-    loadComponent: () =>
-      import('./pages/teacher-login/teacher-login.component').then((m) => m.TeacherLoginComponent),
-  },
-  { path: '**', redirectTo: '' },
+  path: 'team',
+  loadComponent: () =>
+    import('./pages/team/team.component').then((m) => m.TeamComponent),
+},
+{
+  path: 'team/:id',
+  loadComponent: () =>
+    import('./pages/team/team-detail.component').then(
+      (m) => m.TeamDetailComponent,
+    ),
+},
+
+  // {
+  //   path: 'teacher-login',
+  //   loadComponent: () =>
+  //     import('./pages/teacher-login/teacher-login.component').then((m) => m.TeacherLoginComponent),
+  // },
+  { path: '**', redirectTo: 'home' },
 ];

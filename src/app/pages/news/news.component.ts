@@ -69,6 +69,7 @@ readonly sortDirection = signal<'asc' | 'desc'>('desc');
       .subscribe(response => {
         this.items.set(response.items);
         this.pageNumber.set(response.pageIndex);
+        this.pageSize.set(response.pageSize);
         this.totalPages.set(response.totalPages);
         this.totalCount.set(response.totalCount);
       });

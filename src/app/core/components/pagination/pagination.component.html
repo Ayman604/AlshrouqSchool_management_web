@@ -43,11 +43,29 @@
     @if (pageSizeOptions().length > 1) {
       <label class="page-size">
         <span>عدد العناصر</span>
-        <select [value]="pageSize()" (change)="onPageSizeChange($event)" [disabled]="loading()">
-          @for (size of pageSizeOptions(); track size) {
-            <option [value]="size">{{ size }}</option>
-          }
-        </select>
+        <select
+  (change)="onPageSizeChange($event)"
+  [disabled]="loading()"
+>
+  @for (size of pageSizeOptions(); track size) {
+    <option
+      [value]="size"
+      [selected]="size === pageSize()"
+    >
+      {{ size }}
+    </option>
+  }
+</select>
+        <!-- <select
+  #sizeSelect
+  [value]="pageSize()"
+  (change)="onPageSizeChange($event)"
+  [disabled]="loading()"
+>
+  @for (size of pageSizeOptions(); track size) {
+    <option [value]="size">{{ size }}</option>
+  }
+</select> -->
       </label>
     }
   </nav>

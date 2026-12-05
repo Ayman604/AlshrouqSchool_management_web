@@ -1,0 +1,32 @@
+<section class="page-section">
+  <div class="container">
+    <a routerLink="/team" class="back-link">
+      <i class="fa-solid fa-arrow-right"></i>
+      العودة إلى فريقنا
+    </a>
+
+    @if (loading()) {
+      <app-content-skeleton [count]="1" variant="list" />
+    } @else if (error()) {
+      <div class="state-message state-error">
+        {{ error() }}
+      </div>
+    } @else if (item(); as teacher) {
+      <article class="teacher-detail">
+        <div class="teacher-detail-image">
+          <img
+            [src]="teacherImage()"
+            [alt]="teacherName()"
+            (error)="onImageError($event)"
+          />
+        </div>
+
+        <div class="teacher-detail-content">
+          <h1>{{ teacherName() }}</h1>
+          <h2>{{ teacher.title }}</h2>
+          <p>{{ teacher.content }}</p>
+        </div>
+      </article>
+    }
+  </div>
+</section>

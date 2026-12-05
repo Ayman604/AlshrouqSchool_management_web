@@ -39,9 +39,11 @@ export class PaginationComponent {
   }
 
   onPageSizeChange(event: Event): void {
-    const value = Number((event.target as HTMLSelectElement).value);
-    if (!Number.isNaN(value) && value > 0) {
-      this.pageSizeChange.emit(value);
-    }
+  const select = event.target as HTMLSelectElement;
+  const size = Number(select.value);
+
+  if (Number.isInteger(size) && size > 0) {
+    this.pageSizeChange.emit(size);
   }
+}
 }

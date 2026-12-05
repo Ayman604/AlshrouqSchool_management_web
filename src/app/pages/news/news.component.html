@@ -50,7 +50,12 @@
         <p>لا توجد أخبار أو فعاليات متاحة حالياً.</p>
       </div>
     } @else {
-      <div class="news-grid">
+      <div
+  class="news-grid"
+  [class.news-grid--6]="pageSize() === 6"
+  [class.news-grid--9]="pageSize() === 9"
+  [class.news-grid--12]="pageSize() === 12"
+>
         @for (item of items(); track item.id) {
           <article class="news-card">
             <a [routerLink]="['/news', item.id]" class="news-card-link">
