@@ -6,6 +6,11 @@
   margin-bottom: 1.75rem;
 }
 
+.filters-bar form,
+.filters-bar .row {
+  min-width: 0;
+}
+
 .filters-bar label {
   display: flex;
   flex-direction: column;
@@ -15,7 +20,7 @@
 }
 
 .filters-bar select {
-  min-width: 220px;
+  min-width: min(220px, 100%);
   padding: 0.45rem 0.65rem;
   border-radius: var(--radius);
   border: 1px solid rgba(0, 77, 49, 0.2);
@@ -203,6 +208,13 @@
   .gallery-grid--12,
   .gallery-grid--16,
   .gallery-grid--24 {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .page-section { padding: 2rem 0; }
+  .gallery-grid { gap: .65rem; }
+  .gallery-caption { font-size: .8rem; padding: .55rem; }
+  .media-type-badge { top: .35rem; right: .35rem; font-size: .65rem; }
+  .lightbox { padding: .5rem; }
+  .lightbox-panel { max-height: 94vh; padding: .75rem; }
 }

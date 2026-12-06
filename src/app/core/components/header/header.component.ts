@@ -41,6 +41,7 @@ export class HeaderComponent {
     { path: '/news', label: 'الأخبار والفعاليات' },
     { path: '/gallery', label: 'المعرض' },
     { path: '/pride', label: 'الإنجازات' },
+    { path: '/special-education', label: 'قسم التربية الخاصة' },
     { path: '/careers', label: 'وظائفنا' },
 
     { path: '/contact', label: 'تواصل معنا' },

@@ -1,1 +1,1 @@
-.content-form{display:grid;gap:1rem;padding:1.5rem}.editor{min-height:220px;background:#fff}.ql-editor{direction:rtl;text-align:right}
+.content-form{display:grid;gap:1rem;padding:clamp(1rem,3vw,1.5rem);min-width:0}.content-form label{display:grid;gap:.4rem}.editor{min-height:220px;background:#fff;min-width:0}.ql-editor{direction:rtl;text-align:right;overflow-wrap:anywhere}

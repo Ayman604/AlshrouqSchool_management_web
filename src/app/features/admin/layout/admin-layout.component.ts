@@ -18,6 +18,10 @@ export class AdminLayoutComponent {
   toggle(): void {
     this.open.update((v) => !v);
   }
+
+  closeMenu(): void {
+    this.open.set(false);
+  }
  logout(): void {
   this.service.logout().subscribe({
     complete: () => {

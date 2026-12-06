@@ -84,7 +84,12 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.newsService
-      .getPage({ pageIndex: 1, pageSize: 4 })
+      .getPage({
+        pageIndex: 1,
+        pageSize: 3,
+        sortBy: 'createdAt',
+        sortDirection: 'desc',
+      })
       .pipe(
         catchError(() => of({ items: [] })),
         takeUntilDestroyed(this.destroyRef)
@@ -95,7 +100,12 @@ export class HomeComponent implements OnInit, OnDestroy {
       });
 
     this.prideService
-      .getPage({ pageIndex: 1, pageSize: 4 })
+      .getPage({
+        pageIndex: 1,
+        pageSize: 3,
+        sortBy: 'createdAt',
+        sortDirection: 'desc',
+      })
       .pipe(
         catchError(() => of({ items: [] })),
         takeUntilDestroyed(this.destroyRef)

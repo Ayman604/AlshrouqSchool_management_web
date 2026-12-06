@@ -17,6 +17,9 @@
   --shadow-md: 0 8px 30px rgba(10, 40, 107, 0.12);
   --radius: 10px;
   --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --content-max: 1320px;
+  --page-gutter: clamp(1rem, 3vw, 2rem);
+  --section-space: clamp(3rem, 7vw, 7rem);
 
   /* legacy aliases */
   --primary-blue: var(--primary-green);
@@ -42,6 +45,50 @@ body {
   background-color: var(--bg-light);
   color: var(--text-dark);
   line-height: 1.7;
+  overflow-x: hidden;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+button,
+.btn,
+.admin-btn {
+  min-height: 44px;
+}
+
+.container {
+  width: min(100% - (var(--page-gutter) * 2), var(--content-max));
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+a,
+button,
+td,
+th {
+  overflow-wrap: anywhere;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
 }
 
 a {
@@ -133,4 +180,31 @@ h6 {
 .page-title {
   color: var(--primary-green);
   font-weight: 800;
+}
+
+@media (max-width: 991px) {
+  .container {
+    width: min(100% - 2rem, var(--content-max));
+  }
+}
+
+@media (max-width: 575px) {
+  :root {
+    --page-gutter: 1rem;
+  }
+
+  .container {
+    width: min(100% - 2rem, var(--content-max));
+  }
+
+  .btn-primary-green,
+  .btn-outline-green {
+    min-height: 44px;
+    padding-inline: 1rem;
+  }
+
+  .table-responsive,
+  .admin-table-wrap {
+    -webkit-overflow-scrolling: touch;
+  }
 }

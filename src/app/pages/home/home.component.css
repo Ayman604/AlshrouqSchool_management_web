@@ -206,6 +206,29 @@
   color: var(--text-muted);
   margin: 0.2rem 0;
 }
+.school-video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.video-caption {
+  padding: 1rem 0;
+  color: var(--text-muted);
+}
+
+.video-caption h3 {
+  margin: 0 0 0.4rem;
+  color: var(--navy);
+  font-size: 1.25rem;
+}
+
+.video-caption p {
+  margin: 0;
+  line-height: 1.9;
+}
 .about-premium {
   padding: 7rem 0;
 }
@@ -519,6 +542,11 @@
   .news-grid {
     grid-template-columns: 1fr 1fr;
   }
+
+  .news-grid .news-story:nth-child(n + 3),
+  .achievement-grid .achievement-card:nth-child(n + 3) {
+    display: none;
+  }
   .news-story.featured {
     grid-row: span 1;
   }
@@ -534,14 +562,19 @@
     padding-top: 3rem;
   }
   .hero-content h1 {
-    font-size: 2.5rem;
+    font-size: clamp(2rem, 10vw, 2.5rem);
   }
+  .hero-content { padding-inline: 0; }
+  .hero-content p { font-size: 1rem; }
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .hero-actions a { text-align: center; min-height: 44px; display: grid; place-items: center; }
   .trust-grid {
     grid-template-columns: 1fr 1fr;
   }
   .trust-grid > div {
     padding: 1rem 0.7rem;
   }
+  .trust-grid > div { min-width: 0; }
   .trust-grid small {
     display: none;
   }
@@ -553,6 +586,7 @@
   .stats-grid {
     grid-template-columns: 1fr 1fr;
   }
+  .stats-grid b { font-size: clamp(1.35rem, 7vw, 1.85rem); }
   .stats-grid > div {
     margin-bottom: 1rem;
   }
@@ -580,6 +614,11 @@
   .news-grid,
   .why-features {
     grid-template-columns: 1fr;
+  }
+
+  .news-grid .news-story:nth-child(n + 2),
+  .achievement-grid .achievement-card:nth-child(n + 2) {
+    display: none;
   }
   .stage-card img {
     height: 200px;

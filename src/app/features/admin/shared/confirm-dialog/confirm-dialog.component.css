@@ -1,1 +1,1 @@
-.shade{position:fixed;inset:0;background:#0008;display:grid;place-items:center;z-index:20}.dialog{min-width:320px;padding:2rem}.dialog button{margin-inline-start:.5rem}
+.shade{position:fixed;inset:0;background:#0008;display:grid;place-items:center;z-index:20;padding:1rem}.dialog{width:min(100%,460px);min-width:0;padding:clamp(1.25rem,4vw,2rem)}.dialog button{margin-inline-start:.5rem;margin-top:.5rem}

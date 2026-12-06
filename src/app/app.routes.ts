@@ -3,6 +3,7 @@ import { authGuard } from './core/guards/auth.guard';
 import { guestGuard } from './core/guards/guest.guard';
 import { adminGuard } from './core/guards/admin.guard';
 import { canDeactivateGuard } from './features/admin/shared/can-deactivate.guard';
+
 export const routes: Routes = [
   {
     path: 'home',
@@ -41,6 +42,16 @@ export const routes: Routes = [
       import('./pages/contact/contact.component').then((m) => m.ContactComponent),
   },
   {
+    path: 'faq',
+    loadComponent: () =>
+      import('./pages/faq/faq.component').then((m) => m.FaqComponent),
+  },
+  {
+    path: 'services/support',
+    loadComponent: () =>
+      import('./pages/support/support.component').then((m) => m.SupportComponent),
+  },
+  {
     path: 'login',
     canActivate: [guestGuard],
     loadComponent: () =>
@@ -48,9 +59,15 @@ export const routes: Routes = [
   },
   {
     path: 'register',
-    canActivate: [guestGuard],
     loadComponent: () =>
-      import('./features/auth/register/register.component').then((m) => m.RegisterComponent),
+      import('./pages/student-registration/student-registration.component').then(
+        (m) => m.StudentRegistrationComponent,
+      ),
+  },
+  {
+    path: 'careers',
+    loadComponent: () =>
+      import('./pages/careers/careers.component').then((m) => m.CareersComponent),
   },
   {
     path: 'forgot-password',

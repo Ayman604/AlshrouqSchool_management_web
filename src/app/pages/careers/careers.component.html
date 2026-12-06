@@ -1,0 +1,33 @@
+<section class="careers-page">
+  <div class="careers-card">
+    @if (sent) {
+      <div class="success-message" role="status">
+        <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+        <h1>تم إرسال بياناتك بنجاح</h1>
+        <p>سيتم التواصل معك في أقرب وقت.</p>
+        <button type="button" class="submit" (click)="reset()">إرسال طلب آخر</button>
+      </div>
+    } @else {
+      <span class="section-kicker">انضم إلى فريقنا</span>
+      <h1>التوظيف في مدارس الشروق</h1>
+      <p>املأ البيانات التالية وأرسل رابط سيرتك الذاتية.</p>
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+        <div class="form-grid">
+          <label>الاسم الكامل<input class="form-control" formControlName="fullName" autocomplete="name"></label>
+          <label>رقم الهوية الوطنية<input class="form-control" inputmode="numeric" maxlength="10" formControlName="nationalId"></label>
+          <label>رقم الجوال<input class="form-control" type="tel" inputmode="tel" maxlength="10" formControlName="phone" autocomplete="tel"></label>
+          <label>البريد الإلكتروني<input class="form-control" type="email" formControlName="email" autocomplete="email"></label>
+          <label>التخصص<input class="form-control" formControlName="specialization"></label>
+          <label>سنوات الخبرة<input class="form-control" type="number" min="0" formControlName="experienceYears"></label>
+        </div>
+        <label>السيرة الذاتية (ارسل اللينك فقط)<input class="form-control" type="url" inputmode="url" placeholder="https://..." formControlName="cvLink" autocomplete="url"></label>
+        <label>رسالة أو ملاحظات إضافية<textarea class="form-control" rows="4" formControlName="notes"></textarea></label>
+        @if (submitted && form.invalid) {<div class="error">تأكد من إدخال رابط صحيح وتعبئة البيانات المطلوبة.</div>}
+        <button type="submit" class="submit" [disabled]="sending">
+          {{ sending ? 'جارٍ الإرسال...' : 'إرسال طلب التوظيف' }}
+        </button>
+      </form>
+    }
+    <a routerLink="/" class="site-return">العودة إلى الموقع الرئيسي</a>
+  </div>
+</section>

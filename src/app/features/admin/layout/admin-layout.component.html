@@ -1,7 +1,10 @@
-<div class="admin-shell" [class.collapsed]="!open()">
-    <aside>
-        <h2>لوحة الإدارة</h2>
-        <nav><a routerLink="/admin/dashboard">الرئيسية</a><a routerLink="/admin/gallery">الوسائط</a><a
+<div class="admin-shell" [class.menu-open]="open()">
+    @if (open()) {
+    <button class="admin-overlay" type="button" aria-label="إغلاق القائمة" (click)="closeMenu()"></button>
+    }
+    <aside id="admin-sidebar">
+        <div class="admin-sidebar-heading"><h2>لوحة الإدارة</h2><button class="admin-sidebar-close" type="button" (click)="closeMenu()" aria-label="إغلاق القائمة">×</button></div>
+        <nav (click)="closeMenu()"><a routerLink="/admin/dashboard">الرئيسية</a><a routerLink="/admin/gallery">الوسائط</a><a
                 routerLink="/admin/news">الأخبار</a><a routerLink="/admin/our-pride">إنجازاتنا</a><a
                 routerLink="/admin/our-team">
                 المعلمون
@@ -10,7 +13,7 @@
             class="admin-btn admin-btn--danger" (click)="logout()">تسجيل الخروج</button>
     </aside>
     <main>
-        <header><button class="admin-btn" (click)="toggle()">☰</button><span>{{auth.user()?.displayName}}</span><span
+        <header><button class="admin-btn admin-menu-toggle" (click)="toggle()" [attr.aria-expanded]="open()" aria-controls="admin-sidebar">☰</button><span class="admin-user-name">{{auth.user()?.displayName}}</span><span
                 class="admin-badge">{{auth.roles().join('، ')}}</span></header>
         <section class="admin-content"><router-outlet /></section>
     </main>

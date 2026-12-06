@@ -1,1 +1,1 @@
-.auth-page{min-height:70vh;display:grid;place-items:center;padding:2rem}.auth-card{width:min(100%,560px);padding:2rem}.wide{max-width:650px}label{display:block;margin:.75rem 0}
+.auth-page{min-height:70vh;display:grid;place-items:center;padding:clamp(1rem,5vw,2rem)}.auth-card{width:min(calc(100vw - 2rem),560px);padding:clamp(1.25rem,5vw,2rem)}.wide{max-width:650px}label{display:block;margin:.75rem 0}.auth-card input,.auth-card select,.auth-card textarea,.auth-card button{min-height:44px;width:100%}

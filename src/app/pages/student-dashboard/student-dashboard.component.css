@@ -130,7 +130,7 @@
     padding: 1.5rem;
   }
   .class-row {
-    grid-template-columns: 80px 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .class-row span:last-child {
     grid-column: 2;
@@ -139,7 +139,7 @@
     flex-wrap: wrap;
   }
   .identity {
-    min-width: 100%;
+    min-width: 0;
     width: 100%;
   }
   .pay {

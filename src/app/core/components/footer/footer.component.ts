@@ -37,17 +37,15 @@ export class FooterComponent {
   ];
 
   services = [
-    { label: 'القبول والتسجيل', url: '/services/enrollment' },
+    { label: 'القبول والتسجيل', url: '/register' },
     { label: 'الدعم الفني', url: '/services/support' },
     { label: 'الأسئلة الشائعة', url: '/faq' },
-    { label: 'سياسة الخصوصية', url: '/privacy' },
-    { label: 'شروط الاستخدام', url: '/terms' },
   ];
 
   quickLinks = [
     { label: 'عن المدرسة', url: '/about' },
     { label: 'الأخبار والفعاليات', url: '/news' },
-    { label: 'المنصة التعليمية', url: '/platform' },
+    // { label: 'المنصة التعليمية', url: '/platform' },
     { label: 'معرض الصور', url: '/gallery' },
     { label: 'اتصل بنا', url: '/contact' },
   ];
