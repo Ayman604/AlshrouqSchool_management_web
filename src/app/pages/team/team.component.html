@@ -1,89 +1,86 @@
-<section class="page-section">
+<section class="page-section team-page" aria-labelledby="team-title">
   <div class="container">
-    <h1 class="page-title">
-      <i class="fa-solid fa-people-group"></i>
-      فريقنا
-    </h1>
+    <header class="team-heading">
+      <div>
+        <span class="team-kicker"><i class="fa-solid fa-graduation-cap team-floating-icon" aria-hidden="true"></i> فريق مدارس الشروق</span>
+        <h1 id="team-title" class="page-title">خبرات تصنع فرقاً</h1>
+        <p>تعرفوا على فريقنا الذي يرافق أبناءنا في كل خطوة.</p>
+      </div>
+    </header>
 
     <div class="team-filters">
-      <label>
+      <label class="search-field">
         <span>بحث</span>
-        <input
-          type="search"
-          placeholder="ابحث عن التخصص أو اسم المعلم"
-          (change)="onSearch($event)"
-          [disabled]="loading()"
-        />
-      </label>
-
-      <label>
-        <span>ترتيب حسب</span>
-        <select (change)="onSortChange($event)" [disabled]="loading()">
-          <option value="title">التخصص</option>
-          <option value="createdAt">تاريخ الإضافة</option>
-        </select>
-      </label>
-
-      <label>
-        <span>الاتجاه</span>
-        <select
-          (change)="onSortDirectionChange($event)"
-          [disabled]="loading()"
-        >
-          <option value="asc">تصاعدي</option>
-          <option value="desc">تنازلي</option>
-        </select>
+        <input type="search" placeholder="ابحث عن التخصص أو اسم المعلم"
+               [value]="search()" (input)="onSearch($event)" />
       </label>
     </div>
 
     @if (loading()) {
-      <app-content-skeleton [count]="pageSize()" variant="card" />
+      <app-content-skeleton [count]="6" variant="card" />
     } @else if (error()) {
-      <div class="state-message state-error">
-        {{ error() }}
-      </div>
-    } @else if (items().length === 0) {
-      <div class="state-message state-empty">
-        لا توجد بيانات للمعلمين حالياً.
-      </div>
-    } @else {
-      <div class="team-grid">
-        @for (item of items(); track item.id) {
-          <article class="team-card">
-            <a [routerLink]="['/team', item.id]" class="team-card-link">
-              <div class="team-image">
-                <img
-                  [src]="teacherImage(item)"
-                  [alt]="teacherName(item)"
-                  loading="lazy"
-                  (error)="onImageError($event)"
-                />
-              </div>
-
-              <div class="team-content">
-                <h2>{{ teacherName(item) }}</h2>
-                <p>{{ item.title }}</p>
-
-                <span class="team-more">
-                  عرض المزيد
-                  <i class="fa-solid fa-arrow-left"></i>
-                </span>
-              </div>
-            </a>
-          </article>
+      <div class="state-message state-error">{{ error() }}</div>
+    } @else if (filtered().length === 0) {
+      <div class="team-empty" role="status">
+        <i class="fa-solid fa-user-group" aria-hidden="true"></i>
+        <h2>{{ search() ? 'لا يوجد أعضاء مطابقين لبحثك' : 'لا يوجد أعضاء' }}</h2>
+        <p>جرّب البحث بكلمات مختلفة أو اعرض الفريق كاملًا.</p>
+        @if (search()) {
+          <button type="button" class="clear-search" (click)="clearSearch()">مسح البحث</button>
         }
       </div>
+    } @else {
+      <div class="team-carousel team-carousel--3d"
+           role="region" aria-roledescription="carousel" aria-label="فريق مدارس الشروق"
+           tabindex="0" (keydown)="onKeydown($event)"
+           (pointerdown)="onDragStart($event)" (pointerup)="onDragEnd($event)">
 
-      <app-pagination
-        [pageNumber]="pageNumber()"
-        [totalPages]="totalPages()"
-        [totalCount]="totalCount()"
-        [pageSize]="pageSize()"
-        [loading]="loading()"
-        [pageSizeOptions]="[6, 9, 12]"
-        (pageChange)="onPageChange($event)"
-        (pageSizeChange)="onPageSizeChange($event)"
-      />
+        <button type="button" class="carousel-arrow carousel-arrow-next" aria-label="المعلم السابق" (click)="prev()">
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </button>
+
+        <div class="team-stage">
+          <div class="team-ring">
+            @for (item of filtered(); track item.id; let i = $index) {
+              <article class="team-card" [id]="'team-card-' + item.id" role="group"
+                       aria-roledescription="slide"
+                       [attr.aria-label]="'عضو الفريق ' + (i + 1) + ' من ' + filtered().length"
+                       [attr.aria-hidden]="isActive(i) ? null : 'true'"
+                       [class.is-active]="isActive(i)"
+                       [style.transform]="cardTransform(i)"
+                       [style.opacity]="cardOpacity(i)"
+                       [style.zIndex]="cardZ(i)">
+                <a [routerLink]="['/team', item.id]" class="team-card-link"
+                   [attr.tabindex]="isActive(i) ? 0 : -1">
+                  <div class="team-image">
+                    <img [src]="teacherImage(item)" [alt]="teacherName(item)"
+                         loading="lazy" decoding="async" (error)="onImageError($event)" />
+                  </div>
+                  <div class="team-content">
+                    <h2>{{ teacherName(item).split('.')[0] }}</h2>
+                    <p>{{ item.title }}</p>
+                    <span class="team-more">عرض المزيد <i class="fa-solid fa-arrow-left"></i></span>
+                  </div>
+                </a>
+              </article>
+            }
+          </div>
+        </div>
+
+        <button type="button" class="carousel-arrow carousel-arrow-previous" aria-label="المعلم التالي" (click)="next()">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        </button>
+
+        <div class="carousel-dots" aria-label="التنقل بين أعضاء الفريق">
+          @for (item of filtered(); track item.id; let i = $index) {
+            <button type="button" class="carousel-dot" [class.active]="isActive(i)"
+                    [attr.aria-label]="'عرض عضو الفريق ' + (i + 1)"
+                    [attr.aria-current]="isActive(i) ? 'true' : null"
+                    (click)="goTo(i)"></button>
+          }
+        </div>
+      </div>
     }
   </div>
 </section>
+

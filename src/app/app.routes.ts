@@ -65,6 +65,13 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'special-education',
+    loadComponent: () =>
+      import('./pages/special-education/special-education.component').then(
+        (m) => m.SpecialEducationComponent,
+      ),
+  },
+  {
     path: 'careers',
     loadComponent: () =>
       import('./pages/careers/careers.component').then((m) => m.CareersComponent),

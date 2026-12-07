@@ -19,6 +19,8 @@ import { MediaUploadService } from '../services/media-upload.service';
   styleUrl: './our-team-form.component.css',
 })
 export class OurTeamFormComponent {
+  private static readonly OUR_TEAM_MEDIA_CATEGORY = 3;
+
   private readonly fb = inject(NonNullableFormBuilder);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -109,7 +111,7 @@ export class OurTeamFormComponent {
     this.media
       .upload(
         this.selectedFile,
-        3,
+        OurTeamFormComponent.OUR_TEAM_MEDIA_CATEGORY,
         this.form.controls.altText.value,
       )
       .pipe(

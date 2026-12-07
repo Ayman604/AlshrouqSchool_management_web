@@ -36,7 +36,7 @@ export const appConfig: ApplicationConfig = {
     ),
 
     provideAnimations(),
-
+    
     provideToastr({
       timeOut: 4000,
       positionClass: 'toast-top-left',

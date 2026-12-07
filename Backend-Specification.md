@@ -236,6 +236,7 @@ AltText
 Categories
 1 = News
 2 = Gallery
+3 = OurTeam
 5 = OurPride
 Angular Service
 export interface MediaUploadResponse {

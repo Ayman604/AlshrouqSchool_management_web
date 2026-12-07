@@ -672,15 +672,21 @@
   }
 }
 
-@media (max-width: 768px) {
+/* @media (max-width: 768px) {
   .footer__container {
     grid-template-columns: 1fr;
   }
 
   .contact-bar__inner {
     flex-direction: column;
-    align-items: flex-end;
+    align-items: center;
     gap: 0.75rem;
+  }
+  
+  .social-qr-group .qr-code {
+    flex-basis: 100%;     
+    display: flex;
+    justify-content: center;
   }
 
   .contact-bar__divider--main {
@@ -710,7 +716,53 @@
   .footer__official-logos {
     justify-content: flex-start;
   }
+} */
+
+
+@media (max-width: 768px) {
+  /* 1) العنوان + التليفون + الإيميل */
+  .contact-details,
+  .contact-bar__divider--main {
+    display: none;
+  }
+
+  /* 2) الفاصل اللي بين السوشيال والـ QR */
+  .social-qr-group .contact-bar__divider {
+    display: none;
+  }
+
+  /* 3) QR جنب السوشيال في نفس السطر */
+  .social-qr-group {
+    justify-content: center;
+    gap:  8px;
+  }
+
+  /* 4) نخفي "QR Code" و"وصول سريع" ونسيب الرمز */
+  .social-qr-badge__text {
+    display: none;
+  }
+
+  .social-qr-badge {
+    padding: 0;
+    gap: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .social-qr-badge__frame {
+    width: 40px;
+    height: 40px;
+    padding: 3px;
+  }
+
+  .social-qr-badge__img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
 }
+
 
 @media (max-width: 600px) {
   .footer__container {

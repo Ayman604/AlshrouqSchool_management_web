@@ -1,11 +1,10 @@
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, DestroyRef, inject, signal, computed } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { Subject, catchError, finalize, of, switchMap, tap } from 'rxjs';
+import { forkJoin, catchError, finalize, map, of, switchMap, tap } from 'rxjs';
 
 import { OurTeamService } from '../../services/our-team.service';
 import { OurTeamItem } from '../../models/our-team.model';
-import { PaginationComponent } from '../../core/components/pagination/pagination.component';
 import { ContentSkeletonComponent } from '../../core/components/content-skeleton/content-skeleton.component';
 import { environment } from '../../../environments/environment';
 import {
@@ -16,71 +15,85 @@ import {
 @Component({
   selector: 'app-team',
   standalone: true,
-  imports: [RouterLink, PaginationComponent, ContentSkeletonComponent],
+  imports: [RouterLink, ContentSkeletonComponent],
   templateUrl: './team.component.html',
   styleUrl: './team.component.css',
 })
 export class TeamComponent {
   private readonly api = inject(OurTeamService);
   private readonly destroyRef = inject(DestroyRef);
-  private readonly refresh = new Subject<void>();
 
   readonly items = signal<OurTeamItem[]>([]);
   readonly loading = signal(true);
   readonly error = signal<string | null>(null);
 
-  readonly pageNumber = signal(1);
-  readonly pageSize = signal(9);
-  readonly totalPages = signal(0);
-  readonly totalCount = signal(0);
-
   readonly search = signal('');
-  readonly sortBy = signal<'title' | 'createdAt'>('title');
-  readonly sortDirection = signal<'asc' | 'desc'>('asc');
+  readonly activeIndex = signal(0);
 
   readonly apiBaseUrl = environment.apiUrl;
 
+  // هندسة الأسطوانة
+  private readonly angleStep = 34;    // زاوية كل بطاقة بالدرجات
+  private readonly radius = 520;      // نصف قطر الدايرة
+  private readonly visibleRange = 3;  // كام بطاقة تبان على كل جنب
+
+  // الفلترة بتحصل هنا على القائمة الكاملة اللي جاية من السيرفر
+  readonly filtered = computed(() => {
+    const term = this.norm(this.search());
+    if (!term) return this.items();
+    return this.items().filter(
+      (item) =>
+        this.norm(this.fileName(item.mediaAttachments?.[0]?.fileName ?? '')).includes(term) ||
+        this.norm(item.title).includes(term),
+    );
+  });
+
   constructor() {
-    this.refresh
+    this.loadPage();
+  }
+
+  private loadPage(): void {
+    this.api
+      .getPage({
+        pageIndex: 1,
+        pageSize: 100,
+        search: '',
+        sortBy: 'createdAt',
+        sortDirection: 'asc',
+      })
       .pipe(
         tap(() => {
           this.loading.set(true);
           this.error.set(null);
         }),
-        switchMap(() =>
-          this.api
-            .getPage({
-              pageIndex: this.pageNumber(),
-              pageSize: this.pageSize(),
-              search: this.search(),
-              sortBy: this.sortBy(),
-              sortDirection: this.sortDirection(),
-            })
-            .pipe(
-              catchError(() => {
-                this.error.set('تعذر تحميل بيانات المعلمين.');
-                return of({
-                  items: [],
-                  pageIndex: this.pageNumber(),
-                  pageSize: this.pageSize(),
-                  totalCount: 0,
-                  totalPages: 0,
-                });
+        switchMap((firstPage) => {
+          const remainingPages = Array.from(
+            { length: Math.max(0, firstPage.totalPages - 1) },
+            (_, index) =>
+              this.api.getPage({
+                pageIndex: index + 2,
+                pageSize: 100,
+                search: '',
+                sortBy: 'createdAt',
+                sortDirection: 'asc',
               }),
-              finalize(() => this.loading.set(false)),
-            ),
-        ),
+          );
+          return remainingPages.length
+            ? forkJoin([of(firstPage), ...remainingPages])
+            : of([firstPage]);
+        }),
+        map((pages) => pages.flatMap((page) => page.items)),
+        catchError(() => {
+          this.error.set('تعذر تحميل بيانات المعلمين.');
+          return of([] as OurTeamItem[]);
+        }),
+        finalize(() => this.loading.set(false)),
         takeUntilDestroyed(this.destroyRef),
       )
-      .subscribe((response) => {
-        this.items.set(response.items);
-        this.pageNumber.set(response.pageIndex);
-        this.pageSize.set(response.pageSize);
-        this.totalPages.set(response.totalPages);
-        this.totalCount.set(response.totalCount);
+      .subscribe((items) => {
+        this.items.set(items);
+        this.activeIndex.set(0);
       });
-
-    this.loadPage();
   }
 
   teacherName(item: OurTeamItem): string {
@@ -101,38 +114,101 @@ export class TeamComponent {
 
   onSearch(event: Event): void {
     this.search.set((event.target as HTMLInputElement).value);
-    this.pageNumber.set(1);
-    this.loadPage();
+    this.activeIndex.set(0);
   }
 
-  onSortChange(event: Event): void {
-    this.sortBy.set(
-      (event.target as HTMLSelectElement).value as 'title' | 'createdAt',
-    );
-    this.pageNumber.set(1);
-    this.loadPage();
+  clearSearch(): void {
+    this.search.set('');
+    this.activeIndex.set(0);
   }
 
-  onSortDirectionChange(event: Event): void {
-    this.sortDirection.set(
-      (event.target as HTMLSelectElement).value as 'asc' | 'desc',
-    );
-    this.pageNumber.set(1);
-    this.loadPage();
+  // ===== الأسطوانة =====
+
+  cardTransform(index: number): string {
+    const offset = this.offsetFor(index);
+    if (Math.abs(offset) > this.visibleRange) {
+      return 'translate3d(0px, 0px, -900px) rotateY(0deg)';
+    }
+    const angle = offset * this.angleStep;
+    const rad = (angle * Math.PI) / 180;
+    const x = Math.sin(rad) * this.radius;
+    const z = Math.cos(rad) * this.radius - this.radius;
+    return `translate3d(${x.toFixed(1)}px, 0px, ${z.toFixed(1)}px) rotateY(${angle}deg)`;
   }
 
-  onPageChange(page: number): void {
-    this.pageNumber.set(page);
-    this.loadPage();
+  cardOpacity(index: number): number {
+    const abs = Math.abs(this.offsetFor(index));
+    return abs > this.visibleRange ? 0 : Math.max(0.3, 1 - abs * 0.22);
   }
 
-  onPageSizeChange(size: number): void {
-    this.pageSize.set(size);
-    this.pageNumber.set(1);
-    this.loadPage();
+  cardZ(index: number): number {
+    return 100 - Math.abs(this.offsetFor(index));
   }
 
-  private loadPage(): void {
-    this.refresh.next();
+  isActive(index: number): boolean {
+    return this.offsetFor(index) === 0;
+  }
+
+  private offsetFor(index: number): number {
+    const n = this.filtered().length;
+    if (!n) return 0;
+    let d = index - this.activeIndex();
+    const half = n / 2;
+    if (d > half) d -= n;
+    if (d < -half) d += n;
+    return d;
+  }
+
+  next(): void {
+    this.goTo(this.activeIndex() + 1);
+  }
+
+  prev(): void {
+    this.goTo(this.activeIndex() - 1);
+  }
+
+  goTo(index: number): void {
+    const n = this.filtered().length;
+    if (!n) return;
+    this.activeIndex.set(((index % n) + n) % n);
+  }
+
+  onKeydown(event: KeyboardEvent): void {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') {
+      event.preventDefault();
+      this.next();
+    } else if (event.key === 'ArrowRight' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      this.prev();
+    }
+  }
+
+  // سحب بالماوس واللمس
+  private dragX = 0;
+
+  onDragStart(event: PointerEvent): void {
+    this.dragX = event.clientX;
+  }
+
+  onDragEnd(event: PointerEvent): void {
+    const dx = event.clientX - this.dragX;
+    if (Math.abs(dx) < 40) return;
+    if (dx > 0) this.prev();
+    else this.next();
+  }
+
+  private fileName(path: string): string {
+    const base = (path ?? '').split('/').pop() ?? '';
+    return base.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
+  }
+
+  private norm(s: string): string {
+    return (s ?? '')
+      .replace(/[أإآ]/g, 'ا')
+      .replace(/ى/g, 'ي')
+      .replace(/ة/g, 'ه')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .toLowerCase();
   }
 }

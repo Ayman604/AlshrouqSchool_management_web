@@ -1,0 +1,177 @@
+<main class="special-page">
+  <section class="special-hero" aria-labelledby="special-title">
+    <img class="hero-poster" [src]="heroPoster" alt="بيئة تعليمية داعمة" fetchpriority="high" />
+    <div class="hero-overlay"></div>
+    <div class="container hero-layout">
+      <div class="hero-content"><span class="eyebrow"><i class="fa-solid fa-sparkles" aria-hidden="true"></i> قسم
+          التربية الخاصة</span>
+        <h1 id="special-title">لكل طفل طريقته في التعلم</h1>
+        <p>اهتمام، تأهيل، تخاطب، متابعة سلوك، وتنمية قدرات.</p><a routerLink="/register" class="primary-action">سجل الآن
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
+      </div>
+      <div class="hero-video phone-frame">
+        <div class="phone-screen"><video #heroVideoElement loop playsinline preload="metadata" [poster]="heroPoster"
+            aria-label="فيديو تعريفي بقسم التربية الخاصة" (play)="onHeroPlay()" (pause)="onHeroPause()"
+            (ended)="onHeroPause()" (error)="onVideoError($event)">
+            <source [src]="heroVideo" type="video/mp4" />
+          </video>@if (!heroPlaying()) { <button type="button" class="video-play-overlay"
+            aria-label="تشغيل الفيديو التعريفي" (click)="playHeroVideo(heroVideoElement)"><i class="fa-solid fa-play"
+              aria-hidden="true"></i></button> }</div>
+        
+<!-- <button type="button" class="video-sound-btn" (click)="toggleHeroSound()"
+        [attr.aria-label]="heroMuted() ? 'تشغيل الصوت' : 'كتم الصوت'">
+  <i class="fa-solid" [class.fa-volume-xmark]="heroMuted()" [class.fa-volume-high]="!heroMuted()"></i>
+</button>   -->
+<!-- <button type="button" class="video-sound-btn" (click)="toggleHeroSound()"
+        [attr.aria-label]="heroMuted() ? 'تشغيل الصوت' : 'كتم الصوت'">
+  @if (heroMuted()) {
+    <i class="fa-solid fa-volume-xmark"></i>
+  } @else {
+    <i class="fa-solid fa-volume-high"></i>
+  }
+</button> -->
+<button
+  type="button"
+  class="video-sound-btn"
+  (click)="toggleHeroSound()"
+  [attr.aria-label]="heroMuted() ? 'تشغيل الصوت' : 'كتم الصوت'"
+>
+  <i
+    class="fa-solid"
+    [class.fa-volume-xmark]="heroMuted()"
+    [class.fa-volume-high]="!heroMuted()"
+    aria-hidden="true"
+  ></i>
+</button>
+
+    </div>
+    </div>
+  </section>
+
+  <section id="why" class="section why-section" aria-labelledby="why-title">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-kicker">ليه القسم ده</span>
+        <h2 id="why-title">رعاية تُبنى على فهم حقيقي</h2>
+        <p>نصغي لكل طفل، ونصمم له مساحة تساعده على التقدم بطريقته الخاصة.</p>
+      </div>
+      <div class="feature-grid">
+        @for (feature of features; track feature.title) {
+        <article class="feature-card">
+          <span class="icon-wrap"><i [class]="feature.icon" aria-hidden="true"></i></span>
+          <h3>{{ feature.title }}</h3>
+          <p>{{ feature.description }}</p>
+        </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section process-section" aria-labelledby="process-title">
+    <div class="container process-layout">
+      <div class="section-heading process-intro">
+        <span class="section-kicker">كيف نعمل</span>
+        <h2 id="process-title">رحلة واضحة، خطوة بعد خطوة</h2>
+        <p>من أول ملاحظة إلى كل إنجاز صغير، يعمل الفريق والأسرة في اتجاه واحد.</p>
+      </div>
+      <ol class="timeline">
+        @for (step of process; track step.number) {
+        <li class="timeline-item">
+          <span class="step-number">{{ step.number }}</span>
+          <div>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.description }}</p>
+          </div>
+        </li>
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section team-section" aria-labelledby="team-title">
+    <div class="container">
+      <div class="section-heading centered-heading"><span class="section-kicker">الفريق</span>
+        <h2 id="team-title">خبرات تعمل كفريق واحد</h2>
+      </div>
+      <div class="role-grid">
+        @for (role of roles; track role) { <div class="role-card"><i class="fa-solid fa-user-check"
+            aria-hidden="true"></i><span>{{ role }}</span></div> }
+      </div>
+    </div>
+  </section>
+
+  <!-- <section class="trust-section" aria-labelledby="trust-title">
+    <div class="container trust-layout">
+      <div class="certificate-badge"><i class="fa-solid fa-award" aria-hidden="true"></i><span>تقييم<br>واعتماد</span></div>
+      <div><span class="section-kicker">شهادات وتقييم</span><h2 id="trust-title">100% تقييم شركة تطوير التعليم</h2><p>نؤمن أن الثقة تبدأ من منهج واضح، متابعة دقيقة، ونتائج يمكن ملاحظتها.</p></div>
+    </div>
+  </section> -->
+  <section class="trust-section" aria-labelledby="trust-title">
+    <div class="container trust-layout">
+      <!-- إضافة صورة الإنجاز هنا -->
+      <div class="achievement-image-wrapper">
+        <img src="/images/gallery/SpecialAchievement.jpeg" alt="نسبة نجاح 100%" loading="lazy" />
+      </div>
+
+      <div class="trust-content">
+        <span class="section-kicker">شهادات وتقييم</span>
+        <h2 id="trust-title">100% تقييم شركة تطوير التعليم</h2>
+        <p>نؤمن أن الثقة تبدأ من منهج واضح، متابعة دقيقة، ونتائج يمكن ملاحظتها.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section video-section" aria-labelledby="video-title">
+    <div class="container">
+      <div class="section-heading">
+        <div><span class="section-kicker">معرض الفيديوهات</span>
+          <h2 id="video-title">لحظات صغيرة، أثر كبير</h2>
+        </div>
+        <p>نماذج بصرية خفيفة تحافظ على الخصوصية وتقرّبكم من تجربتنا.</p>
+      </div>
+      <div class="video-grid">
+        @for (video of videos; track video.title) {
+        <article class="video-card">
+          <div class="phone-frame">
+            <div class="phone-screen"><video #videoElement controls muted loop playsinline preload="none"
+                [poster]="video.poster" [attr.aria-label]="video.title" (play)="onVideoPlay(video)"
+                (pause)="onVideoPause(video)" (ended)="onVideoPause(video)" (error)="onVideoError($event)">
+                <source [src]="video.src" type="video/mp4" />
+              </video>@if (!isVideoPlaying(video)) { <button type="button" class="video-play-overlay"
+                [attr.aria-label]="'تشغيل فيديو ' + video.title" (click)="playVideo(video, videoElement)"><i
+                  class="fa-solid fa-play" aria-hidden="true"></i></button> }</div>
+          </div>
+          <div class="video-copy">
+            <h3>{{ video.title }}</h3>
+            <p>{{ video.description }}</p><span class="video-hint"></span>
+          </div>
+        </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section faq-section" aria-labelledby="faq-title">
+    <div class="container faq-layout">
+      <div class="section-heading"><span class="section-kicker">أسئلة شائعة</span>
+        <h2 id="faq-title">كل ما تحتاج معرفته</h2>
+        <p>إجابات مختصرة تساعدك على اتخاذ الخطوة الأولى بثقة.</p>
+      </div>
+      <div class="faq-list">
+        @for (faq of faqs; track faq.question) { <details>
+          <summary>{{ faq.question }}<i class="fa-solid fa-plus" aria-hidden="true"></i></summary>
+          <p>{{ faq.answer }}</p>
+        </details> }
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta" aria-labelledby="cta-title">
+    <div class="container">
+      <div><span class="section-kicker">ابدأ من هنا</span>
+        <h2 id="cta-title">خلّينا نكتشف طريق طفلك معاً</h2>
+        <p>الخطوة الأولى تبدأ بسؤال، ونحن هنا لنسمعك.</p>
+      </div><a routerLink="/register" class="primary-action">سجل الآن <i class="fa-solid fa-arrow-left"
+          aria-hidden="true"></i></a>
+    </div>
+  </section>
+</main>
