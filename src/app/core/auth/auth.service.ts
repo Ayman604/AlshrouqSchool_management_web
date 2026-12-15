@@ -26,25 +26,31 @@ export class AuthService {
   private readonly http = inject(HttpClient);
   private readonly state = inject(AuthStateService);
 
-  private readonly baseUrl =
-    `${environment.apiUrl}/Authentication`;
+  private readonly baseUrl = `${environment.apiUrl}/Authentication`;
+  private static readonly LOGGED_IN_KEY = 'isLoggedIn';
+
+  static hasSessionHint(): boolean {
+    return localStorage.getItem(AuthService.LOGGED_IN_KEY) === '1';
+  }
 
   private publicContext(skipGlobalError = false): HttpContext {
     let context = new HttpContext();
-
     if (skipGlobalError) {
       context = context.set(SKIP_GLOBAL_ERROR, true);
     }
-
     return context;
+  }
+
+  getCsrfToken(): Observable<{ token: string }> {
+    return this.http.get<{ token: string }>(
+      `${this.baseUrl}/csrf-token`,
+      { withCredentials: true } 
+    );
   }
 
   login(request: LoginRequest): Observable<AuthenticationResponse> {
     return this.http
-      .post<AuthenticationResponse>(
-        `${this.baseUrl}/login`,
-        request,
-      )
+      .post<AuthenticationResponse>(`${this.baseUrl}/login`, request)
       .pipe(
         tap((response) => {
           this.applyAuthResponse(response);
@@ -52,14 +58,9 @@ export class AuthService {
       );
   }
 
-  register(
-    request: RegisterRequest,
-  ): Observable<AuthenticationResponse> {
+  register(request: RegisterRequest): Observable<AuthenticationResponse> {
     return this.http
-      .post<AuthenticationResponse>(
-        `${this.baseUrl}/register`,
-        request,
-      )
+      .post<AuthenticationResponse>(`${this.baseUrl}/register`, request)
       .pipe(
         tap((response) => {
           this.applyAuthResponse(response);
@@ -76,106 +77,87 @@ export class AuthService {
         tap((user) => {
           this.state.setUser(user);
           this.state.markInitialized();
+          localStorage.setItem(AuthService.LOGGED_IN_KEY, '1');
         }),
         catchError(() => {
           this.state.clear();
           this.state.markInitialized();
+          localStorage.removeItem(AuthService.LOGGED_IN_KEY);
           return of(null);
         }),
       );
   }
 
-  logout(): Observable<void> {
-    return this.http
-      .post<void>(
-        `${this.baseUrl}/logout`,
-        {},
-        {
-          context: this.publicContext(true),
-        },
-      )
-      .pipe(
-        finalize(() => {
-          this.state.clear();
-        }),
-      );
-  }
-
-  forgotPassword(
-    request: ForgotPasswordRequest,
-  ): Observable<void> {
-    return this.http.post<void>(
-      `${this.baseUrl}/forgot-password`,
-      request,
-      {
-        context: this.publicContext(),
-      },
+logout(): Observable<void> {
+  return this.http
+    .post<void>(`${this.baseUrl}/logout`, {}, {
+      context: this.publicContext(true),
+    })
+    .pipe(
+      finalize(() => {
+        this.state.clear();
+        localStorage.removeItem(AuthService.LOGGED_IN_KEY);
+        this.getCsrfToken().subscribe();
+      }),
     );
-  }
+}
 
-  verifyResetOtp(
-    request: VerifyOtpRequest,
-  ): Observable<void> {
-    return this.http.post<void>(
-      `${this.baseUrl}/verify-reset-otp`,
-      request,
-      {
-        context: this.publicContext(),
-      },
+
+forgotPassword(request: ForgotPasswordRequest): Observable<void> {
+  return this.http.post<void>(`${this.baseUrl}/forgot-password`, request, {
+    context: this.publicContext(true),
+  });
+}
+
+verifyOtp(request: VerifyOtpRequest): Observable<void> {
+  return this.http.post<void>(`${this.baseUrl}/verify-otp`, request, {
+    context: this.publicContext(true),
+  });
+}
+
+resetPassword(request: ResetPasswordRequest): Observable<void> {
+  return this.http.post<void>(`${this.baseUrl}/reset-password`, request, {
+    context: this.publicContext(true),
+  });
+}
+
+changePassword(request: ChangePasswordRequest): Observable<void> {
+  return this.http.post<void>(`${this.baseUrl}/change-password`, request, {
+    context: this.publicContext(true),
+  });
+}
+
+deleteAccount(request: DeleteAccountRequest): Observable<void> {
+  return this.http
+    .post<void>(`${this.baseUrl}/delete-account`, request, {
+      context: this.publicContext(true),
+    })
+    .pipe(
+      finalize(() => {
+        this.state.clear();
+        localStorage.removeItem(AuthService.LOGGED_IN_KEY);
+      }),
     );
-  }
+}
 
-  resetPassword(
-    request: ResetPasswordRequest,
-  ): Observable<void> {
-    return this.http.post<void>(
-      `${this.baseUrl}/reset-password`,
-      request,
-      {
-        context: this.publicContext(),
-      },
-    );
-  }
+verifyEmail(request: VerifyEmailRequest): Observable<void> {
+  return this.http.post<void>(`${this.baseUrl}/verify-email`, request, {
+    context: this.publicContext(true),
+  });
+}
 
-  changePassword(
-    request: ChangePasswordRequest,
-  ): Observable<void> {
-    return this.http.put<void>(
-      `${this.baseUrl}/change-password`,
-      request,
-    );
-  }
+verifyResetOtp(request: VerifyOtpRequest): Observable<void> {
+  return this.http.post<void>(`${this.baseUrl}/verify-reset-otp`, request, {
+    context: this.publicContext(true),
+  });
+}
 
-  deleteAccount(
-    request: DeleteAccountRequest,
-  ): Observable<void> {
-    return this.http.delete<void>(
-      `${this.baseUrl}/delete-account`,
-      {
-        body: request,
-      },
-    );
-  }
+clearLocalState(): void {
+  this.state.clear();
+  localStorage.removeItem(AuthService.LOGGED_IN_KEY); 
+}
 
-  verifyEmail(
-    request: VerifyEmailRequest,
-  ): Observable<void> {
-    return this.http.post<void>(
-      `${this.baseUrl}/verify-email`,
-      request,
-      {
-        context: this.publicContext(),
-      },
-    );
-  }
-
-  clearLocalState(): void {
-    this.state.clear();
-  }
-
-  private applyAuthResponse(
-    response: AuthenticationResponse,
-  ): void {
+  private applyAuthResponse(response: AuthenticationResponse): void {
     const user: User = {
       nationalID: response.nationalID,
       displayName: response.displayName,
@@ -184,5 +166,9 @@ export class AuthService {
 
     this.state.setUser(user);
     this.state.markInitialized();
+    localStorage.setItem(AuthService.LOGGED_IN_KEY, '1');
+    
+    
+    this.getCsrfToken().subscribe();
   }
 }

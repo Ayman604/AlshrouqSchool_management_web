@@ -9,10 +9,11 @@ import { PaginationComponent } from '../../core/components/pagination/pagination
 import { ContentSkeletonComponent } from '../../core/components/content-skeleton/content-skeleton.component';
 import { environment } from '../../../environments/environment';
 import { placeholderImageUrl, resolveMediaUrl } from '../../core/utils/media-url.util';
+import { RevealDirective } from '../../shared/directives/reveal.directive';
 
 @Component({
   selector: 'app-news',
-  imports: [RouterLink, PaginationComponent, ContentSkeletonComponent],
+  imports: [RouterLink, PaginationComponent, ContentSkeletonComponent, RevealDirective],
   templateUrl: './news.component.html',
   styleUrl: './news.component.css'
 })

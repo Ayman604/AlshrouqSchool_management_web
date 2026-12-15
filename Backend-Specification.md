@@ -1,12 +1,12 @@
 Frontend Integration Guide — SchoolSystem API
 1. API Configuration
-في التطوير استخدم:
+:استخدم في التطوير والبرودكشن. مش عنوان كامل.
 export const environment = {
-  apiUrl: 'https://localhost:7102/api'
+  apiUrl: '/api'
 };
 في Production سيتغير الرابط حسب السيرفر. لا تفترضوا أن رابط التطوير سيبقى كما هو.
 
-لا تستخدموا Proxy الآن. جرّبوا الاتصال المباشر أولًا.
+إحنا عملنا الـ dev proxy واشتغل، وهو الأنضف لأنه بيخلي التطوير مطابق للبرودكشن بالظبط: same-origin، الكوكي first-party، Angular بيضيف هيدر الـ XSRF لوحده، ومفيش CORS خالص.
 2. Authentication Strategy
 الـ backend يستخدم:
 JWT داخل HttpOnly Cookie
@@ -15,12 +15,10 @@ access_token
 الخصائص:
 HttpOnly = true
 Secure = true
-SameSite = None
+SameSite = Lax
 Path = /
 Expires = ساعتان
-بما أن Angular والـ API على Origins مختلفة، يجب إرسال:
-withCredentials: true
-في كل الطلبات، ويفضل تنفيذ ذلك من خلال Interceptor واحد.
+الفرونت والـ API على نفس الـ Origin (dev proxy محليًا، وPages Function في الإنتاج)، فالكوكي first-party وبتتبعت تلقائيًا. مفيش CORS، ومفيش `withCredentials` في الكود.
 
 ممنوع:
 localStorage
@@ -156,38 +154,26 @@ POST /api/Authentication/logout
 - backend يمسح access_token.
 - Angular يمسح بيانات المستخدم من الذاكرة.
 - التوجيه إلى Login.
-8. CORS وCross-Origin Cookies
-بما أن الـ frontend والـ API قد يكونان على Origins مختلفة، يجب أن يستخدم Angular:
-withCredentials: true
-ويجب أن يكون backend مضبوطًا على:
-builder.Services.AddCors(options =>
-{
-    options.AddPolicy(
-        "DevelopmentPolicy",
-        policy =>
-        {
-            policy
-                .WithOrigins(
-                    builder.Configuration[
-                        "URLs:ClientURL"]!)
-                .AllowCredentials()
-                .AllowAnyHeader()
-                .AllowAnyMethod();
-        });
-});
-في appsettings.Development.json:
-{
-  "URLs": {
-    "BaseURL": "https://localhost:7102/",
-    "ClientURL": "http://localhost:4200"
-  }
-}
-في Production يجب وضع رابط Angular الحقيقي في:
-URLs:ClientURL
+8. Same-Origin وCORS
+كل حاجة same-origin، فالـ CORS مش مستخدم ومش محتاجينه:
+
+- التطوير: `npm start` بيشغّل `proxy.conf.json` اللي بيحوّل `/api` إلى `https://localhost:7102`، فالطلبات من `http://localhost:4200` بتبقى same-origin.
+- الإنتاج: Cloudflare Pages Function بتحوّل `/api/*` لنفس الـ API، فالطلبات same-origin برضه.
+
+النتيجة:
+- الكوكي first-party وبتتبعت تلقائيًا مع كل طلب.
+- Angular بيضيف هيدر الـ XSRF لوحده.
+- لو ظهر طلب cross-origin، ده bug في الإعداد مش حاجة نعملها workaround.
+
 ممنوع:
-.AllowAnyOrigin()
-مع:
-.AllowCredentials()
+- `withCredentials` مضاف يدوي في أي service أو interceptor.
+- أي عنوان API كامل (host وport) في الكود. `environment.apiUrl` دايمًا `/api`.
+- `.AllowAnyOrigin()` مع `.AllowCredentials()` في الباك.
+
+اختبار مطلوب:
+- طلب من الواجهة بينجح.
+- طلب من Origin غير مسموح بيرجع 403.
+
 9. CSRF
 لأن Cookie يتم إرسالها تلقائيًا، يجب أن تكون الطلبات القادمة من Origin غير مسموح به مرفوضة.
 
@@ -424,7 +410,53 @@ export interface PaginatedPostResponse {
   totalCount: number;
   totalPages: number;
 }
-19. Error Handling
+19. Attendance (الحضور اليومي)
+كل الطلبات تحت `/api` وبتستخدم كوكي الجلسة، ومفيش `Authorization` header. كل POST محتاج توكن CSRF اللي الـ interceptor بيجيبه.
+
+19.1 تسجيل حضور طالب
+```
+POST /api/attendance/record
+{ "studentId": 1, "date": "2026-12-14", "status": 1 }
+```
+- `date` بصيغة `YYYY-MM-DD`.
+- `status` قيمة من `StudentAttendanceStatus`: Present أو Absent أو Late. خد الأرقام الفعلية من الـ enum في الباك قبل التنفيذ.
+- 201 عند النجاح. 400 لو اليوم مش معرّف أو يوم إجازة أو الحالة غلط. 403 لو الصلاحية مش مسموحة. 404 لو الطالب مش موجود.
+- التسجيل التاني لنفس الطالب ونفس اليوم **بيحدّث الحالة الظاهرة** ومش بيرجّع خطأ.
+
+19.2 قراءة حضور طالب في يوم
+```
+GET /api/attendance/day?studentId=1&date=2026-12-14
+```
+- 200 مع السجل لو موجود.
+- **204 No Content لو مفيش تسجيل**، ومعناها "لسه ما اتسجّلش" وليست غياب.
+
+19.3 قائمة طلاب الشعبة في يوم
+```
+GET /api/attendance/section?classSectionId=1&date=2026-12-14
+```
+- 200 بقائمة الطلاب المسجلين في الشعبة في اليوم ده، وكل طالب معاه حالته أو `null` لو لسه ما اتسجّلش.
+- 403 لو المستخدم معلم ومش بيدرّس الشعبة دي. 404 لو الشعبة مش موجودة.
+- أسماء الحقول النهائية للـ DTO تُراجع من `School.Shared/DTOs/AttendanceDTOs` قبل التنفيذ.
+
+19.4 تعريف يوم دوام أو إجازة
+```
+POST /api/calendar/days
+{ "date": "2026-12-14", "isSchoolDay": true }
+```
+- أدمن وسوبر أدمن فقط. 201 عند النجاح.
+
+19.5 قراءة أيام التقويم في نطاق
+```
+GET /api/calendar/days?from=2026-12-01&to=2026-12-31
+```
+- 200 بقائمة الأيام المعرّفة. اليوم اللي مش في القائمة معناه غير معرّف، ومينفعش يتسجل عليه حضور.
+
+قواعد لازم تظهر في الواجهة:
+- قبل أي تسجيل، اليوم لازم يكون معرّف و`isSchoolDay = true`، وإلا الـ POST بيرجع 400 ورسالة واضحة.
+- `null` في حالة الطالب معناها مفيش تسجيل، وممنوع تظهر كغياب.
+- المعلم يسجّل ويعدّل النهارده بس ولطلاب شعبه. الأدمن يسجّل لأي طالب النهارده. السوبر أدمن يعدّل أي يوم فات.
+
+20. Error Handling
 400 = Validation Error
 401 = Cookie غير موجودة أو منتهية
 403 = لا توجد صلاحية أو Origin غير مسموح
@@ -435,7 +467,7 @@ export interface PaginatedPostResponse {
 في 403:
 اعرض Unauthorized
 في 400 اعرض رسائل validation القادمة من backend.
-20. اختبار التكامل
+21. اختبار التكامل
 اختبروا بالترتيب:
 1. Login.
 2. تأكدوا أن response لا يحتوي Token.
@@ -457,4 +489,10 @@ export interface PaginatedPostResponse {
 18. Permanent Delete.
 19. التأكد من حذف Gallery Media من Database وImageKit.
 20. تجربة Origin غير مسموح به والتأكد من 403.
+21. تعريف يوم دوام عبر POST /api/calendar/days.
+22. تسجيل حضور طالب والتأكد من 201.
+23. قراءة حضور نفس الطالب والتأكد من الحالة.
+24. قراءة حضور طالب مش متسجل والتأكد من 204 وليس غياب.
+25. تسجيل نفس الطالب تاني في نفس اليوم والتأكد إن الحالة اتحدثت ومفيش خطأ.
+26. قراءة قائمة طلاب الشعبة والتأكد إن الحالة null للطلاب اللي لسه ما اتسجلوش.
 ملاحظات أمنية

@@ -142,7 +142,7 @@ h6 {
 }
 
 /* Scroll reveal animation */
-@keyframes fadeInUp {
+/* @keyframes fadeInUp {
   from {
     opacity: 0;
     transform: translateY(30px);
@@ -175,8 +175,57 @@ h6 {
 
 .animate-delay-1 { animation-delay: 0.15s; opacity: 0; }
 .animate-delay-2 { animation-delay: 0.3s; opacity: 0; }
-.animate-delay-3 { animation-delay: 0.45s; opacity: 0; }
+.animate-delay-3 { animation-delay: 0.45s; opacity: 0; } */
+/*new*/
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(30px);
+}
 
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 520ms cubic-bezier(.22, 1, .36, 1),
+    transform 520ms cubic-bezier(.22, 1, .36, 1);
+}
+
+[data-reveal-delay='100'] {
+  transition-delay: 120ms;
+}
+
+[data-reveal-delay='150'] {
+  transition-delay: 180ms;
+}
+
+[data-reveal-delay='200'] {
+  transition-delay: 220ms;
+}
+
+[data-reveal-delay='250'] {
+  transition-delay: 250ms;
+}
+
+[data-reveal-delay='300'] {
+  transition-delay: 300ms;
+}
+
+[data-reveal-delay='300'] {
+  transition-delay: 300ms;
+}
+
+[data-reveal-delay='350'] {
+  transition-delay: 350ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-hidden,
+  .reveal-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+/*end new*/
 .page-title {
   color: var(--primary-green);
   font-weight: 800;

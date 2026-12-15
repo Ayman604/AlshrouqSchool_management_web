@@ -35,14 +35,14 @@ export class HeaderComponent {
     { path: '/studentsGate/students-home#results', label: 'نتائج الامتحانات' }
   ];
   readonly navLinks: NavLink[] = [
-    { path: '/', label: 'الرئيسية' },
+    { path: '/home', label: 'الرئيسية' },
     { path: '/team', label: 'فريقنا' },
     { path: '/about', label: 'عن المدارس' },
-    { path: '/news', label: 'الأخبار والفعاليات' },
+    { path: '/news', label: 'الأخبار' },
     { path: '/gallery', label: 'المعرض' },
     { path: '/pride', label: 'الإنجازات' },
-    { path: '/special-education', label: 'قسم التربية الخاصة' },
-    { path: '/careers', label: 'وظائفنا' },
+    { path: '/special-education', label: 'التربية الخاصة' },
+    { path: '/careers', label: 'الوظائف' },
 
     { path: '/contact', label: 'تواصل معنا' },
     // { path: '/teachersGate/teacher-dashboard', label: 'بوابة المعلمين' },

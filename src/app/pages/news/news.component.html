@@ -1,8 +1,8 @@
 <section class="page-section">
   <div class="container">
-    <h1 class="page-title"><i class="fa-solid fa-bullhorn"></i> الأخبار والفعاليات</h1>
+    <h1 class="page-title" appReveal><i class="fa-solid fa-bullhorn"></i> الأخبار والفعاليات</h1>
 
-    <div class="filters-bar">
+    <div class="filters-bar" appReveal>
       <label>
   <span>ترتيب حسب</span>
   <select (change)="onSortChange($event)" [disabled]="loading()">
@@ -57,7 +57,7 @@
   [class.news-grid--12]="pageSize() === 12"
 >
         @for (item of items(); track item.id) {
-          <article class="news-card">
+          <article class="news-card" appReveal>
             <a [routerLink]="['/news', item.id]" class="news-card-link">
               <div class="news-cover">
                 <!-- <img

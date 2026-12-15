@@ -8,11 +8,13 @@ import { PaginationComponent } from '../../core/components/pagination/pagination
 import { ContentSkeletonComponent } from '../../core/components/content-skeleton/content-skeleton.component';
 import { environment } from '../../../environments/environment';
 import { placeholderImageUrl, resolveMediaUrl } from '../../core/utils/media-url.util';
+import { RevealDirective } from '../../shared/directives/reveal.directive';
 
 @Component({
   selector: 'app-gallery',
   standalone: true,
-  imports: [PaginationComponent, ContentSkeletonComponent],
+  imports: [PaginationComponent, ContentSkeletonComponent,  RevealDirective,
+],
   templateUrl: './gallery.component.html',
   styleUrl: './gallery.component.css'
 })

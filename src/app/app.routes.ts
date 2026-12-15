@@ -259,5 +259,6 @@ export const routes: Routes = [
   //   loadComponent: () =>
   //     import('./pages/teacher-login/teacher-login.component').then((m) => m.TeacherLoginComponent),
   // },
-  { path: '**', redirectTo: 'home' },
+  { path: '', redirectTo: 'home', pathMatch: 'full' },
+  { path: '**', redirectTo: '' },
 ];

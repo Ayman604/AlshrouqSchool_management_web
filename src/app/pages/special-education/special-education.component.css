@@ -45,8 +45,20 @@
   margin-inline: auto;
   text-align: center;
 }
-.hero-layout { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr; align-items: center; gap: 2.5rem; padding-block: 4rem; }
-.hero-video { width: min(70vw, 330px); margin-inline: auto; animation: float 5s ease-in-out infinite; }
+.hero-layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 2.5rem;
+  padding-block: 4rem;
+}
+.hero-video {
+  width: min(70vw, 330px);
+  margin-inline: auto;
+  animation: float 5s ease-in-out infinite;
+}
 .eyebrow,
 .section-kicker {
   display: inline-flex;
@@ -58,18 +70,25 @@
   letter-spacing: 0.04em;
 }
 
-
-
-.video-sound-btn{
-  position:absolute; top:10px; right:10px;
-  width:34px; height:34px; border-radius:50%;
-  border:1px solid rgba(255,255,255,.25);
-  background:rgba(10,26,48,.78);
-  color:#fff; font-size:13px; line-height:1;
-  display:grid; place-items:center;
-  padding:0; cursor:pointer; z-index:3;
-  contain:paint;
-  transform:translateZ(0);
+.video-sound-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(10, 26, 48, 0.78);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+  z-index: 3;
+  contain: paint;
+  transform: translateZ(0);
 }
 /* video-sound-btn:hover{ background:rgba(10,26,48,.85); }
 
@@ -121,7 +140,7 @@
 .video-sound-btn:hover {
   background: var(--primary-dark);
   border-color: var(--gold);
-} 
+}
 
 .hero-content p {
   margin: 0 auto 2rem;
@@ -311,7 +330,7 @@
 }
 .achievement-image-wrapper img {
   width: 100%;
-  max-width: 300px; 
+  max-width: 300px;
   height: auto;
   border-radius: var(--radius);
   box-shadow: var(--shadow-md);
@@ -351,18 +370,113 @@
   grid-template-columns: 1fr;
   gap: 1rem;
 }
-.video-card { display: grid; justify-items: center; text-align: center; transition: transform .4s ease-in-out; }
-.video-card:hover { transform: translateY(-6px); }
-.phone-frame { position: relative; aspect-ratio: 9 / 16; border: 12px solid var(--phone-bezel, #1a1a1a); border-radius: 40px; overflow: hidden; background: var(--primary-dark); box-shadow: 0 20px 40px rgb(0 0 0 / 40%); transition: transform .4s ease-in-out, box-shadow .4s ease-in-out, border-color .4s ease-in-out; }
-.phone-frame::before { content: ''; position: absolute; top: 7px; left: 50%; z-index: 3; width: 34%; height: 18px; transform: translateX(-50%); border-radius: 999px; background: var(--phone-bezel, #1a1a1a); }
-.phone-screen { width: 100%; height: 100%; overflow: hidden; border-radius: 28px; background: var(--primary-dark); }
-.phone-screen video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.video-card .phone-frame { width: min(100%, 250px); border-color: color-mix(in srgb, var(--phone-bezel, #1a1a1a) 92%, var(--gold)); }
-.video-card:hover .phone-frame, .video-card:focus-within .phone-frame { transform: scale(1.025); border-color: var(--gold); box-shadow: 0 20px 45px color-mix(in srgb, var(--gold) 25%, transparent); }
-.video-copy { padding: 1rem .5rem 1.2rem; }
-.video-hint { display: block; margin-top: .55rem; color: var(--text-muted); font-size: .8rem; }
-.video-play-overlay { position: absolute; inset: 50% auto auto 50%; z-index: 4; display: grid; place-items: center; width: 64px; height: 64px; min-height: 64px; transform: translate(-50%, -50%); border: 1px solid var(--gold); border-radius: 50%; background: color-mix(in srgb, var(--navy) 82%, transparent); color: var(--gold); cursor: pointer; box-shadow: var(--shadow-md); transition: transform var(--transition), background-color var(--transition), box-shadow var(--transition); }
-.video-play-overlay:hover, .video-play-overlay:focus-visible { transform: translate(-50%, -50%) scale(1.1); background: var(--gold); color: var(--navy); box-shadow: 0 0 0 8px color-mix(in srgb, var(--gold) 20%, transparent); }
+.video-card {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  transition: transform 0.4s ease-in-out;
+}
+.video-card:hover {
+  transform: translateY(-6px);
+}
+.phone-frame {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  border: 12px solid var(--phone-bezel, #1a1a1a);
+  border-radius: 40px;
+  overflow: hidden;
+  background: var(--primary-dark);
+  box-shadow: 0 20px 40px rgb(0 0 0 / 40%);
+  transition:
+    transform 0.4s ease-in-out,
+    box-shadow 0.4s ease-in-out,
+    border-color 0.4s ease-in-out;
+}
+.phone-frame::before {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  z-index: 3;
+  width: 34%;
+  height: 18px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: var(--phone-bezel, #1a1a1a);
+}
+.phone-screen {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--primary-dark);
+}
+
+.phone-screen video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.video-card .phone-frame {
+  width: min(100%, 250px);
+  border-color: color-mix(in srgb, var(--phone-bezel, #1a1a1a) 92%, var(--gold));
+
+}
+.video-card:hover .phone-frame,
+.video-card:focus-within .phone-frame {
+  transform: scale(1.025);
+  border-color: var(--gold);
+  box-shadow: 0 20px 45px color-mix(in srgb, var(--gold) 25%, transparent);
+}
+.video-copy {
+  padding: 1rem 0.5rem 1.2rem;
+}
+.video-hint {
+  display: block;
+  margin-top: 0.55rem;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.phone-screen iframe,
+.phone-screen .video-thumbnail {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* لملء إطار الهاتف بشكل جميل */
+  border: 0;
+  display: block;
+  border-radius: inherit;
+}
+
+.video-play-overlay {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  min-height: 64px;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--navy) 82%, transparent);
+  color: var(--gold);
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition:
+    transform var(--transition),
+    background-color var(--transition),
+    box-shadow var(--transition);
+}
+.video-play-overlay:hover,
+.video-play-overlay:focus-visible {
+  transform: translate(-50%, -50%) scale(1.1);
+  background: var(--gold);
+  color: var(--navy);
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--gold) 20%, transparent);
+}
 .video-copy h3 {
   margin-top: 0;
 }
@@ -427,9 +541,19 @@
   }
 }
 @media (min-width: 992px) {
-  .hero-layout { grid-template-columns: 1fr 1fr; gap: 5rem; }
-  .hero-video { grid-column: 1; grid-row: 1; width: min(26vw, 360px); }
-  .hero-content { grid-column: 2; grid-row: 1; }
+  .hero-layout {
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+  }
+  .hero-video {
+    grid-column: 1;
+    grid-row: 1;
+    width: min(26vw, 360px);
+  }
+  .hero-content {
+    grid-column: 2;
+    grid-row: 1;
+  }
   .hero-content {
     margin-inline-start: max(1rem, calc((100vw - var(--content-max)) / 2));
     margin-inline-end: auto;
@@ -453,11 +577,41 @@
     align-items: center;
     justify-content: space-between;
   }
-  .video-grid { grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
-  .trust-layout { grid-template-columns: auto 1fr; gap: 4rem; }
+  .video-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+  }
+  .trust-layout {
+    grid-template-columns: auto 1fr;
+    gap: 4rem;
+  }
 }
-@media (prefers-reduced-motion: reduce) { .hero-video, .team-floating-icon { animation: none; } }
-@media (max-width: 600px) { .phone-frame { border-width: 4px; border-radius: 24px; box-shadow: 0 10px 22px rgb(0 0 0 / 24%); } .phone-screen { border-radius: 18px; } .phone-frame::before { top: 4px; width: 28%; height: 9px; } .video-play-overlay { width: 54px; height: 54px; min-height: 54px; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-video,
+  .team-floating-icon {
+    animation: none;
+  }
+}
+@media (max-width: 600px) {
+  .phone-frame {
+    border-width: 4px;
+    border-radius: 24px;
+    box-shadow: 0 10px 22px rgb(0 0 0 / 24%);
+  }
+  .phone-screen {
+    border-radius: 18px;
+  }
+  .phone-frame::before {
+    top: 4px;
+    width: 28%;
+    height: 9px;
+  }
+  .video-play-overlay {
+    width: 54px;
+    height: 54px;
+    min-height: 54px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

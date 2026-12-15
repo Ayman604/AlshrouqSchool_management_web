@@ -8,7 +8,9 @@ import { PrideService } from '../../services/pride.service';
 import { NewsListItem } from '../../models/news.model';
 import { PrideListItem } from '../../models/pride.model';
 import { environment } from '../../../environments/environment';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { placeholderImageUrl, resolveMediaUrl } from '../../core/utils/media-url.util';
+import { RevealDirective } from '../../shared/directives/reveal.directive';
 
 interface HeroSlide {
   image: string;
@@ -30,7 +32,7 @@ interface QuickLink {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterLink, DatePipe],
+  imports: [RouterLink, DatePipe, RevealDirective],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })
@@ -38,9 +40,25 @@ export class HomeComponent implements OnInit, OnDestroy {
   private readonly newsService = inject(NewsService);
   private readonly prideService = inject(PrideService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly sanitizer = inject(DomSanitizer);
   private slideInterval?: ReturnType<typeof setInterval>;
 
   currentSlide = signal(0);
+
+  readonly videoPlaying = signal(false);
+  private embedUrl?: SafeResourceUrl;
+
+  get videoEmbedUrl(): SafeResourceUrl {
+    this.embedUrl ??= this.sanitizer.bypassSecurityTrustResourceUrl(
+      'https://www.youtube-nocookie.com/embed/r5-AC0TU2bg?autoplay=1&rel=0&modestbranding=1&playsinline=1'
+    );
+    return this.embedUrl;
+  }
+
+  playVideo(): void {
+    this.videoPlaying.set(true);
+  }
+
 
   readonly slides: HeroSlide[] = [
     {
