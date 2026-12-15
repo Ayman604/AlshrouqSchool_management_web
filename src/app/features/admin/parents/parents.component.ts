@@ -1,0 +1,14 @@
+import { Component, inject, signal } from '@angular/core';
+import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { HttpErrorResponse } from '@angular/common/http';
+import { AdminParentsService } from '../services/admin-parents.service';
+import { ParentDto } from '../models/parent.model';
+@Component({ selector: 'app-admin-parents', standalone: true, imports: [FormsModule, ReactiveFormsModule], templateUrl: './parents.component.html', styleUrl: './parents.component.css' }) export class ParentsComponent {
+  private readonly api = inject(AdminParentsService); private readonly fb = inject(FormBuilder); readonly items = signal<ParentDto[]>([]); readonly loading = signal(false); readonly saving = signal(false); readonly error = signal(''); readonly pageIndex = signal(1); readonly pageSize = 10; readonly totalCount = signal(0); readonly showForm = signal(false); readonly fieldErrors = signal<Record<string, string>>({}); search = '';
+  readonly form = this.fb.nonNullable.group({ fullName: ['', Validators.required], email: ['', [Validators.required, Validators.email]], nationalId: ['', Validators.required], password: ['', Validators.required] });
+  ngOnInit(): void { this.load(); }
+  load(pageIndex = this.pageIndex()): void { this.loading.set(true); this.error.set(''); this.pageIndex.set(pageIndex); this.api.list({ search: this.search, pageIndex, pageSize: this.pageSize }).subscribe({ next: r => { this.items.set(r.data); this.totalCount.set(r.count); this.loading.set(false); }, error: () => { this.items.set([]); this.totalCount.set(0); this.loading.set(false); this.error.set('تعذر تحميل قائمة أولياء الأمور.'); } }); }
+  create(): void { if (this.form.invalid) { this.form.markAllAsTouched(); return; } this.saving.set(true); this.fieldErrors.set({}); this.api.create(this.form.getRawValue()).subscribe({ next: () => { this.saving.set(false); this.form.reset(); this.showForm.set(false); this.load(1); }, error: (err: HttpErrorResponse) => { this.saving.set(false); this.setErrors(err); } }); }
+  private setErrors(err: HttpErrorResponse): void { const details = err.error?.errors ?? err.error?.fieldErrors ?? {}; const errors: Record<string, string> = {}; for (const key of ['fullName', 'email', 'nationalId', 'password']) { const value = details[key] ?? details[key[0].toUpperCase() + key.slice(1)]; if (Array.isArray(value)) errors[key] = value.join('، '); else if (typeof value === 'string') errors[key] = value; } if (err.status === 409 && !errors['nationalId']) errors['nationalId'] = 'رقم الهوية مستخدم بالفعل.'; if (err.status === 400 && !Object.keys(errors).length) this.error.set('تحقق من البيانات المدخلة.'); if (err.status !== 400 && err.status !== 409) this.error.set('تعذر إضافة ولي الأمر.'); this.fieldErrors.set(errors); }
+  get totalPages(): number { return Math.max(1, Math.ceil(this.totalCount() / this.pageSize)); }
+}

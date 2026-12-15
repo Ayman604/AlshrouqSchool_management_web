@@ -1,0 +1,22 @@
+<section class="students-page" dir="rtl">
+  <div class="page-heading"><h1>الطلاب</h1><button class="admin-btn admin-btn--primary" (click)="openForm()">إضافة طالب</button></div>
+  @if (showForm()) { <form class="admin-card student-form" [formGroup]="form" (ngSubmit)="create()">
+    <label>رقم الطالب<input class="admin-input" formControlName="studentNumber"><small>{{fieldErrors()['studentNumber']}}</small></label>
+    <label>الاسم الكامل<input class="admin-input" formControlName="fullName"><small>{{fieldErrors()['fullName']}}</small></label>
+    <label>تاريخ الميلاد الميلادي<input class="admin-input" type="date" formControlName="gregorianBirthDate" (change)="onGregorianDateChange()"><small>{{fieldErrors()['gregorianBirthDate']}}</small></label>
+    <label>نظام إدخال التاريخ<select class="admin-input" formControlName="birthDateInputSystem"><option [ngValue]="1">ميلادي</option><option [ngValue]="2">هجري</option></select><small>{{fieldErrors()['birthDateInputSystem']}}</small></label>
+    <label>السنة الهجرية<input class="admin-input" type="number" formControlName="hijriBirthYear"><small>{{fieldErrors()['hijriBirthYear']}}</small></label>
+    <label>الشهر الهجري<input class="admin-input" type="number" min="1" max="12" formControlName="hijriBirthMonth"><small>{{fieldErrors()['hijriBirthMonth']}}</small></label>
+    <label>اليوم الهجري<input class="admin-input" type="number" min="1" max="30" formControlName="hijriBirthDay"><small>{{fieldErrors()['hijriBirthDay']}}</small></label>
+    <label>ولي الأمر<select class="admin-input" formControlName="parentUserId"><option value="">اختر ولي الأمر</option>@for (parent of parents(); track parent.id) { <option [value]="parent.id">{{parent.fullName || 'ولي أمر'}} — {{parent.nationalId || parent.id}}</option> }</select><small>{{fieldErrors()['parentUserId']}}</small></label>
+    <button class="admin-btn admin-btn--primary" [disabled]="saving()">{{saving() ? 'جارٍ الحفظ...' : 'حفظ'}}</button>
+  </form> }
+  <div class="admin-card tools"><input class="admin-input" [(ngModel)]="search" (keyup.enter)="load(1)" placeholder="بحث عن طالب" aria-label="بحث عن طالب"><button class="admin-btn admin-btn--primary" (click)="load(1)">بحث</button></div>
+  @if (loading()) { <p class="message">جارٍ تحميل الطلاب...</p> }
+  @else if (error()) { <p class="error">{{ error() }}</p> }
+  @else if (!items().length) { <p class="message">لا توجد طلاب.</p> }
+  @else {
+    <div class="admin-card admin-table-wrap"><table class="admin-table"><thead><tr><th>رقم الطالب</th><th>الاسم الكامل</th><th>تاريخ الميلاد الميلادي</th><th>تاريخ الميلاد الهجري</th><th>إجراءات</th></tr></thead><tbody>@for (student of items(); track student.id) { <tr><td>{{student.studentNumber}}</td><td>{{student.fullName}}</td><td>{{student.gregorianBirthDate}}</td><td>{{student.hijriBirthYear}}/{{student.hijriBirthMonth}}/{{student.hijriBirthDay}}</td><td><button class="admin-btn" (click)="openEnrollment(student.id)">تسجيل في شعبة</button> <button class="admin-btn" (click)="toggleEnrollments(student.id)">تسجيلات الطالب</button>@if (enrollmentStudentId() === student.id) { <div class="inline-form"><select class="admin-input" [(ngModel)]="selectedSection[student.id]"><option [ngValue]="null">اختر الشعبة</option>@for (section of sections(); track section.id) { <option [ngValue]="section.id">{{section.name}}</option> }</select><input class="admin-input" type="date" [(ngModel)]="fromDates[student.id]"><button class="admin-btn admin-btn--primary" (click)="saveEnrollment(student.id)">حفظ التسجيل</button></div><p class="error">{{enrollmentErrors()[student.id]}}</p> }@if (openStudentId() === student.id) { <div><h3>تسجيلات الطالب</h3>@for (enrollment of enrollmentsByStudent()[student.id] || []; track enrollment.id) { <div class="enrollment-row"><span>{{enrollment.classSection?.name || 'الشعبة ' + enrollment.classSectionId}}</span><span>{{enrollment.fromDate}}</span><span>{{enrollment.toDate ? 'مغلق' : 'مفتوح'}}</span>@if (!enrollment.toDate) { <input class="admin-input" type="date" [(ngModel)]="closeDates[enrollment.id]"><button class="admin-btn" (click)="closeEnrollment(student.id, enrollment.id)">إلغاء</button> }</div> } @empty { <p>لا توجد تسجيلات.</p> }</div> }</td></tr> }</tbody></table></div>
+    <div class="pager"><button class="admin-btn" [disabled]="pageIndex() <= 1" (click)="load(pageIndex() - 1)">السابق</button><span>{{ pageIndex() }} / {{ totalPages }}</span><button class="admin-btn" [disabled]="pageIndex() >= totalPages" (click)="load(pageIndex() + 1)">التالي</button></div>
+  }
+</section>

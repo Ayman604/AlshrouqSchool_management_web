@@ -1,0 +1,11 @@
+<section class="calendar-page" dir="rtl">
+  <div class="calendar-card">
+    <div class="heading"><h1>أيام الدوام</h1><div class="month-controls"><button type="button" (click)="previousMonth()" aria-label="الشهر السابق">السابق</button><strong>{{ monthTitle() }}</strong><button type="button" (click)="nextMonth()" aria-label="الشهر التالي">التالي</button></div></div>
+    <p class="hint">اضغط على أي يوم لتبديل حالته. اليوم غير المعرّف لن يُسجّل عليه حضور حتى يتم تعريفه.</p>
+    @if (loading()) { <p class="message">جارٍ التحميل...</p> }
+    @if (message()) { <p class="error">{{ message() }}</p> }
+    <div class="legend"><span class="school">دوام</span><span class="holiday">إجازة</span><span class="undefined">غير معرّف</span></div>
+    <div class="weekdays">@for (day of ['السبت','الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة']; track day) { <span>{{ day }}</span> }</div>
+    <div class="grid">@for (cell of cells(); track $index) { @if (cell.date) { <button type="button" class="day" [class.school]="cell.state === 'school'" [class.holiday]="cell.state === 'holiday'" [class.undefined]="cell.state === 'undefined'" (click)="toggle(cell)">{{ cell.day }}</button> } @else { <span class="empty"></span> } }</div>
+  </div>
+</section>

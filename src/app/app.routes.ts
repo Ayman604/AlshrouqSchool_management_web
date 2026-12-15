@@ -5,6 +5,48 @@ import { adminGuard } from './core/guards/admin.guard';
 import { canDeactivateGuard } from './features/admin/shared/can-deactivate.guard';
 
 export const routes: Routes = [
+  // {
+  //   path: 'student-portal',
+  //   loadComponent: () => import('./pages/portal/portal.component').then((m) => m.PortalComponent),
+  // },
+  // {
+  //   path: 'parent-portal',
+  //   loadComponent: () => import('./pages/portal/portal.component').then((m) => m.PortalComponent),
+  // },
+  // {
+  //   path: 'teacher-portal',
+  //   loadComponent: () => import('./pages/portal/portal.component').then((m) => m.PortalComponent),
+  //   children: [
+  //     {
+  //       path: 'attendance',
+  //       loadComponent: () =>
+  //         import('./features/teacher/attendance/attendance.component').then(
+  //           (m) => m.AttendanceComponent,
+  //         ),
+  //     },
+  //   ],
+  // },
+   {
+    path: 'student-portal',
+    loadComponent: () => import('./pages/portal/portal.component').then((m) => m.PortalComponent),
+  },
+  {
+    path: 'parent-portal',
+    loadComponent: () => import('./pages/portal/portal.component').then((m) => m.PortalComponent),
+  },
+  {
+    path: 'teacher-portal',
+    loadComponent: () => import('./pages/portal/portal.component').then((m) => m.PortalComponent),
+    children: [
+      {
+        path: 'attendance',
+        loadComponent: () =>
+          import('./features/teacher/attendance/attendance.component').then(
+            (m) => m.AttendanceComponent,
+          ),
+      },
+    ],
+  },
   {
     path: 'home',
     loadComponent: () => import('./pages/home/home.component').then((m) => m.HomeComponent),
@@ -150,6 +192,20 @@ export const routes: Routes = [
           import('./features/admin/dashboard/dashboard.component').then(
             (m) => m.DashboardComponent,
           ),
+      },
+      {
+        path: 'calendar',
+        loadComponent: () =>
+          import('./features/admin/calendar/calendar.component').then((m) => m.CalendarComponent),
+      },
+      {
+        path: 'students',
+        loadComponent: () =>
+          import('./features/admin/students/students.component').then((m) => m.StudentsComponent),
+      },
+      {
+        path: 'parents',
+        loadComponent: () => import('./features/admin/parents/parents.component').then((m) => m.ParentsComponent),
       },
       {
         path: 'gallery',
