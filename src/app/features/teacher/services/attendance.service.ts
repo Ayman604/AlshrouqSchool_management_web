@@ -3,9 +3,22 @@ import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 
-export type AttendanceStatus = 1 | 2 | 3;
-export interface AttendanceStudent { studentId: number; studentName: string; status: AttendanceStatus | null; }
-export interface TeacherSection { classSectionId: number; name: string; academicYearId: number; termName: string; }
+/** Backend enum StudentAttendanceStatus: Present = 0, Absent = 1, Late = 2. */
+export type AttendanceStatus = 0 | 1 | 2;
+
+export interface AttendanceStudent {
+  studentId: number;
+  studentNumber: string;
+  fullName: string;
+  status: AttendanceStatus | null;
+}
+
+export interface TeacherSection {
+  classSectionId: number;
+  name: string;
+  academicYearId: number;
+  termName: string;
+}
 
 @Injectable({ providedIn: 'root' })
 export class AttendanceService {
@@ -21,7 +34,7 @@ export class AttendanceService {
     return this.http.get<AttendanceStudent[]>(`${this.url}/section`, { params });
   }
 
-  record(studentId: number, date: string, status: AttendanceStatus): Observable<void> {
-    return this.http.post<void>(`${this.url}/record`, { studentId, date, status });
+  record(studentId: number, date: string, status: AttendanceStatus): Observable<unknown> {
+    return this.http.post<unknown>(`${this.url}/record`, { studentId, date, status });
   }
 }

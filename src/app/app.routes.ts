@@ -204,6 +204,12 @@ export const routes: Routes = [
           import('./features/admin/students/students.component').then((m) => m.StudentsComponent),
       },
       {
+        path: 'payments',
+        loadComponent: () =>
+          import('./features/admin/payments/payments.component').then((m) => m.PaymentsComponent),
+      },
+      { path: 'fee-items', loadComponent: () => import('./features/admin/fee-items/fee-items.component').then(m => m.FeeItemsComponent) },
+      {
         path: 'parents',
         loadComponent: () => import('./features/admin/parents/parents.component').then((m) => m.ParentsComponent),
       },

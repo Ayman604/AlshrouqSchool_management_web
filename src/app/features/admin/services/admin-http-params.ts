@@ -12,10 +12,11 @@ export interface AdminContentQuery extends PaginationParams {
 
 export function adminHttpParams(
   query: AdminContentQuery = {},
+  pageParam: 'pageIndex' | 'pageNumber' = 'pageIndex',
 ): HttpParams {
   let params = new HttpParams()
     .set(
-      'pageIndex',
+      pageParam,
       String(Math.max(1, query.pageIndex ?? 1)),
     )
     .set(

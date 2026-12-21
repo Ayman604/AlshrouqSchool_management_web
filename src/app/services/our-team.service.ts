@@ -18,7 +18,7 @@ export class OurTeamService {
 
   getPage(query: OurTeamQuery): Observable<OurTeamListResponse> {
     let params = new HttpParams()
-      .set('pageIndex', query.pageIndex)
+      .set('pageNumber', query.pageIndex)
       .set('pageSize', query.pageSize);
 
     if (query.search?.trim()) {

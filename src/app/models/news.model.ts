@@ -1,19 +1,18 @@
-
-/** List item returned by GET {apiUrl}/news (paginated). */
+/** List item returned by GET {apiUrl}/News (PostDTO). */
 export interface NewsListItem {
   id: number;
   title: string;
   content?: string | null;
   type: number;
   isPublished: boolean;
-  createdAtUtc: string;
+  isDeleted: boolean;
+  deletedAtUtc: string | null;
+  updatedAtUtc: string;
   mediaAttachments: NewsMediaAttachment[];
 }
 
-/** Detail returned by GET {apiUrl}/news/{id}. */
-export interface NewsDetail extends NewsListItem {
-updatedAtUtc: any;
-}
+/** Detail returned by GET {apiUrl}/News/{id}. */
+export type NewsDetail = NewsListItem;
 
 export interface NewsMediaAttachment {
   mediaId: number;

@@ -26,7 +26,7 @@ export class AdminNewsService {
     return this.http.get<ApiPaginatedResponse<NewsItem>>(
       `${this.url}/admin`,
       {
-        params: adminHttpParams(query),
+        params: adminHttpParams(query, 'pageNumber'),
       },
     );
   }

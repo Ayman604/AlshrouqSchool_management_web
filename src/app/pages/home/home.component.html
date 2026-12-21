@@ -102,7 +102,7 @@
         appReveal [attr.data-reveal-delay]="first ? 0 : 60"><a [routerLink]="['/news', item.id]"><img
             [src]="mediaUrl(item.mediaAttachments?.[0]?.filePath)" [alt]="item.title" loading="lazy"
             (error)="onImageError($event)">
-          <div><span class="news-meta">أخبار المدرسة · {{ item.createdAtUtc | date: 'yyyy/MM/dd' }}</span>
+          <div><span class="news-meta">أخبار المدرسة · {{ item.updatedAtUtc | date: 'yyyy/MM/dd' }}</span>
             <h3>{{ item.title }}</h3>
             <p>نشارككم أحدث الأخبار والفعاليات واللحظات التعليمية الملهمة في مدارس الشروق.</p><b>اقرأ الخبر <i
                 class="fa-solid fa-arrow-left"></i></b>

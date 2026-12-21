@@ -4,15 +4,15 @@ export interface PrideListItem {
   content?: string | null;
   type: number;
   isPublished: boolean;
-  createdAtUtc: string;
+  isDeleted: boolean;
+  deletedAtUtc: string | null;
+  updatedAtUtc: string;
   mediaAttachments: PrideMediaAttachment[];
 }
 
 /** Detail returned by GET {apiUrl}/OurPride/{id}. */
-export interface PrideDetail extends PrideListItem {
-updatedAtUtc: any;
-}
-/** Home view model mapped from GET {apiUrl}/OurPride. */
+export type PrideDetail = PrideListItem;
+
 export interface PrideMediaAttachment {
   mediaId: number;
   fileName: string;

@@ -7,6 +7,7 @@ export interface ApiPaginatedResponse<T> {
   totalCount: number;
   totalPages: number;
 }
+export interface DataPage<T> { pageIndex: number; pageSize: number; count: number; data: T[]; }
 
 export interface PaginationParams {
   pageIndex?: number;

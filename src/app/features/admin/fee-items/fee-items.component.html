@@ -1,0 +1,64 @@
+<section class="admin-page" dir="rtl">
+  <div class="page-heading">
+    <h1>بنود الرسوم</h1>
+    <button class="admin-btn admin-btn--primary" (click)="show = !show">إضافة بند</button>
+  </div>
+  @if (show) {
+    <form class="admin-card form" (ngSubmit)="save()">
+      <label>اسم البند<input class="admin-input" [(ngModel)]="name" name="name" required></label>
+      <label>المبلغ<input class="admin-input" type="number" [(ngModel)]="amount" name="amount" required></label>
+      <label>السنة الدراسية
+        <select class="admin-input" [(ngModel)]="academicYearId" name="year" required>
+          <option [ngValue]="0">اختر السنة</option>
+          @for (y of years; track y.id) { <option [ngValue]="y.id">{{ y.name }}</option> }
+        </select>
+      </label>
+      <label>النطاق
+        <select class="admin-input" [(ngModel)]="scope" name="scope">
+          <option value="stage">مرحلة كاملة</option>
+          <option value="grades">صفوف معينة</option>
+        </select>
+      </label>
+      @if (scope === 'stage') {
+        <label>المرحلة
+          <select class="admin-input" [(ngModel)]="stage" name="stage">
+            @for (s of stages; track s) { <option [ngValue]="s">{{ stageName(s) }}</option> }
+          </select>
+        </label>
+      } @else {
+        <div class="checks">
+          @for (g of grades; track g.id) {
+            <label><input type="checkbox" [checked]="gradeIds.includes(g.id)" (change)="toggleGrade(g.id)">{{ g.name }}</label>
+          }
+        </div>
+      }
+      @if (error) { <p class="error">{{ error }}</p> }
+      <button class="admin-btn admin-btn--primary">حفظ</button>
+    </form>
+  }
+  @if (error && !show) { <p class="error">{{ error }}</p> }
+  <div class="admin-card admin-table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>اسم البند</th>
+          <th>المبلغ</th>
+          <th>الصف أو المرحلة</th>
+          <th>السنة الدراسية</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (i of items(); track i.id) {
+          <tr>
+            <td>{{ i.name }}</td>
+            <td>{{ i.amount }}</td>
+            <td>{{ i.gradeName ?? stageName(i.stage) }}</td>
+            <td>{{ yearName(i.academicYearId) }}</td>
+          </tr>
+        } @empty {
+          <tr><td colspan="4">لا توجد بنود.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

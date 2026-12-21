@@ -6,7 +6,8 @@ export interface Student {
   hijriBirthYear: number;
   hijriBirthMonth: number;
   hijriBirthDay: number;
-  birthDateInputSystem: string;
+  /** Backend enum BirthDateInputSystem: Gregorian = 0, Hijri = 1, Both = 2. */
+  birthDateInputSystem: number;
   parentUserId: string;
   parentUser: unknown;
 }

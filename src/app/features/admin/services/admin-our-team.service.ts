@@ -27,7 +27,7 @@ export class AdminOurTeamService {
     return this.http.get<ApiPaginatedResponse<OurTeamItem>>(
       `${this.url}/admin`,
       {
-        params: adminHttpParams(query),
+        params: adminHttpParams(query, 'pageNumber'),
       },
     );
   }

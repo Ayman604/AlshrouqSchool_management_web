@@ -16,11 +16,11 @@
     <div class="students">
       @for (student of students(); track student.studentId) {
         <article class="student">
-          <div><span class="number">رقم الطالب: {{ student.studentId }}</span><br />{{ student.studentName }} <span class="status">{{ student.status === null ? 'لم يُسجَّل' : (student.status === 1 ? 'حاضر' : student.status === 2 ? 'غائب' : 'متأخر') }}</span></div>
+          <div><span class="number">رقم الطالب: {{ student.studentNumber }}</span><br />{{ student.fullName }} <span class="status">{{ student.status === null ? 'لم يُسجَّل' : (student.status === 0 ? 'حاضر' : student.status === 1 ? 'غائب' : 'متأخر') }}</span></div>
           <div class="actions">
-            <button [class.selected]="student.status === 1" (click)="choose(student, 1)">حاضر</button>
-            <button [class.selected]="student.status === 2" (click)="choose(student, 2)">غائب</button>
-            <button [class.selected]="student.status === 3" (click)="choose(student, 3)">متأخر</button>
+            <button [class.selected]="student.status === 0" (click)="choose(student, 0)">حاضر</button>
+            <button [class.selected]="student.status === 1" (click)="choose(student, 1)">غائب</button>
+            <button [class.selected]="student.status === 2" (click)="choose(student, 2)">متأخر</button>
           </div>
         </article>
       }

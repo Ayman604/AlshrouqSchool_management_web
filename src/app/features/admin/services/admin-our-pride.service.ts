@@ -26,7 +26,7 @@ export class AdminOurPrideService {
     return this.http.get<ApiPaginatedResponse<OurPrideItem>>(
       `${this.url}/admin`,
       {
-        params: adminHttpParams(query),
+        params: adminHttpParams(query, 'pageNumber'),
       },
     );
   }
