@@ -26,7 +26,7 @@ export const adminGuard: CanActivateFn = (_route, state) => {
     });
   }
 
-  return auth.isSuperAdmin()
+  return auth.isAdmin()
     ? true
     : router.createUrlTree(['/']);
 };

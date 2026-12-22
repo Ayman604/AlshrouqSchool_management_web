@@ -17,7 +17,7 @@ export class AuthStateService {
     this.roles().includes('SuperAdmin'),
   );
   readonly isAdmin = computed(() =>
-  this.roles().includes('SuperAdmin'),
+    this.roles().includes('SuperAdmin') || this.roles().includes('Admin'),
 );
 
   setUser(user: User): void {

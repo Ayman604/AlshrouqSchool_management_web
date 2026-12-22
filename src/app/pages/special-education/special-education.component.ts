@@ -17,7 +17,6 @@ interface InformationCard {
   featured?: boolean;
   badge?: string;
 }
-
 interface ProcessStep {
   number: string;
   title: string;
@@ -59,14 +58,13 @@ private specialTitle?: ElementRef<HTMLHeadingElement>;
 
 ngAfterViewInit(): void {
   this.introSkipButton?.nativeElement.focus({ preventScroll: true });
+    // Keep the page usable even if a browser does not dispatch animationend.
+    window.setTimeout(() => this.closeAchievementIntro(), 4000);
 }
 
 onAchievementIntroAnimationEnd(event: AnimationEvent): void {
   // تجاهل نهاية حركة الصورة؛ نغلق الطبقة عند انتهاء حركة الخلفية فقط.
-  if (
-    event.target !== event.currentTarget ||
-    event.animationName !== 'achievement-intro-overlay'
-  ) {
+  if (event.target !== event.currentTarget) {
     return;
   }
 

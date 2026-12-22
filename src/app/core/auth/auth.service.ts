@@ -18,6 +18,7 @@ import {
 import { User } from '../models/user.model';
 import { SKIP_GLOBAL_ERROR } from '../tokens/http-context.tokens';
 import { HttpContext } from '@angular/common/http';
+import { clearCsrfToken } from '../interceptors/csrf-token.store';
 
 @Injectable({
   providedIn: 'root',
@@ -39,13 +40,6 @@ export class AuthService {
       context = context.set(SKIP_GLOBAL_ERROR, true);
     }
     return context;
-  }
-
-  getCsrfToken(): Observable<{ token: string }> {
-    return this.http.get<{ token: string }>(
-      `${this.baseUrl}/csrf-token`,
-      { withCredentials: true } 
-    );
   }
 
   login(request: LoginRequest): Observable<AuthenticationResponse> {
@@ -96,8 +90,8 @@ logout(): Observable<void> {
     .pipe(
       finalize(() => {
         this.state.clear();
+        clearCsrfToken();
         localStorage.removeItem(AuthService.LOGGED_IN_KEY);
-        this.getCsrfToken().subscribe();
       }),
     );
 }
@@ -169,6 +163,14 @@ clearLocalState(): void {
     localStorage.setItem(AuthService.LOGGED_IN_KEY, '1');
     
     
-    this.getCsrfToken().subscribe();
+  }
+
+  defaultRoute(): string {
+    const roles = this.state.roles();
+    if (roles.includes('SuperAdmin') || roles.includes('Admin')) return '/admin/dashboard';
+    if (roles.includes('Teacher')) return '/teacher-portal';
+    if (roles.includes('Parent')) return '/parent-portal';
+    if (roles.includes('Student')) return '/student-portal';
+    return '/';
   }
 }

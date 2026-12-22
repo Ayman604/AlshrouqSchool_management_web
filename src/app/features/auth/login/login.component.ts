@@ -31,8 +31,7 @@ export class LoginComponent {
 
   this.auth.login(this.form.getRawValue()).subscribe({
     next: () => {
-      const returnUrl =
-        this.route.snapshot.queryParamMap.get('returnUrl') ?? '/';
+      const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') ?? this.auth.defaultRoute();
 
       void this.router.navigateByUrl(returnUrl);
     },

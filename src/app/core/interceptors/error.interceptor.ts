@@ -71,13 +71,9 @@ export const errorInterceptor: HttpInterceptorFn = (request, next) => {
 
   authState.clear();
 
-  if (!isCurrentUserRequest) {
-    void router.navigateByUrl(
-      isAdminApiRequest
-        ? '/admin/login'
-        : '/login',
-    );
-  }
+  void router.navigateByUrl(
+    isCurrentUserRequest || !isAdminApiRequest ? '/login' : '/admin/login',
+  );
 
   return throwError(() => error);
 }

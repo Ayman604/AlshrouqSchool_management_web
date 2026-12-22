@@ -35,7 +35,7 @@ export class AdminLoginComponent {
     next: () => {
       this.auth.loadCurrentUser().subscribe({
         next: (user) => {
-          if (!user?.roles?.includes('SuperAdmin')) {
+          if (!user?.roles?.includes('SuperAdmin') && !user?.roles?.includes('Admin')) {
             this.toastr.warning(
               'ليس لديك صلاحية الوصول إلى لوحة الإدارة.',
             );

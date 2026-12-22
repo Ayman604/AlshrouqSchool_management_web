@@ -1,4 +1,4 @@
-import { Component, DestroyRef, OnDestroy, OnInit, inject, signal } from '@angular/core';
+import { Component, DestroyRef, ElementRef, OnDestroy, OnInit, ViewChild, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
@@ -47,6 +47,56 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   readonly videoPlaying = signal(false);
   private embedUrl?: SafeResourceUrl;
+
+ readonly showAchievementIntro = signal(true);
+
+@ViewChild('introSkipButton')
+private introSkipButton?: ElementRef<HTMLButtonElement>;
+
+@ViewChild('specialTitle')
+private specialTitle?: ElementRef<HTMLHeadingElement>;
+
+ngAfterViewInit(): void {
+  this.introSkipButton?.nativeElement.focus({ preventScroll: true });
+    // Keep the page usable even if a browser does not dispatch animationend.
+    window.setTimeout(() => this.closeAchievementIntro(), 4000);
+}
+
+onAchievementIntroAnimationEnd(event: AnimationEvent): void {
+  // تجاهل نهاية حركة الصورة؛ نغلق الطبقة عند انتهاء حركة الخلفية فقط.
+  if (event.target !== event.currentTarget) {
+    return;
+  }
+
+  this.closeAchievementIntro();
+}
+
+onAchievementIntroKeydown(event: KeyboardEvent): void {
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    this.closeAchievementIntro();
+    return;
+  }
+
+  // يوجد زر واحد داخل الطبقة، لذا يبقى التركيز عليه عند ضغط Tab.
+  if (event.key === 'Tab') {
+    event.preventDefault();
+    this.introSkipButton?.nativeElement.focus();
+  }
+}
+
+closeAchievementIntro(): void {
+  if (!this.showAchievementIntro()) {
+    return;
+  }
+
+  this.showAchievementIntro.set(false);
+
+  // إعادة التركيز إلى عنوان الصفحة بعد إزالة الطبقة.
+  requestAnimationFrame(() => {
+    this.specialTitle?.nativeElement.focus({ preventScroll: true });
+  });
+}
 
   get videoEmbedUrl(): SafeResourceUrl {
     this.embedUrl ??= this.sanitizer.bypassSecurityTrustResourceUrl(

@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { authGuard } from './core/guards/auth.guard';
 import { guestGuard } from './core/guards/guest.guard';
 import { adminGuard } from './core/guards/admin.guard';
+import { roleGuard } from './core/guards/role.guard';
 import { canDeactivateGuard } from './features/admin/shared/can-deactivate.guard';
 
 export const routes: Routes = [
@@ -28,14 +29,17 @@ export const routes: Routes = [
   // },
    {
     path: 'student-portal',
+    canActivate: [roleGuard], data: { roles: ['Student'], deniedMessage: 'هذا ليس حساب طالب' },
     loadComponent: () => import('./pages/portal/portal.component').then((m) => m.PortalComponent),
   },
   {
     path: 'parent-portal',
+    canActivate: [roleGuard], data: { roles: ['Parent'], deniedMessage: 'هذا ليس حساب ولي أمر' },
     loadComponent: () => import('./pages/portal/portal.component').then((m) => m.PortalComponent),
   },
   {
     path: 'teacher-portal',
+    canActivate: [roleGuard], data: { roles: ['Teacher'], deniedMessage: 'هذا ليس حساب معلم' },
     loadComponent: () => import('./pages/portal/portal.component').then((m) => m.PortalComponent),
     children: [
       {
@@ -215,6 +219,7 @@ export const routes: Routes = [
       },
       {
         path: 'gallery',
+        canActivate: [roleGuard], data: { roles: ['SuperAdmin'] },
         loadComponent: () =>
           import('./features/admin/gallery/gallery-list.component').then(
             (m) => m.GalleryListComponent,
@@ -222,6 +227,7 @@ export const routes: Routes = [
       },
       {
         path: 'gallery/new',
+        canActivate: [roleGuard], data: { roles: ['SuperAdmin'] },
         loadComponent: () =>
           import('./features/admin/gallery/gallery-create.component').then(
             (m) => m.GalleryCreateComponent,
@@ -229,23 +235,27 @@ export const routes: Routes = [
       },
       {
         path: 'news',
+        canActivate: [roleGuard], data: { roles: ['SuperAdmin'] },
         loadComponent: () =>
           import('./features/admin/news/news-list.component').then((m) => m.NewsListComponent),
       },
       {
         path: 'news/new',
+        canActivate: [roleGuard], data: { roles: ['SuperAdmin'] },
         canDeactivate: [canDeactivateGuard],
         loadComponent: () =>
           import('./features/admin/news/news-form.component').then((m) => m.NewsFormComponent),
       },
       {
         path: 'news/:id/edit',
+        canActivate: [roleGuard], data: { roles: ['SuperAdmin'] },
         canDeactivate: [canDeactivateGuard],
         loadComponent: () =>
           import('./features/admin/news/news-form.component').then((m) => m.NewsFormComponent),
       },
       {
         path: 'our-pride',
+        canActivate: [roleGuard], data: { roles: ['SuperAdmin'] },
         loadComponent: () =>
           import('./features/admin/our-pride/our-pride-list.component').then(
             (m) => m.OurPrideListComponent,
@@ -253,6 +263,7 @@ export const routes: Routes = [
       },
       {
         path: 'our-pride/new',
+        canActivate: [roleGuard], data: { roles: ['SuperAdmin'] },
         canDeactivate: [canDeactivateGuard],
         loadComponent: () =>
           import('./features/admin/our-pride/our-pride-form.component').then(
@@ -261,6 +272,7 @@ export const routes: Routes = [
       },
       {
         path: 'our-pride/:id/edit',
+        canActivate: [roleGuard], data: { roles: ['SuperAdmin'] },
         canDeactivate: [canDeactivateGuard],
         loadComponent: () =>
           import('./features/admin/our-pride/our-pride-form.component').then(

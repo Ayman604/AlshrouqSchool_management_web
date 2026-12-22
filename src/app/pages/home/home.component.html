@@ -1,3 +1,43 @@
+@if (showAchievementIntro()) {
+  <div
+    class="achievement-intro"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="achievement-intro-title"
+    dir="rtl"
+    (animationend)="onAchievementIntroAnimationEnd($event)"
+    (keydown)="onAchievementIntroKeydown($event)"
+  >
+    <div class="achievement-intro__content">
+      <h2
+        id="achievement-intro-title"
+        class="achievement-intro__title"
+      >
+       يامال العز
+      </h2>
+
+      <figure class="achievement-intro__figure">
+        <img
+          class="achievement-intro__image"
+          src="https://object.moe.gov.sa/nasaq/edu/files/yamal-alaez--shashat_bwst-639324118512424481.png"
+          alt="يامال العز"
+          fetchpriority="high"
+        />
+      </figure>
+    </div>
+
+    <button
+      #introSkipButton
+      type="button"
+      class="achievement-intro__skip"
+      aria-label="تخطي عرض صورة الإنجاز"
+      (click)="closeAchievementIntro()"
+    >
+      تخطي العرض
+      <i class="fa-solid fa-forward-step" aria-hidden="true"></i>
+    </button>
+  </div>
+}
 <section class="hero-slider" aria-label="رسالة مدارس الشروق">
   @for (slide of slides; track slide.image; let i = $index) {
   <article class="hero-slide" [class.active]="currentSlide() === i"
