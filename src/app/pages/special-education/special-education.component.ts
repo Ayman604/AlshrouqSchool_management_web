@@ -12,6 +12,7 @@ import { RevealDirective } from '../../shared/directives/reveal.directive';
 
 interface InformationCard {
   icon: string;
+  image?: string;
   title: string;
   description: string;
   featured?: boolean;
@@ -101,26 +102,31 @@ closeAchievementIntro(): void {
   readonly features: InformationCard[] = [
     {
       icon: 'fa-solid fa-comments',
+      image: '/images/special/illustrations/feature-communication.png',
       title: 'تخاطب',
       description: 'نطوّر مهارات التواصل والتعبير بثقة وهدوء.',
     },
     {
       icon: 'fa-solid fa-heart-pulse',
+      image: '/images/special/illustrations/feature-behavior.png',
       title: 'تعديل سلوك',
       description: 'خطط عملية تساعد الطفل على بناء سلوك متوازن.',
     },
     {
       icon: 'fa-solid fa-brain',
+      image: '/images/special/illustrations/feature-abilities.png',
       title: 'تنمية قدرات',
       description: 'نكتشف نقاط القوة ونحوّلها إلى مهارات يومية.',
     },
     {
       icon: 'fa-solid fa-book-open-reader',
+      image: '/images/special/illustrations/feature-speech.png',
       title: 'تأهيل أكاديمي',
       description: 'دعم فردي يقرّب المفاهيم ويثبت أثر التعلم.',
     },
     {
       icon: 'fa-solid fa-people-group',
+      image: '/images/special/illustrations/feature-integration.png',
       title: 'دمج',
       description: 'نهيّئ الطفل للمشاركة والتفاعل في بيئة داعمة.',
     },
@@ -129,27 +135,31 @@ closeAchievementIntro(): void {
   readonly integrationPaths: InformationCard[] = [
     {
       icon: 'fa-solid fa-chalkboard-user',
+      image: '/images/special/illustrations/integration-full.png',
       title: 'الدمج الكلي',
       description:
         'تهيئة الطفل للمشاركة داخل الصف الدراسي مع الدعم والتكييفات المناسبة لاحتياجاته.',
     },
     {
       icon: 'fa-solid fa-people-group',
+      image: '/images/special/illustrations/integration-partial.png',
       title: 'الدمج الجزئي',
       description:
         'مشاركة الطفل في حصص أو أنشطة محددة تدريجياً، بما يتوافق مع خطته الفردية.',
     },
     {
       icon: 'fa-solid fa-handshake-angle',
-      title: 'الدمج الاجتماعي',
+      image: '/images/special/illustrations/integration-social.png',
+      title: 'الأنشطة المدرسية المشتركة',
       description:
-        'أنشطة ومواقف تفاعلية تعزز التواصل والانتماء وبناء العلاقات مع الأقران.',
+        'برامج دمج اجتماعي وترفيهي لجميع الأطفال ذوي الاحتياجات الخاصة والأطفال العاديين لتعزيز التفاعل الاجتماعي.',
     },
   ];
 
   readonly supportServices: InformationCard[] = [
     {
       icon: 'fa-solid fa-brain',
+      image: '/images/special/illustrations/service-aba.png',
       title: 'تحليل السلوك التطبيقي (ABA)',
       description:
         'برامج مبنية على تقييم احتياج الطفل لتنمية المهارات وتعزيز السلوكيات الإيجابية.',
@@ -158,21 +168,24 @@ closeAchievementIntro(): void {
     },
     {
       icon: 'fa-solid fa-person-walking',
-      title: 'العلاج الطبيعي',
+      image: '/images/special/illustrations/service-physical.png',
+      title: 'العلاج المائي المتخصص',
       description:
-        'تمارين وخطط تساعد على تنمية الحركة والتوازن والمهارات الجسدية.',
+        'جسات تأهيل حركي و حسي في مسبح مائي مجهز بأحدث تقنيات الهيدروثيرابي',
     },
     {
       icon: 'fa-solid fa-ear-listen',
+      image: '/images/special/illustrations/service-auditory.png',
       title: 'التأهيل السمعي',
       description:
         'دعم مهارات الانتباه السمعي والاستجابة والتواصل وفق احتياج الطفل.',
     },
     {
       icon: 'fa-solid fa-hand-holding-heart',
-      title: 'العلاج الوظيفي',
+      image: '/images/special/illustrations/service-occupational.png',
+      title: 'تقييم متخصص لحالات التوحد',
       description:
-        'تنمية مهارات الاستقلال والمهارات الحركية الدقيقة وأنشطة الحياة اليومية.',
+        'برنامج مكثف لتعديل وتنمية مهارات النطق والسلوك وتعديل سلوكيات الأبناء، مع تقديم جلسات علاجية للأطفال ذوي التوحد. " مما يحتاج تحديث الصور ... ارسلي الصورة السابقة بالتحديثات و الاستبدالات الجديدة.',
     },
   ];
 
@@ -202,24 +215,28 @@ closeAchievementIntro(): void {
   readonly specialists: InformationCard[] = [
     {
       icon: 'fa-solid fa-brain',
+      image: '/images/special/illustrations/specialist-aba.png',
       title: 'أخصائي تحليل السلوك التطبيقي (ABA)',
       description:
         'يسهم في تنمية المهارات وبناء خطط سلوكية تناسب احتياج كل طفل.',
     },
     {
       icon: 'fa-solid fa-comments',
+      image: '/images/special/illustrations/specialist-speech.png',
       title: 'أخصائي تخاطب',
       description:
         'يدعم مهارات التواصل واللغة والتعبير بما يناسب قدرات الطفل.',
     },
     {
       icon: 'fa-solid fa-heart-pulse',
+      image: '/images/special/illustrations/specialist-psychologist.png',
       title: 'أخصائي نفسي',
       description:
         'يساند النمو النفسي والاجتماعي ويشارك في متابعة أهداف الطفل.',
     },
     {
       icon: 'fa-solid fa-chalkboard-user',
+      image: '/images/special/illustrations/specialist-teacher.png',
       title: 'معلم تربية خاصة',
       description:
         'يقدم دعماً تعليمياً فردياً ويساعد على تطوير المهارات الأكاديمية.',

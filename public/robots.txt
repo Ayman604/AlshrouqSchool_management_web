@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /teacher-portal
+Disallow: /parent-portal
+Disallow: /student-portal
+Disallow: /login
+
+Sitemap: https://alshoruqschool.edu.sa/sitemap.xml

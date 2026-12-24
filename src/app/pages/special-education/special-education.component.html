@@ -118,9 +118,11 @@
       <div class="feature-grid">
         @for (feature of features; track feature.title) {
           <article class="feature-card" appReveal>
-            <span class="icon-wrap" aria-hidden="true">
-              <i [class]="feature.icon"></i>
-            </span>
+            @if (feature.image) {
+              <span class="illustration-wrap">
+                <img class="card-illustration feature-illustration" [src]="feature.image" [alt]="feature.title" loading="lazy" />
+              </span>
+            }
             <h3>{{ feature.title }}</h3>
             <p>{{ feature.description }}</p>
           </article>
@@ -149,9 +151,11 @@
       <div class="content-grid content-grid--three">
         @for (path of integrationPaths; track path.title) {
           <article class="content-card" appReveal>
-            <span class="icon-wrap" aria-hidden="true">
-              <i [class]="path.icon"></i>
-            </span>
+            @if (path.image) {
+              <span class="illustration-wrap">
+                <img class="card-illustration integration-illustration" [src]="path.image" [alt]="path.title" loading="lazy" />
+              </span>
+            }
             <h3>{{ path.title }}</h3>
             <p>{{ path.description }}</p>
           </article>
@@ -200,9 +204,11 @@
     </span>
   }
 
-  <span class="icon-wrap" aria-hidden="true">
-    <i [class]="service.icon"></i>
-  </span>
+  @if (service.image) {
+    <span class="illustration-wrap">
+      <img class="card-illustration service-illustration" [src]="service.image" [alt]="service.title" loading="lazy" />
+    </span>
+  }
 
   <h3>{{ service.title }}</h3>
   <p>{{ service.description }}</p>
@@ -257,9 +263,11 @@
       <div class="specialist-grid">
         @for (specialist of specialists; track specialist.title) {
           <article class="specialist-card" appReveal>
-            <span class="icon-wrap specialist-icon" aria-hidden="true">
-              <i [class]="specialist.icon"></i>
-            </span>
+            @if (specialist.image) {
+              <span class="illustration-wrap">
+                <img class="card-illustration specialist-illustration" [src]="specialist.image" [alt]="specialist.title" loading="lazy" />
+              </span>
+            }
 
             <h3>{{ specialist.title }}</h3>
             <p>{{ specialist.description }}</p>
