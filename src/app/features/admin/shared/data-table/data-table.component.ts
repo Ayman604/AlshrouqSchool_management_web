@@ -1,0 +1,3 @@
+import { Component, input, output } from '@angular/core';
+export interface DataTableColumn<T>{key:keyof T|string;label:string;}
+@Component({selector:'app-data-table',standalone:true,templateUrl:'./data-table.component.html',styleUrl:'./data-table.component.css'}) export class DataTableComponent<T extends object>{readonly columns=input.required<DataTableColumn<T>[]>();readonly rows=input.required<T[]>();readonly loading=input(false);readonly pageIndex=input(1);readonly totalPages=input(1);readonly pageChange=output<number>();readonly rowAction=output<{action:string;row:T}>();value(row:T,key:keyof T|string):unknown{return row[key as keyof T];}}

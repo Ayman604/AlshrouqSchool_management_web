@@ -9,7 +9,7 @@
 }
 
 .intro-text {
-  font-size: 1.1rem;
+  font-size: 1.25rem;
   line-height: 1.9;
   color: #444;
   margin-bottom: 2rem;
@@ -32,6 +32,7 @@
 }
 
 .info-card p {
+  font-size: 1.25rem;
   color: #555;
   line-height: 1.8;
   margin-bottom: 0;

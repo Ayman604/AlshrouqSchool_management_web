@@ -1,103 +1,779 @@
-.site-footer {
-  margin-top: auto;
-}
-.top-bar { background: var(--primary-green); color: rgba(255,255,255,.9); font-size: .82rem; padding: .55rem 0; }
-.top-bar-info span, .top-bar-links a { color: rgba(255,255,255,.9); text-decoration: none; white-space: nowrap; }
-.social-icons a { font-size: .95rem; }
-.top-bar-links a:hover, .social-icons a:hover { color: white; }
-
-.newsletter-bar {
-  background-color: var(--primary-green);
-  color: var(--white);
-  padding: 1.25rem 0;
+/* ─── Keyframes & Animations ──────────────────────────────────── */
+@keyframes iconPopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.82);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
-.newsletter-icon {
-  font-size: 1.5rem;
+@keyframes iconWiggle {
+  0%, 100% { transform: translateY(-3px) scale(1.08) rotate(0deg); }
+  25% { transform: translateY(-4px) scale(1.1) rotate(-7deg); }
+  75% { transform: translateY(-4px) scale(1.1) rotate(7deg); }
 }
 
-.newsletter-text {
-  font-weight: 600;
-  font-size: 1.05rem;
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
 }
 
-.newsletter-form {
-  flex: 1;
-  max-width: 420px;
+@keyframes qrScan {
+  0%, 100% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  20%, 80% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(260%);
+  }
 }
 
-.newsletter-form .form-control {
-  border: none;
-  border-radius: var(--radius);
-  padding: 0.6rem 1rem;
-  font-family: inherit;
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
-.newsletter-form .form-control:focus {
-  box-shadow: 0 0 0 3px rgba(0, 166, 81, 0.4);
+/* ─── Top contact bar ─────────────────────────────────────────── */
+.contact-bar {
+  background: var(--white, #ffffff);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(10, 40, 107, 0.12);
+  padding: 10px 0;
 }
 
-.btn-subscribe {
-  background-color: var(--accent-green);
-  color: var(--white);
-  border: none;
-  padding: 0.6rem 1.5rem;
-  border-radius: var(--radius);
-  font-weight: 700;
-  font-family: inherit;
-  white-space: nowrap;
+.contact-bar__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  direction: rtl;
+}
+
+.contact-bar__divider {
+  display: inline-block;
+  width: 1px;
+  height: 22px;
+  background: rgba(10, 40, 107, 0.2);
+  flex-shrink: 0;
+}
+
+/* ─── Social + QR Group (top bar) ─────────────────────────────── */
+.social-qr-group {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+/* ─── Social links (top bar) ──────────────────────────────────── */
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.social-links__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(10, 40, 107, 0.04);
+  border: 1px solid rgba(10, 40, 107, 0.16);
+  color: var(--navy, #0a286b);
+  text-decoration: none;
+  animation: iconPopIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 55ms);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.25s ease;
+}
+
+.social-links__item::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.social-links__item svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.25s ease;
+}
+
+.social-links__item:hover {
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 6px 14px rgba(10, 40, 107, 0.22);
+  animation: iconWiggle 0.45s ease;
+}
+
+.social-links__item:hover::after {
+  animation: pulseRing 0.85s ease-out infinite;
+}
+
+/* Brand hover colors */
+.social-links__item--facebook:hover  { background: #1877f2; }
+.social-links__item--twitter-x:hover { background: #0f1419; }
+.social-links__item--instagram:hover { background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af); }
+.social-links__item--snapchat:hover  { background: #f7c600; color: #111827; }
+.social-links__item--tiktok:hover    { background: #111827; }
+.social-links__item--whatsapp:hover  { background: #25d366; }
+.social-links__item--email:hover     { background: var(--gold, #d4af37); color: #0a286b; }
+
+.social-links__item:focus-visible {
+  outline: 2px solid var(--gold, #d4af37);
+  outline-offset: 2px;
+}
+
+/* ─── QR Code copy next to social icons ───────────────────────── */
+.social-qr-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px 4px 6px;
+  background: #f8fafc;
+  border: 1px solid rgba(10, 40, 107, 0.16);
+  border-radius: 10px;
   cursor: pointer;
-  transition: background-color var(--transition), transform var(--transition);
+  font-family: inherit;
+  color: var(--navy, #0a286b);
+  transition:
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
 }
 
-.btn-subscribe:hover {
-  background-color: var(--accent-emerald);
+.social-qr-badge:hover {
+  background: #ffffff;
+  border-color: var(--gold, #d4af37);
   transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(10, 40, 107, 0.12);
 }
 
-.footer-main {
-  background-color: var(--primary-dark);
-  color: rgba(255, 255, 255, 0.9);
-  padding: 2rem 0;
+.social-qr-badge__frame {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid rgba(10, 40, 107, 0.14);
+  flex-shrink: 0;
 }
 
-.copyright {
-  font-size: 0.95rem;
+.social-qr-badge__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.3s ease;
 }
 
-.credit {
+.social-qr-badge:hover .social-qr-badge__img {
+  transform: scale(1.08);
+}
+
+.social-qr-badge__scan-line {
+  position: absolute;
+  inset-inline: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #d4af37, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.social-qr-badge:hover .social-qr-badge__scan-line {
+  animation: qrScan 1.5s ease-in-out infinite;
+}
+
+.social-qr-badge__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+}
+
+.social-qr-badge__text strong {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--navy, #0a286b);
+}
+
+.social-qr-badge__text small {
+  font-size: 0.66rem;
+  color: #64748b;
+}
+
+.social-qr-badge:focus-visible {
+  outline: 2px solid var(--gold, #d4af37);
+  outline-offset: 2px;
+}
+
+/* ─── Contact details (top bar) ───────────────────────────────── */
+.contact-details {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.contact-details__item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--navy, #0a286b);
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.contact-details__item svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: var(--navy, #0a286b);
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.contact-details__item:hover {
+  color: var(--gold, #d4af37);
+}
+
+.contact-details__item:hover svg {
+  transform: scale(1.12);
+  color: var(--gold, #d4af37);
+}
+
+/* ─── Main footer ─────────────────────────────────────────────── */
+.footer {
+  background: linear-gradient(160deg, var(--primary-dark, #061842) 0%, var(--navy, #0a286b) 60%, #123d91 100%);
+  padding: 3.5rem 0 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 80%, rgba(255,255,255,0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255,255,255,0.08) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.footer__container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.3fr;
+  gap: 2.5rem 3rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Brand column ───────────────────────────────────────────────*/
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1rem;
+}
+
+.footer__logo {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  min-height: 64px;
+  padding: 8px 12px;
+  background: #ffffff;
+  border: 2px solid #ffffff;
+  border-radius: 8px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.footer__logo:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+}
+
+.footer__logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 85px;
+  object-fit: contain;
+}
+
+.footer__logo-fallback {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.40);
+  align-items: center;
+  justify-content: center;
+}
+
+.footer__logo-fallback svg {
+  width: 44px;
+  height: 44px;
+}
+
+.footer__tagline {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.footer__desc {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.70);
+  line-height: 1.8;
+  margin: 0;
+  max-width: 280px;
+}
+
+.footer__accent-line {
+  width: 48px;
+  height: 3px;
+  background: #D4AF37;
+  border-radius: 2px;
+  margin-top: 0.25rem;
+  transition: width 0.35s ease;
+}
+
+.footer__brand:hover .footer__accent-line {
+  width: 84px;
+}
+
+/* ── Columns ───────────────────────────────────────────────────*/
+.footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.footer__col--accreditation {
+  gap: 1.25rem;
+}
+
+.footer__official-logos {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: 112px;
+}
+
+.footer__official-logo {
+  display: block;
+  width: 130px;
+  height: 92px;
+  object-fit: contain;
+  padding: 0.45rem;
+  background: var(--white, #ffffff);
+  border-radius: 8px;
+  box-sizing: border-box;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.footer__official-logo:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+}
+
+.footer__official-logo--vision {
+  width: 130px;
+  height: 92px;
+}
+
+.footer__col-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.footer__col-title svg {
+  width: 18px;
+  height: 18px;
+  color: #D4AF37;
+  flex-shrink: 0;
+}
+
+.footer__links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.footer__link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.70);
+  text-decoration: none;
+  padding: 4px 0;
+  transition: color 0.22s ease, gap 0.25s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s ease;
+}
+
+.footer__link:hover {
+  color: #e8c84a;
+  gap: 11px;
+}
+
+.footer__link:focus-visible {
+  outline: 2px solid #D4AF37;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.footer__link-arrow {
+  font-size: 1rem;
+  color: #D4AF37;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: transform 0.22s ease;
+}
+
+.footer__link:hover .footer__link-arrow {
+  transform: translateX(-2px);
+}
+
+.footer__divider-v {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.footer__extra-badge {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.25rem;
+}
+
+.footer__extra-image {
+  display: block;
+  width: 92px;
+  height: 92px;
+  padding: 0.45rem;
+  background: var(--white, #ffffff);
+  border-radius: 8px;
+  box-sizing: border-box;
+  object-fit: contain;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.footer__extra-image:hover {
+  transform: scale(1.06);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* ─── Bottom bar ──────────────────────────────────────────────── */
+.bottom-bar {
+  background: #071d51;
+  padding: 14px 0;
+}
+
+.bottom-bar__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.bottom-bar__social {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.bottom-bar__social-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-color 0.25s ease;
+}
+
+.bottom-bar__social-item svg {
+  width: 13px;
+  height: 13px;
+}
+
+.bottom-bar__social-item:hover {
+  background: #D4AF37;
+  border-color: #D4AF37;
+  color: #071d51;
+  transform: translateY(-2px) scale(1.08);
+}
+
+.bottom-bar__social-item:focus-visible {
+  outline: 2px solid #D4AF37;
+  outline-offset: 2px;
+}
+
+.bottom-bar__quote {
   font-size: 0.8rem;
+  color: #D4AF37;
+  font-style: italic;
+  text-align: center;
+  flex: 1;
+}
+
+.bottom-bar__copy {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
   color: rgba(255, 255, 255, 0.55);
 }
 
-.footer-quote {
+.bottom-bar__separator {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+/* ─── QR Preview Modal ────────────────────────────────────────── */
+.qr-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 15, 42, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 1rem;
+  direction: rtl;
+}
+
+.qr-modal__card {
+  position: relative;
+  background: #ffffff;
+  color: var(--navy, #0a286b);
+  border-radius: 14px;
+  padding: 1.5rem;
+  max-width: 290px;
+  width: 100%;
   text-align: center;
-  font-size: 1rem;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+  animation: modalFadeIn 0.25s ease-out;
+}
+
+.qr-modal__close {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(10, 40, 107, 0.15);
+  background: #f1f5f9;
+  color: var(--navy, #0a286b);
+  cursor: pointer;
+  font-weight: 700;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.qr-modal__close:hover {
+  background: #e2e8f0;
+  transform: rotate(90deg);
+}
+
+.qr-modal__img {
+  width: 190px;
+  height: 190px;
+  object-fit: contain;
+  margin: 0.5rem auto 0.75rem;
+  display: block;
+}
+
+.qr-modal__caption {
   margin: 0;
-  line-height: 1.8;
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 
-.quote-mark {
-  color: var(--accent-green);
-  font-size: 1.5rem;
-  font-weight: 800;
+/* ─── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .footer__container {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
-@media (max-width: 991.98px) {
-  .top-bar .container { justify-content: center !important; text-align: center; }
-  .newsletter-bar .container {
+/* @media (max-width: 768px) {
+  .footer__container {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-bar__inner {
     flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  
+  .social-qr-group .qr-code {
+    flex-basis: 100%;     
+    display: flex;
+    justify-content: center;
+  }
+
+  .contact-bar__divider--main {
+    display: none;
+  }
+
+  .contact-details {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+  }
+
+  .bottom-bar__inner {
+    flex-direction: column-reverse;
     text-align: center;
   }
 
-  .newsletter-form {
-    width: 100%;
-    max-width: 100%;
+  .bottom-bar__social {
+    justify-content: center;
   }
 
-  .footer-quote {
-    margin-top: 1.5rem;
+  .bottom-bar__copy {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .footer__official-logos {
+    justify-content: flex-start;
+  }
+} */
+
+
+@media (max-width: 768px) {
+  /* 1) العنوان + التليفون + الإيميل */
+  .contact-details,
+  .contact-bar__divider--main {
+    display: none;
+  }
+
+  /* 2) الفاصل اللي بين السوشيال والـ QR */
+  .social-qr-group .contact-bar__divider {
+    display: none;
+  }
+
+  /* 3) QR جنب السوشيال في نفس السطر */
+  .social-qr-group {
+    justify-content: center;
+    gap:  8px;
+  }
+
+  /* 4) نخفي "QR Code" و"وصول سريع" ونسيب الرمز */
+  .social-qr-badge__text {
+    display: none;
+  }
+
+  .social-qr-badge {
+    padding: 0;
+    gap: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .social-qr-badge__frame {
+    width: 40px;
+    height: 40px;
+    padding: 3px;
+  }
+
+  .social-qr-badge__img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+
+@media (max-width: 600px) {
+  .footer__container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─── Reduced motion ──────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

@@ -1,0 +1,16 @@
+.faq-page { padding: 4rem 0 6rem; min-height: 70vh; background: radial-gradient(circle at 10% 0%, rgba(244,185,0,.12), transparent 32%), var(--bg-light); }
+.faq-hero { text-align: center; max-width: 680px; margin: 0 auto 2.5rem; animation: faq-fade .7s ease both; }
+.eyebrow { color: var(--gold); font-weight: 700; letter-spacing: .04em; }
+.faq-hero h1 { color: var(--navy); font-size: clamp(2rem, 4vw, 3.2rem); margin: .5rem 0; }
+.faq-hero p { color: var(--text-muted); margin: 0; }
+.faq-list { max-width: 940px; margin: auto; display: grid; gap: .9rem; }
+.faq-item { background: #fff; border: 1px solid rgba(10,40,107,.1); border-radius: 16px; box-shadow: var(--shadow-sm); overflow: hidden; animation: faq-rise .55s ease both; }
+.faq-question { width: 100%; display: grid; grid-template-columns: 3rem 1fr auto; gap: 1rem; align-items: center; text-align: right; border: 0; background: transparent; color: var(--navy); padding: 1.15rem 1.35rem; font: inherit; font-weight: 700; cursor: pointer; }
+.faq-number { color: var(--gold); font-size: .85rem; direction: ltr; }
+.faq-chevron { font-size: 1.5rem; transition: transform .3s ease; }
+.is-open .faq-chevron { transform: rotate(180deg); }
+.faq-answer { border-top: 1px solid #edf0f5; padding: .9rem 5.35rem 1.15rem 1.35rem; color: #42516b; }
+.faq-answer p { margin: .35rem 0; line-height: 1.9; }
+@keyframes faq-fade { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
+@keyframes faq-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (max-width: 576px) { .faq-question { grid-template-columns: 2rem 1fr auto; gap: .55rem; padding: 1rem; } .faq-answer { padding: .8rem 1rem 1rem 1rem; } }

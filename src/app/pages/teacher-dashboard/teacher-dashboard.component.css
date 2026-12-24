@@ -128,7 +128,7 @@
     padding: 1.5rem;
   }
   .lesson {
-    grid-template-columns: 80px 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .lesson small {
     grid-column: 2;

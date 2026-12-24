@@ -1,0 +1,14 @@
+@if(open()){<div class="shade">
+    <section class="picker admin-card">
+        <h2>اختيار الوسائط</h2><input class="admin-input" placeholder="بحث"
+            (input)="search.set($any($event.target).value);page.set(1);load()">
+        <div class="media-grid">@for(item of items();track item.id){<button class="media"
+                [class.selected]="isSelected(item.id)" (click)="toggleSelection(item.id)"><img [src]="item.filePath"
+                    [alt]="item.altText"><span>{{item.fileName}}</span></button>}@empty{<p>لا توجد وسائط</p>}</div>
+        <button class="admin-btn" [disabled]="page()<=1"
+            (click)="onPageChange(page()-1)">السابق</button><span>{{page()}} / {{totalPages()}}</span><button
+            class="admin-btn" [disabled]="page()>=totalPages()" (click)="onPageChange(page()+1)">التالي</button><button
+            class="admin-btn admin-btn--primary" (click)="confirm()">تأكيد</button><button class="admin-btn"
+            (click)="open.set(false)">إلغاء</button>
+    </section>
+</div>}

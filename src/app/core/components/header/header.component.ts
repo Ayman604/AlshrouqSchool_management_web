@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject , ViewChild, ElementRef } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter } from 'rxjs';
 
@@ -15,6 +15,9 @@ interface NavLink {
 })
 export class HeaderComponent {
   private readonly router = inject(Router);
+
+  @ViewChild('mobileMenu') mobileMenu!: ElementRef; 
+  
   registerMenuOpen = false;
   portal: 'public' | 'teacher' | 'student' = 'public';
   readonly teacherLinks: NavLink[] = [
@@ -32,10 +35,15 @@ export class HeaderComponent {
     { path: '/studentsGate/students-home#results', label: 'نتائج الامتحانات' }
   ];
   readonly navLinks: NavLink[] = [
-    { path: '/', label: 'الرئيسية' },
-    { path: '/about', label: 'عن المدرسة' },
-    { path: '/news', label: 'الأخبار والفعاليات' },
+    { path: '/home', label: 'الرئيسية' },
+    { path: '/team', label: 'فريقنا' },
+    { path: '/about', label: 'عن المدارس' },
+    { path: '/news', label: 'الأخبار' },
     { path: '/gallery', label: 'المعرض' },
+    { path: '/pride', label: 'الإنجازات' },
+    { path: '/special-education', label: 'التربية الخاصة' },
+    { path: '/careers', label: 'الوظائف' },
+
     { path: '/contact', label: 'تواصل معنا' },
     // { path: '/teachersGate/teacher-dashboard', label: 'بوابة المعلمين' },
     // { path: '/studentsGate/student-dashboard', label: 'بوابة الطلاب' }
@@ -56,6 +64,12 @@ export class HeaderComponent {
   logout(): void {
     this.portal = 'public';
     this.router.navigateByUrl('/');
+  }
+
+  closeMobileMenu(): void {
+    if (this.mobileMenu && this.mobileMenu.nativeElement.classList.contains('show')) {
+      this.mobileMenu.nativeElement.classList.remove('show');
+    }
   }
 
   private updatePortal(url: string): void {

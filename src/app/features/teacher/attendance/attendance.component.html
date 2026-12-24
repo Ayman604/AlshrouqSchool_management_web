@@ -1,0 +1,29 @@
+<main class="attendance">
+  <section class="card">
+    <h1>حضور المعلم</h1>
+    <div class="filters">
+      <label>الشعبة
+        <select [ngModel]="sectionId()" (ngModelChange)="sectionId.set(+$event); load()">
+          @for (section of sections(); track section.classSectionId) { <option [value]="section.classSectionId">{{ section.name }} - {{ section.termName }}</option> }
+        </select>
+      </label>
+      <label>التاريخ<input type="date" [ngModel]="date()" (ngModelChange)="date.set($event); load()" /></label>
+    </div>
+    @if (loading()) { <p class="message">جارٍ تحميل الطلاب...</p> }
+    @else if (message()) { <p class="message">{{ message() }}</p> }
+    @else if (!sections().length) { <p class="message">مفيش شعب مسجلة لك في الترم الحالي</p> }
+    @else if (sectionId() && !students().length) { <p class="message">لا توجد طلاب في هذه الشعبة لهذا اليوم.</p> }
+    <div class="students">
+      @for (student of students(); track student.studentId) {
+        <article class="student">
+          <div><span class="number">رقم الطالب: {{ student.studentNumber }}</span><br />{{ student.fullName }} <span class="status">{{ student.status === null ? 'لم يُسجَّل' : (student.status === 0 ? 'حاضر' : student.status === 1 ? 'غائب' : 'متأخر') }}</span></div>
+          <div class="actions">
+            <button [class.selected]="student.status === 0" (click)="choose(student, 0)">حاضر</button>
+            <button [class.selected]="student.status === 1" (click)="choose(student, 1)">غائب</button>
+            <button [class.selected]="student.status === 2" (click)="choose(student, 2)">متأخر</button>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+</main>

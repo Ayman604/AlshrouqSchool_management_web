@@ -1,0 +1,422 @@
+@if (showAchievementIntro()) {
+  <div
+    class="achievement-intro"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="achievement-intro-title"
+    dir="rtl"
+    (animationend)="onAchievementIntroAnimationEnd($event)"
+    (keydown)="onAchievementIntroKeydown($event)"
+  >
+    <div class="achievement-intro__content">
+      <h2
+        id="achievement-intro-title"
+        class="achievement-intro__title"
+      >
+        إنجاز نفخر به
+      </h2>
+
+      <figure class="achievement-intro__figure">
+        <img
+          class="achievement-intro__image"
+          src="/images/gallery/SpecialAchievement.jpeg"
+          alt="نسبة نجاح 100%"
+          fetchpriority="high"
+        />
+      </figure>
+    </div>
+
+    <button
+      #introSkipButton
+      type="button"
+      class="achievement-intro__skip"
+      aria-label="تخطي عرض صورة الإنجاز"
+      (click)="closeAchievementIntro()"
+    >
+      تخطي العرض
+      <i class="fa-solid fa-forward-step" aria-hidden="true"></i>
+    </button>
+  </div>
+}
+
+
+<main class="special-page" dir="rtl" [attr.inert]="showAchievementIntro() ? '' : null"
+  [attr.aria-hidden]="showAchievementIntro() ? 'true' : null">
+  <section class="special-hero" aria-labelledby="special-title">
+    <img
+      class="hero-poster"
+      [src]="heroPoster"
+      alt="بيئة تعليمية داعمة"
+      fetchpriority="high"
+    />
+
+    <div class="hero-overlay" aria-hidden="true"></div>
+
+    <div class="container hero-layout">
+      <div class="hero-content">
+        <span class="eyebrow">
+          <i class="fa-solid fa-sparkles" aria-hidden="true"></i>
+          قسم التربية الخاصة
+        </span>
+
+        <h1 id="special-title">لكل طفل طريقته في التعلم</h1>
+        <p>اهتمام، تأهيل، تخاطب، متابعة سلوك، وتنمية قدرات.</p>
+
+        <a routerLink="/register" class="primary-action">
+          سجل الآن
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <div class="hero-video phone-frame">
+        <div class="phone-screen">
+          @if (heroPlaying()) {
+            <iframe
+              [src]="getYouTubeEmbedUrl(heroYoutubeId)"
+              title="فيديو تعريفي بقسم التربية الخاصة"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          } @else {
+            <img
+              class="video-thumbnail"
+              [src]="getYouTubeThumbnail(heroYoutubeId)"
+              alt="فيديو تعريفي بقسم التربية الخاصة"
+              (error)="onThumbnailError($event, heroYoutubeId)"
+            />
+
+            <button
+              type="button"
+              class="video-play-overlay"
+              aria-label="تشغيل الفيديو التعريفي"
+              (click)="playHeroVideo()"
+            >
+              <i class="fa-solid fa-play" aria-hidden="true"></i>
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="why"
+    class="section why-section"
+    aria-labelledby="why-title"
+  >
+    <div class="container">
+      <div class="section-heading" appReveal>
+        <span class="section-kicker">ليه القسم ده</span>
+        <h2 id="why-title">رعاية تُبنى على فهم حقيقي</h2>
+        <p>
+          نصغي لكل طفل، ونصمم له مساحة تساعده على التقدم بطريقته الخاصة.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+        @for (feature of features; track feature.title) {
+          <article class="feature-card" appReveal>
+            @if (feature.image) {
+              <span class="illustration-wrap">
+                <img class="card-illustration feature-illustration" [src]="feature.image" [alt]="feature.title" loading="lazy" />
+              </span>
+            }
+            <h3>{{ feature.title }}</h3>
+            <p>{{ feature.description }}</p>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- مسارات الدمج -->
+  <section
+    id="integration-paths"
+    class="section program-section"
+    aria-labelledby="integration-title"
+  >
+    <div class="container">
+      <div class="section-heading centered-heading" appReveal>
+        <span class="section-kicker">مسارات الدمج</span>
+        <h2 id="integration-title">
+          برامج الدمج التربوي والاجتماعي الشامل
+        </h2>
+        <p>
+          مسارات مرنة تهيّئ الطفل للتعلم والمشاركة والتفاعل في بيئات داعمة.
+        </p>
+      </div>
+
+      <div class="content-grid content-grid--three">
+        @for (path of integrationPaths; track path.title) {
+          <article class="content-card" appReveal>
+            @if (path.image) {
+              <span class="illustration-wrap">
+                <img class="card-illustration integration-illustration" [src]="path.image" [alt]="path.title" loading="lazy" />
+              </span>
+            }
+            <h3>{{ path.title }}</h3>
+            <p>{{ path.description }}</p>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- الخدمات المساندة -->
+  <section
+    id="support-services"
+    class="section support-section"
+    aria-labelledby="support-title"
+  >
+    <div class="container">
+      <div class="section-heading centered-heading" appReveal>
+        <span class="section-kicker">الخدمات المساندة</span>
+        <h2 id="support-title">منظومة خدمات تأهيلية متكاملة</h2>
+        <p>
+          خدمات مساندة تُبنى على احتياج الطفل وتتكامل لدعم تقدمه واستقلاليته.
+        </p>
+      </div>
+
+      <div class="content-grid content-grid--four">
+        @for (service of supportServices; track service.title) {
+          <!-- <article
+            class="content-card"
+            [class.is-featured]="service.featured"
+            appReveal
+          >
+            <span class="icon-wrap" aria-hidden="true">
+              <i [class]="service.icon"></i>
+            </span>
+            <h3>{{ service.title }}</h3>
+            <p>{{ service.description }}</p>
+          </article> -->
+        <article
+  class="content-card support-service-card"
+  [class.is-featured]="service.featured"
+  appReveal
+>
+  @if (service.badge) {
+    <span class="service-badge">
+      <i class="fa-solid fa-star" aria-hidden="true"></i>
+      {{ service.badge }}
+    </span>
+  }
+
+  @if (service.image) {
+    <span class="illustration-wrap">
+      <img class="card-illustration service-illustration" [src]="service.image" [alt]="service.title" loading="lazy" />
+    </span>
+  }
+
+  <h3>{{ service.title }}</h3>
+  <p>{{ service.description }}</p>
+</article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section
+    class="section process-section"
+    aria-labelledby="process-title"
+  >
+    <div class="container process-layout">
+      <div class="section-heading process-intro" appReveal>
+        <span class="section-kicker">كيف نعمل</span>
+        <h2 id="process-title">رحلة واضحة، خطوة بعد خطوة</h2>
+        <p>
+          من أول ملاحظة إلى كل إنجاز صغير، يعمل الفريق والأسرة في اتجاه واحد.
+        </p>
+      </div>
+
+      <ol class="timeline">
+        @for (step of process; track step.number) {
+          <li class="timeline-item" appReveal>
+            <span class="step-number">{{ step.number }}</span>
+            <div>
+              <h3>{{ step.title }}</h3>
+              <p>{{ step.description }}</p>
+            </div>
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- الكفاءات الوطنية -->
+  <section
+    id="national-team"
+    class="section team-section"
+    aria-labelledby="team-title"
+  >
+    <div class="container">
+      <div class="section-heading centered-heading" appReveal>
+        <span class="section-kicker">كفاءتنا الوطنية</span>
+        <h2 id="team-title">خبرات متكاملة تعمل كفريق واحد</h2>
+        <p>
+          فريق متعدد التخصصات يتعاون مع الأسرة لوضع أهداف واضحة ومساندة الطفل.
+        </p>
+      </div>
+
+      <div class="specialist-grid">
+        @for (specialist of specialists; track specialist.title) {
+          <article class="specialist-card" appReveal>
+            @if (specialist.image) {
+              <span class="illustration-wrap">
+                <img class="card-illustration specialist-illustration" [src]="specialist.image" [alt]="specialist.title" loading="lazy" />
+              </span>
+            }
+
+            <h3>{{ specialist.title }}</h3>
+            <p>{{ specialist.description }}</p>
+
+            <a
+              class="specialist-contact"
+              [href]="whatsappUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              [attr.aria-label]="
+                'التواصل مع ' + specialist.title + ' عبر واتساب'
+              "
+            >
+              <i class="fa-solid fa-comment-dots" aria-hidden="true"></i>
+              <span>تواصل مع المختص</span>
+            </a>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="trust-section" aria-labelledby="trust-title">
+    <div class="container trust-layout">
+      <div class="achievement-image-wrapper" appReveal>
+        <img
+          src="/images/gallery/SpecialAchievement.jpeg"
+          alt="نسبة نجاح 100%"
+          loading="lazy"
+        />
+      </div>
+
+      <div
+        class="trust-content"
+        appReveal
+        data-reveal-delay="100"
+      >
+        <span class="section-kicker">شهادات وتقييم</span>
+        <h2 id="trust-title">100% تقييم شركة تطوير التعليم</h2>
+        <p>
+          نؤمن أن الثقة تبدأ من منهج واضح، متابعة دقيقة، ونتائج يمكن ملاحظتها.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section
+    class="section video-section"
+    aria-labelledby="video-title"
+  >
+    <div class="container">
+      <div class="section-heading" appReveal>
+        <div>
+          <span class="section-kicker">معرض الفيديوهات</span>
+          <h2 id="video-title">لحظات صغيرة، أثر كبير</h2>
+        </div>
+        <p>
+          نماذج بصرية خفيفة تحافظ على الخصوصية وتقرّبكم من تجربتنا.
+        </p>
+      </div>
+
+      <div class="video-grid">
+        @for (video of videos; track video.title) {
+          <article class="video-card" appReveal>
+            <div class="phone-frame">
+              <div class="phone-screen">
+                @if (isVideoPlaying(video)) {
+                  <iframe
+                    [src]="getYouTubeEmbedUrl(video.youtubeId)"
+                    [title]="video.title"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen
+                  ></iframe>
+                } @else {
+                  <img
+                    class="video-thumbnail"
+                    [src]="getYouTubeThumbnail(video.youtubeId)"
+                    [alt]="video.title"
+                    loading="lazy"
+                    (error)="onThumbnailError($event, video.youtubeId)"
+                  />
+
+                  <button
+                    type="button"
+                    class="video-play-overlay"
+                    [attr.aria-label]="'تشغيل فيديو ' + video.title"
+                    (click)="playVideo(video)"
+                  >
+                    <i class="fa-solid fa-play" aria-hidden="true"></i>
+                  </button>
+                }
+              </div>
+            </div>
+
+            <div class="video-copy">
+              <h3>{{ video.title }}</h3>
+              <p>{{ video.description }}</p>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section
+    class="section faq-section"
+    aria-labelledby="faq-title"
+  >
+    <div class="container faq-layout">
+      <div class="section-heading" appReveal>
+        <span class="section-kicker">أسئلة شائعة</span>
+        <h2 id="faq-title">كل ما تحتاج معرفته</h2>
+        <p>
+          إجابات مختصرة تساعدك على اتخاذ الخطوة الأولى بثقة.
+        </p>
+      </div>
+
+      <div class="faq-list">
+        @for (faq of faqs; track faq.question) {
+          <details appReveal>
+            <summary>
+              {{ faq.question }}
+              <i class="fa-solid fa-plus" aria-hidden="true"></i>
+            </summary>
+            <p>{{ faq.answer }}</p>
+          </details>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section
+    class="final-cta"
+    appReveal
+    aria-labelledby="cta-title"
+  >
+    <div class="container">
+      <div>
+        <span class="section-kicker">ابدأ من هنا</span>
+        <h2 id="cta-title">خلّينا نكتشف طريق طفلك معاً</h2>
+        <p>الخطوة الأولى تبدأ بسؤال، ونحن هنا لنسمعك.</p>
+      </div>
+
+      <a routerLink="/register" class="primary-action">
+        سجل الآن
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+      </a>
+    </div>
+  </section>
+</main>

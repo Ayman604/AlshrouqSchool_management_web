@@ -1,8 +1,16 @@
-import { Component, OnDestroy, OnInit, inject , signal } from '@angular/core';
+import { Component, DestroyRef, ElementRef, OnDestroy, OnInit, ViewChild, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { DatePipe , CommonModule } from '@angular/common';
+import { DatePipe } from '@angular/common';
+import { catchError, of } from 'rxjs';
 import { NewsService } from '../../services/news.service';
-import { News } from '../../models/news.model';
+import { PrideService } from '../../services/pride.service';
+import { NewsListItem } from '../../models/news.model';
+import { PrideListItem } from '../../models/pride.model';
+import { environment } from '../../../environments/environment';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { placeholderImageUrl, resolveMediaUrl } from '../../core/utils/media-url.util';
+import { RevealDirective } from '../../shared/directives/reveal.directive';
 
 interface HeroSlide {
   image: string;
@@ -24,15 +32,83 @@ interface QuickLink {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterLink, DatePipe],
+  imports: [RouterLink, DatePipe, RevealDirective],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })
 export class HomeComponent implements OnInit, OnDestroy {
   private readonly newsService = inject(NewsService);
+  private readonly prideService = inject(PrideService);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly sanitizer = inject(DomSanitizer);
   private slideInterval?: ReturnType<typeof setInterval>;
 
   currentSlide = signal(0);
+
+  readonly videoPlaying = signal(false);
+  private embedUrl?: SafeResourceUrl;
+
+ readonly showAchievementIntro = signal(true);
+
+@ViewChild('introSkipButton')
+private introSkipButton?: ElementRef<HTMLButtonElement>;
+
+@ViewChild('specialTitle')
+private specialTitle?: ElementRef<HTMLHeadingElement>;
+
+ngAfterViewInit(): void {
+  this.introSkipButton?.nativeElement.focus({ preventScroll: true });
+    // Keep the page usable even if a browser does not dispatch animationend.
+    window.setTimeout(() => this.closeAchievementIntro(), 4000);
+}
+
+onAchievementIntroAnimationEnd(event: AnimationEvent): void {
+  // تجاهل نهاية حركة الصورة؛ نغلق الطبقة عند انتهاء حركة الخلفية فقط.
+  if (event.target !== event.currentTarget) {
+    return;
+  }
+
+  this.closeAchievementIntro();
+}
+
+onAchievementIntroKeydown(event: KeyboardEvent): void {
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    this.closeAchievementIntro();
+    return;
+  }
+
+  // يوجد زر واحد داخل الطبقة، لذا يبقى التركيز عليه عند ضغط Tab.
+  if (event.key === 'Tab') {
+    event.preventDefault();
+    this.introSkipButton?.nativeElement.focus();
+  }
+}
+
+closeAchievementIntro(): void {
+  if (!this.showAchievementIntro()) {
+    return;
+  }
+
+  this.showAchievementIntro.set(false);
+
+  // إعادة التركيز إلى عنوان الصفحة بعد إزالة الطبقة.
+  requestAnimationFrame(() => {
+    this.specialTitle?.nativeElement.focus({ preventScroll: true });
+  });
+}
+
+  get videoEmbedUrl(): SafeResourceUrl {
+    this.embedUrl ??= this.sanitizer.bypassSecurityTrustResourceUrl(
+      'https://www.youtube-nocookie.com/embed/r5-AC0TU2bg?autoplay=1&rel=0&modestbranding=1&playsinline=1'
+    );
+    return this.embedUrl;
+  }
+
+  playVideo(): void {
+    this.videoPlaying.set(true);
+  }
+
 
   readonly slides: HeroSlide[] = [
     {
@@ -45,7 +121,7 @@ export class HomeComponent implements OnInit, OnDestroy {
       title: 'تعليم متميز لكل طفل',
       subtitle: 'نكتشف المواهب وننمّيها في بيئة آمنة ومحفّزة'
     },
-     {
+    {
       image: '/images/hero/hero2.webp',
       title: 'نربي جيلاً يصنع المستقبل',
       subtitle: 'بيئة تعليمية محفّزة تجمع بين التميز الأكاديمي والقيم الأصيلة'
@@ -67,29 +143,66 @@ export class HomeComponent implements OnInit, OnDestroy {
     { icon: 'fa-solid fa-graduation-cap', label: 'منصة التعلم', path: '/gallery' }
   ];
 
-  newsItems: News[] = [];
+  newsItems = signal<NewsListItem[]>([]);
+  newsLoading = signal(true);
+  prideItems = signal<PrideListItem[]>([]);
+  prideLoading = signal(true);
+
+  readonly apiBaseUrl = environment.apiUrl;
 
   ngOnInit(): void {
-    this.newsService.getNews().subscribe((news) => {
-      this.newsItems = news.slice(0, 3);
-    });
+    this.newsService
+      .getPage({
+        pageIndex: 1,
+        pageSize: 3,
+        sortBy: 'createdAt',
+        sortDirection: 'desc',
+      })
+      .pipe(
+        catchError(() => of({ items: [] })),
+        takeUntilDestroyed(this.destroyRef)
+      )
+      .subscribe(response => {
+        this.newsItems.set(response.items);
+        this.newsLoading.set(false);
+      });
 
-    this.slideInterval = setInterval(() => this.nextSlide(), 10000);
-  this.startAutoPlay();
+    this.prideService
+      .getPage({
+        pageIndex: 1,
+        pageSize: 3,
+        sortBy: 'createdAt',
+        sortDirection: 'desc',
+      })
+      .pipe(
+        catchError(() => of({ items: [] })),
+        takeUntilDestroyed(this.destroyRef)
+      )
+      .subscribe(response => {
+        this.prideItems.set(response.items);
+        this.prideLoading.set(false);
+      });
+
+    this.startAutoPlay();
   }
 
   ngOnDestroy(): void {
-    if (this.slideInterval) {
-      clearInterval(this.slideInterval);
-    }
     this.stopAutoPlay();
+  }
+
+  mediaUrl(path: string | null | undefined): string {
+    return resolveMediaUrl(path, this.apiBaseUrl);
+  }
+
+  onImageError(event: Event): void {
+    (event.target as HTMLImageElement).src = placeholderImageUrl();
   }
 
   private startAutoPlay(): void {
     this.stopAutoPlay();
     this.slideInterval = setInterval(() => {
       this.nextSlide();
-    }, 10000); // 10 seconds
+    }, 10000);
   }
 
   private stopAutoPlay(): void {
@@ -106,7 +219,6 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   nextSlide(): void {
     this.currentSlide.update(v => (v + 1) % this.slides.length);
-
   }
 
   prevSlide(): void {

@@ -1,0 +1,51 @@
+<section class="page-section">
+  <div class="container detail-container">
+    <a routerLink="/pride" class="back-link">
+      <i class="fa-solid fa-arrow-right"></i>
+      العودة للإنجازات
+    </a>
+    @if (loading()) {
+    <app-content-skeleton [count]="1" variant="list" />
+    } @else if (error()) {
+    <div class="state-error" role="alert">{{ error() }}</div>
+    } @else if (item(); as pride) {
+  <article class="detail-card">
+    <div class="detail-body">
+      <h1>{{ pride.title }}</h1>
+
+      <time [attr.datetime]="pride.updatedAtUtc">
+        {{ pride.updatedAtUtc | date: 'fullDate' : '' : 'ar' }}
+      </time>
+
+      @if (pride.mediaAttachments?.length) {
+  <div class="detail-media">
+    @for (
+      media of pride.mediaAttachments;
+      track media.mediaId
+    ) {
+      <img
+        [src]="mediaUrl(media.filePath)"
+        [alt]="media.altText || pride.title"
+        loading="lazy"
+        class="detail-image"
+        (error)="onImageError($event)"
+      />
+    }
+  </div>
+}
+
+      @if (pride.content?.trim()) {
+  <div
+    class="detail-content"
+    [innerHTML]="cleanContent(pride.content, pride.title)"
+  ></div>
+} @else {
+  <p class="detail-content">
+    لا توجد تفاصيل لهذا الإنجاز.
+  </p>
+}
+    </div>
+  </article>
+}
+  </div>
+</section>

@@ -1,0 +1,32 @@
+.admin-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.admin-card {
+  margin-top: 1rem;
+  padding: 1rem;
+  overflow-x: auto;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.actions button,
+.actions a {
+  border: 0;
+  background: transparent;
+  color: var(--admin-primary);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.actions .danger {
+  color: #c0392b;
+}

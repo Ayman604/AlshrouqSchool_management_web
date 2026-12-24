@@ -1,20 +1,56 @@
 import { Component } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
+
+export interface SocialLink {
+  icon: 'facebook' | 'twitter-x' | 'instagram' | 'snapchat' | 'tiktok' | 'whatsapp' | 'email' | 'youtube';
+  url: string;
+  label: string;
+}
 
 @Component({
   selector: 'app-footer',
-  imports: [FormsModule],
+  standalone: true,
+  imports: [CommonModule, RouterModule],
   templateUrl: './footer.component.html',
-  styleUrl: './footer.component.css'
+  styleUrls: ['./footer.component.css']
 })
 export class FooterComponent {
-  email = '';
+  currentYear = new Date().getFullYear();
+  qrCodeSrc = '/images/icons/qrcode.png';
+  isQrPreviewOpen = false;
 
-  onSubscribe(event: Event): void {
-    event.preventDefault();
-    if (this.email) {
-      alert('<i class="fa-solid fa-check-circle"></i> تم الاشتراك بنجاح! شكراً لانضمامك.');
-      this.email = '';
-    }
+  socialLinks: SocialLink[] = [
+    { icon: 'facebook',  url: 'https://www.facebook.com/alshoroqschool',          label: 'فيسبوك' },
+    { icon: 'twitter-x', url: 'https://x.com/alshoruqedu',                        label: 'إكس' },
+    { icon: 'instagram', url: 'https://www.instagram.com/alshrooqedu',            label: 'انستغرام' },
+    { icon: 'snapchat',  url: 'https://www.snapchat.com/@alshrooqedu',            label: 'سناب شات' },
+    { icon: 'tiktok',    url: 'https://www.tiktok.com/@alshrooqedu',              label: 'تيك توك' },
+    { icon: 'whatsapp',  url: 'https://api.whatsapp.com/send?phone=966548437888', label: 'واتساب' },
+    { icon: 'email',     url: 'mailto:alshoruqedu@gmail.com',                     label: 'البريد الإلكتروني' },
+  ];
+
+  contactInfo = [
+    { icon: 'location', text: 'العنوان: دحضة ، نجران ، المملكة العربية السعودية' },
+    { icon: 'phone', text: '+966 548 437 888' },
+    { icon: 'email', text: 'alshoruqedu@gmail.com' },
+  ];
+
+  services = [
+    { label: 'القبول والتسجيل', url: '/register' },
+    { label: 'الدعم الفني', url: '/services/support' },
+    { label: 'الأسئلة الشائعة', url: '/faq' },
+  ];
+
+  quickLinks = [
+    { label: 'عن المدرسة', url: '/about' },
+    { label: 'الأخبار والفعاليات', url: '/news' },
+    // { label: 'المنصة التعليمية', url: '/platform' },
+    { label: 'معرض الصور', url: '/gallery' },
+    { label: 'اتصل بنا', url: '/contact' },
+  ];
+
+  toggleQrPreview(state?: boolean): void {
+    this.isQrPreviewOpen = state !== undefined ? state : !this.isQrPreviewOpen;
   }
 }

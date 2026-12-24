@@ -1,0 +1,39 @@
+<section class="student-auth">
+  <div class="student-card">
+    @if (sent) {
+      <div class="success-message" role="status">
+        <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+        <h1>تم تسجيل بيانات الطالب</h1>
+        <p>سيتم التواصل معك في أقرب وقت.</p>
+        <button type="button" class="submit" (click)="reset()">تسجيل طالب آخر</button>
+      </div>
+    } @else {
+      <h1>تسجيل طالب جديد</h1>
+      <p>أدخل بيانات الطالب وولي الأمر، وسيتواصل معكم فريق المدرسة.</p>
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <h2>بيانات الطالب</h2>
+        <div class="form-grid">
+          <label>اسم الطالب<input class="form-control" formControlName="studentName" autocomplete="name"></label>
+          <label>رقم هوية الطالب<input class="form-control" inputmode="numeric" maxlength="10" formControlName="studentNationalId"></label>
+          <label>تاريخ الميلاد<input class="form-control" type="date" formControlName="birthDate"></label>
+          <label>الصف الدراسي<select class="form-select" formControlName="grade"><option value="">اختر الصف</option>@for (grade of grades; track grade) {<option [value]="grade">{{ grade }}</option>}</select></label>
+        </div>
+        <h2>بيانات ولي الأمر</h2>
+        <div class="form-grid">
+          <label>اسم ولي الأمر<input class="form-control" formControlName="parentName" autocomplete="name"></label>
+          <label>رقم هوية ولي الأمر<input class="form-control" inputmode="numeric" maxlength="10" formControlName="parentNationalId"></label>
+          <label>صلة القرابة<select class="form-select" formControlName="parentRelationship"><option value="">اختر صلة القرابة</option><option>الأب</option><option>الأم</option><option>ولي أمر آخر</option></select></label>
+          <label>جوال ولي الأمر<input class="form-control" type="tel" inputmode="tel" maxlength="10" formControlName="parentPhone" autocomplete="tel"></label>
+          <label>البريد الإلكتروني<input class="form-control" type="email" formControlName="parentEmail" autocomplete="email"></label>
+          <label>المدينة<input class="form-control" formControlName="city" autocomplete="address-level2"></label>
+        </div>
+        <label>ملاحظات إضافية<textarea class="form-control" rows="3" formControlName="notes"></textarea></label>
+        @if (submitted && form.invalid) {<div class="error">تأكد من تعبئة البيانات المطلوبة بصورة صحيحة.</div>}
+        <button type="submit" class="submit" [disabled]="sending">
+          {{ sending ? 'جارٍ الإرسال...' : 'إرسال بيانات التسجيل' }}
+        </button>
+      </form>
+    }
+    <a routerLink="/" class="site-return">العودة إلى الموقع الرئيسي</a>
+  </div>
+</section>
