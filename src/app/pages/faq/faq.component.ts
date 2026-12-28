@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { SeoService } from '../../core/services/seo.service';
 
 interface FaqItem {
   question: string;
@@ -11,7 +12,15 @@ interface FaqItem {
   styleUrl: './faq.component.css',
 })
 export class FaqComponent {
+  private readonly seo = inject(SeoService);
   openIndex = 0;
+  ngOnInit(): void {
+  this.seo.set(
+    'الأسئلة الشائعة',
+    'إجابات عن الأسئلة الشائعة حول مدارس الشروق النموذجية بنجران: القبول، الرسوم، المنهج، المرافق، والتربية الخاصة.',
+    '/faq'
+  );
+}
 
   readonly faqs: FaqItem[] = [
     { question: 'لماذا أختار مدارس الشروق النموذجية الأهلية؟', answer: ['كوادر تربوية مميزة.', 'توفر تواصل مستمر مع الطالب وولي الأمر داخل المدرسة وخارجها.', 'برامج تعليمية مميزة للغة الإنجليزية.', 'مرافق رياضية متطورة.', 'فصول دراسية مجهزة.', 'توفر برنامج للتربية الخاصة.'] },

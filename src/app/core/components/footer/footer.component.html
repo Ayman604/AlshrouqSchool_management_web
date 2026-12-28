@@ -135,11 +135,7 @@
 
          <div class="footer__divider-v" aria-hidden="true"></div>
 
-        <!--<div class="footer__extra-badge">
-          <img class="footer__extra-image"
-               [src]="qrCodeSrc"
-               alt="QR Code" />
-        </div> -->
+        
         <div class="bottom-bar__quote">
         "من أجل جيل متميز علميا.... أخلاقيا .... تقنيا"
       </div>
@@ -151,39 +147,6 @@
 
     </div>
   </footer>
-
-  <!-- Bottom bar -->
-  <!-- <div class="bottom-bar" dir="rtl">
-    <div class="bottom-bar__inner">
-      
-      <div class="bottom-bar__social">
-        <a
-          *ngFor="let s of socialLinks; let i = index"
-          [href]="s.url"
-          [attr.aria-label]="s.label"
-          [attr.title]="s.label"
-          class="bottom-bar__social-item"
-          [class]="'bottom-bar__social-item--' + s.icon"
-          [style.--i]="i"
-          [attr.target]="s.icon === 'email' ? null : '_blank'"
-          [attr.rel]="s.icon === 'email' ? null : 'noopener noreferrer'"
-        >
-          <ng-container *ngTemplateOutlet="socialSvg; context: { $implicit: s.icon, ytFill: '#015543' }"></ng-container>
-        </a>
-      </div>
-
-      <div class="bottom-bar__quote">
-        "من أجل جيل متميز علميا.... أخلاقيا .... تقنيا"
-      </div>
-
-      <div class="bottom-bar__copy">
-        <span>{{ currentYear }} جميع الحقوق محفوظة</span>
-        <span class="bottom-bar__separator">-</span>
-        <span>مدارس الشروق النموذجية للتعليم</span>
-      </div>
-    </div>
-  </div> -->
-
   <!-- QR Lightbox Modal -->
   <div
     *ngIf="isQrPreviewOpen"

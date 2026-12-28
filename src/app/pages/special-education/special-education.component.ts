@@ -2,13 +2,17 @@ import {
   AfterViewInit,
   Component,
   ElementRef,
+  OnDestroy,
+  PLATFORM_ID,
   inject,
   signal,
   ViewChild,
 } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
+import { SeoService } from '../../core/services/seo.service';
 
 interface InformationCard {
   icon: string;
@@ -40,6 +44,10 @@ interface VideoCard {
 
 export class SpecialEducationComponent implements AfterViewInit {
   private readonly sanitizer = inject(DomSanitizer);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly seo = inject(SeoService);
+  private introTimeoutId?: ReturnType<typeof setTimeout>;
+  private focusRafId?: number;
 
   readonly activeVideo = signal<VideoCard | null>(null);
   readonly heroPlaying = signal(false);
@@ -58,10 +66,17 @@ private introSkipButton?: ElementRef<HTMLButtonElement>;
 private specialTitle?: ElementRef<HTMLHeadingElement>;
 
 ngAfterViewInit(): void {
+  if (!this.isBrowser) {
+      return;
+    }
   this.introSkipButton?.nativeElement.focus({ preventScroll: true });
     // Keep the page usable even if a browser does not dispatch animationend.
-    window.setTimeout(() => this.closeAchievementIntro(), 4000);
-}
+    //window.setTimeout(() => this.closeAchievementIntro(), 4000);
+    this.clearIntroTimeout();
+    this.introTimeoutId = setTimeout(() => {
+      this.closeAchievementIntro();
+    }, 4000);
+  }
 
 onAchievementIntroAnimationEnd(event: AnimationEvent): void {
   // تجاهل نهاية حركة الصورة؛ نغلق الطبقة عند انتهاء حركة الخلفية فقط.
@@ -92,11 +107,22 @@ closeAchievementIntro(): void {
   }
 
   this.showAchievementIntro.set(false);
+  
+  this.clearIntroTimeout();
 
+    if (!this.isBrowser) {
+      return;
+    }
+
+    // إعادة التركيز إلى عنوان الصفحة بعد إزالة الطبقة.
+    this.clearFocusRaf();
+    this.focusRafId = requestAnimationFrame(() => {
+      this.specialTitle?.nativeElement.focus({ preventScroll: true });
+    });
   // إعادة التركيز إلى عنوان الصفحة بعد إزالة الطبقة.
-  requestAnimationFrame(() => {
-    this.specialTitle?.nativeElement.focus({ preventScroll: true });
-  });
+  // requestAnimationFrame(() => {
+  //   this.specialTitle?.nativeElement.focus({ preventScroll: true });
+  // });
 }
 
   readonly features: InformationCard[] = [
@@ -326,5 +352,30 @@ closeAchievementIntro(): void {
       '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
 
     return this.sanitizer.bypassSecurityTrustResourceUrl(url);
+  }
+
+  private clearIntroTimeout(): void {
+    if (this.introTimeoutId !== undefined) {
+      clearTimeout(this.introTimeoutId);
+      this.introTimeoutId = undefined;
+    }
+  }
+
+  private clearFocusRaf(): void {
+    if (this.focusRafId !== undefined) {
+      cancelAnimationFrame(this.focusRafId);
+      this.focusRafId = undefined;
+    }
+  } 
+  ngOnInit(): void {
+  this.seo.set(
+    'التربية الخاصة',
+    'قسم التربية الخاصة في مدارس الشروق بنجران: تحليل السلوك التطبيقي (ABA)، التخاطب، العلاج المائي، وخطط دمج فردية.',
+    '/special-education'
+  );
+}
+  ngOnDestroy(): void {
+    this.clearIntroTimeout();
+    this.clearFocusRaf();
   }
 }

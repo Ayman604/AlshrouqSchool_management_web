@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { SeoService } from '../../core/services/seo.service';
 @Component({
   selector: 'app-register',
   imports: [ReactiveFormsModule, RouterLink],
@@ -10,6 +11,7 @@ import { Router, RouterLink } from '@angular/router';
 export class RegisterComponent {
   private fb = inject(FormBuilder);
   private router = inject(Router);
+  private readonly seo = inject(SeoService);
   readonly grades = [
     'رياض الأطفال',
     'الصف الأول الابتدائي',
@@ -41,6 +43,13 @@ export class RegisterComponent {
     password: ['', Validators.required],
     remember: [false],
   });
+  ngOnInit(): void {
+  this.seo.set(
+    'القبول والتسجيل',
+    'قدّم طلب تسجيل طالب جديد أو سجل الدخول إلى بوابة الطلاب في مدارس الشروق النموذجية.',
+    '/register'
+  );
+}
   submitRegister() {
     this.submitted = true;
     if (this.form.valid) this.router.navigateByUrl('/studentsGate/students-home');

@@ -500,89 +500,9 @@
   background: rgba(255, 255, 255, 0.15);
 }
 
-.footer__extra-badge {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 0.25rem;
-}
 
-.footer__extra-image {
-  display: block;
-  width: 92px;
-  height: 92px;
-  padding: 0.45rem;
-  background: var(--white, #ffffff);
-  border-radius: 8px;
-  box-sizing: border-box;
-  object-fit: contain;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.footer__extra-image:hover {
-  transform: scale(1.06);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-}
 
 /* ─── Bottom bar ──────────────────────────────────────────────── */
-.bottom-bar {
-  background: #071d51;
-  padding: 14px 0;
-}
-
-.bottom-bar__inner {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 2rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.bottom-bar__social {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.bottom-bar__social-item {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: rgba(255, 255, 255, 0.75);
-  text-decoration: none;
-  transition:
-    background-color 0.25s ease,
-    color 0.25s ease,
-    transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
-    border-color 0.25s ease;
-}
-
-.bottom-bar__social-item svg {
-  width: 13px;
-  height: 13px;
-}
-
-.bottom-bar__social-item:hover {
-  background: #D4AF37;
-  border-color: #D4AF37;
-  color: #071d51;
-  transform: translateY(-2px) scale(1.08);
-}
-
-.bottom-bar__social-item:focus-visible {
-  outline: 2px solid #D4AF37;
-  outline-offset: 2px;
-}
 
 .bottom-bar__quote {
   font-size: 0.8rem;
@@ -600,9 +520,7 @@
   color: rgba(255, 255, 255, 0.55);
 }
 
-.bottom-bar__separator {
-  color: rgba(255, 255, 255, 0.25);
-}
+
 
 /* ─── QR Preview Modal ────────────────────────────────────────── */
 .qr-modal {
@@ -671,53 +589,6 @@
     grid-template-columns: 1fr 1fr;
   }
 }
-
-/* @media (max-width: 768px) {
-  .footer__container {
-    grid-template-columns: 1fr;
-  }
-
-  .contact-bar__inner {
-    flex-direction: column;
-    align-items: center;
-    gap: 0.75rem;
-  }
-  
-  .social-qr-group .qr-code {
-    flex-basis: 100%;     
-    display: flex;
-    justify-content: center;
-  }
-
-  .contact-bar__divider--main {
-    display: none;
-  }
-
-  .contact-details {
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 0.5rem;
-  }
-
-  .bottom-bar__inner {
-    flex-direction: column-reverse;
-    text-align: center;
-  }
-
-  .bottom-bar__social {
-    justify-content: center;
-  }
-
-  .bottom-bar__copy {
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-
-  .footer__official-logos {
-    justify-content: flex-start;
-  }
-} */
-
 
 @media (max-width: 768px) {
   /* 1) العنوان + التليفون + الإيميل */

@@ -35,7 +35,7 @@ export class HeaderComponent {
     { path: '/studentsGate/students-home#results', label: 'نتائج الامتحانات' }
   ];
   readonly navLinks: NavLink[] = [
-    { path: '/home', label: 'الرئيسية' },
+    { path: '/', label: 'الرئيسية' },
     { path: '/team', label: 'فريقنا' },
     { path: '/about', label: 'عن المدارس' },
     { path: '/news', label: 'الأخبار' },

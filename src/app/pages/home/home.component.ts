@@ -1,7 +1,7 @@
-import { Component, DestroyRef, ElementRef, OnDestroy, OnInit, ViewChild, inject, signal } from '@angular/core';
+import { AfterViewInit,Component, DestroyRef, ElementRef, OnDestroy, OnInit, PLATFORM_ID, ViewChild, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { DatePipe } from '@angular/common';
+import { DatePipe, isPlatformBrowser } from '@angular/common';
 import { catchError, of } from 'rxjs';
 import { NewsService } from '../../services/news.service';
 import { PrideService } from '../../services/pride.service';
@@ -11,7 +11,7 @@ import { environment } from '../../../environments/environment';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { placeholderImageUrl, resolveMediaUrl } from '../../core/utils/media-url.util';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
-
+import { SeoService } from '../../core/services/seo.service';
 interface HeroSlide {
   image: string;
   title: string;
@@ -36,19 +36,27 @@ interface QuickLink {
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })
-export class HomeComponent implements OnInit, OnDestroy {
+export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
+  private readonly platformId = inject(PLATFORM_ID);
+  private readonly isBrowser = isPlatformBrowser(this.platformId);
+
+  private introTimeoutId?: ReturnType<typeof setTimeout>;
+  private focusRafId?: number;
   private readonly newsService = inject(NewsService);
   private readonly prideService = inject(PrideService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly sanitizer = inject(DomSanitizer);
   private slideInterval?: ReturnType<typeof setInterval>;
+  private readonly seo = inject(SeoService);
 
+  
   currentSlide = signal(0);
 
   readonly videoPlaying = signal(false);
   private embedUrl?: SafeResourceUrl;
 
  readonly showAchievementIntro = signal(true);
+
 
 @ViewChild('introSkipButton')
 private introSkipButton?: ElementRef<HTMLButtonElement>;
@@ -57,10 +65,17 @@ private introSkipButton?: ElementRef<HTMLButtonElement>;
 private specialTitle?: ElementRef<HTMLHeadingElement>;
 
 ngAfterViewInit(): void {
+  if (!this.isBrowser) {
+      return;
+    }
   this.introSkipButton?.nativeElement.focus({ preventScroll: true });
     // Keep the page usable even if a browser does not dispatch animationend.
-    window.setTimeout(() => this.closeAchievementIntro(), 4000);
-}
+   // window.setTimeout(() => this.closeAchievementIntro(), 4000);
+   this.clearIntroTimeout();
+    this.introTimeoutId = setTimeout(() => {
+      this.closeAchievementIntro();
+    }, 4000);
+  }
 
 onAchievementIntroAnimationEnd(event: AnimationEvent): void {
   // تجاهل نهاية حركة الصورة؛ نغلق الطبقة عند انتهاء حركة الخلفية فقط.
@@ -93,9 +108,13 @@ closeAchievementIntro(): void {
   this.showAchievementIntro.set(false);
 
   // إعادة التركيز إلى عنوان الصفحة بعد إزالة الطبقة.
-  requestAnimationFrame(() => {
-    this.specialTitle?.nativeElement.focus({ preventScroll: true });
-  });
+  // requestAnimationFrame(() => {
+  //   this.specialTitle?.nativeElement.focus({ preventScroll: true });
+  // });
+  this.clearFocusRaf();
+    this.focusRafId = requestAnimationFrame(() => {
+      this.specialTitle?.nativeElement.focus({ preventScroll: true });
+    });
 }
 
   get videoEmbedUrl(): SafeResourceUrl {
@@ -151,6 +170,11 @@ closeAchievementIntro(): void {
   readonly apiBaseUrl = environment.apiUrl;
 
   ngOnInit(): void {
+    this.seo.set(
+  '',
+  'مدارس الشروق النموذجية في نجران: تعليم متميز، رعاية شاملة، وبرامج تربوية تجمع بين الأصالة والابتكار.',
+  '/'
+);
     this.newsService
       .getPage({
         pageIndex: 1,
@@ -186,8 +210,14 @@ closeAchievementIntro(): void {
     this.startAutoPlay();
   }
 
+  // ngOnDestroy(): void {
+  //   this.stopAutoPlay();
+  // }
+  //override? // احذف دي - فقط للتوضيح في ngOnDestroy:
   ngOnDestroy(): void {
     this.stopAutoPlay();
+    this.clearIntroTimeout();
+    this.clearFocusRaf();
   }
 
   mediaUrl(path: string | null | undefined): string {
@@ -199,6 +229,9 @@ closeAchievementIntro(): void {
   }
 
   private startAutoPlay(): void {
+    if (!this.isBrowser) {
+  return;
+}
     this.stopAutoPlay();
     this.slideInterval = setInterval(() => {
       this.nextSlide();
@@ -225,4 +258,20 @@ closeAchievementIntro(): void {
     this.currentSlide.update(v => (v - 1 + this.slides.length) % this.slides.length);
     this.startAutoPlay();
   }
+
+  private clearIntroTimeout(): void {
+    if (this.introTimeoutId !== undefined) {
+      clearTimeout(this.introTimeoutId);
+      this.introTimeoutId = undefined;
+    }
+  }
+
+  private clearFocusRaf(): void {
+    if (this.focusRafId !== undefined) {
+      cancelAnimationFrame(this.focusRafId);
+      this.focusRafId = undefined;
+    }
+  }
+
+
 }

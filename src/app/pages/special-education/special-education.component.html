@@ -181,17 +181,6 @@
 
       <div class="content-grid content-grid--four">
         @for (service of supportServices; track service.title) {
-          <!-- <article
-            class="content-card"
-            [class.is-featured]="service.featured"
-            appReveal
-          >
-            <span class="icon-wrap" aria-hidden="true">
-              <i [class]="service.icon"></i>
-            </span>
-            <h3>{{ service.title }}</h3>
-            <p>{{ service.description }}</p>
-          </article> -->
         <article
   class="content-card support-service-card"
   [class.is-featured]="service.featured"

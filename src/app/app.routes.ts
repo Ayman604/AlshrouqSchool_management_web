@@ -4,6 +4,7 @@ import { guestGuard } from './core/guards/guest.guard';
 import { adminGuard } from './core/guards/admin.guard';
 import { roleGuard } from './core/guards/role.guard';
 import { canDeactivateGuard } from './features/admin/shared/can-deactivate.guard';
+import { HomeComponent } from './pages/home/home.component';
 
 export const routes: Routes = [
   // {
@@ -27,6 +28,8 @@ export const routes: Routes = [
   //     },
   //   ],
   // },
+  // { path: '', redirectTo: 'home', pathMatch: 'full' },
+  { path: '',component: HomeComponent, pathMatch: 'full' },
    {
     path: 'student-portal',
     canActivate: [roleGuard], data: { roles: ['Student'], deniedMessage: 'هذا ليس حساب طالب' },
@@ -51,9 +54,12 @@ export const routes: Routes = [
       },
     ],
   },
+  // {
+  //   path: 'home',
+  //   loadComponent: () => import('./pages/home/home.component').then((m) => m.HomeComponent),
+  // },
   {
-    path: 'home',
-    loadComponent: () => import('./pages/home/home.component').then((m) => m.HomeComponent),
+    path: 'home', redirectTo: '', pathMatch: 'full'
   },
   {
     path: 'about',
@@ -165,7 +171,7 @@ export const routes: Routes = [
       ),
   },
   {
-    path: 'aymanzoghby/login',
+    path: 'imn/login',
     canActivate: [guestGuard],
     loadComponent: () =>
       import('./features/admin/auth/admin-login.component').then((m) => m.AdminLoginComponent),
@@ -333,6 +339,6 @@ export const routes: Routes = [
   //   loadComponent: () =>
   //     import('./pages/teacher-login/teacher-login.component').then((m) => m.TeacherLoginComponent),
   // },
-  { path: '', redirectTo: 'home', pathMatch: 'full' },
+  
   { path: '**', redirectTo: '' },
 ];

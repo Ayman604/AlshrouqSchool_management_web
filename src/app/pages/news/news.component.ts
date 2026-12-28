@@ -10,6 +10,7 @@ import { ContentSkeletonComponent } from '../../core/components/content-skeleton
 import { environment } from '../../../environments/environment';
 import { placeholderImageUrl, resolveMediaUrl } from '../../core/utils/media-url.util';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
+import { SeoService } from '../../core/services/seo.service';
 
 @Component({
   selector: 'app-news',
@@ -34,7 +35,14 @@ export class NewsComponent {
 readonly sortBy = signal<'createdAt' | 'title'>('createdAt');
 readonly sortDirection = signal<'asc' | 'desc'>('desc');
   readonly apiBaseUrl = environment.apiUrl;
-
+  private readonly seo = inject(SeoService);
+ngOnInit(): void {
+  this.seo.set(
+    'الأخبار والفعاليات',
+    'تابع أحدث أخبار وفعاليات ومناسبات مدارس الشروق النموذجية في نجران.',
+    '/news'
+  );
+}
   constructor() {
     this.refreshPage
       .pipe(

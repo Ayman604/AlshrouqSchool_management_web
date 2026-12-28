@@ -10,6 +10,7 @@ import { ContentSkeletonComponent } from '../../core/components/content-skeleton
 import { environment } from '../../../environments/environment';
 import { placeholderImageUrl, resolveMediaUrl } from '../../core/utils/media-url.util';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
+import { SeoService } from '../../core/services/seo.service';
 
 @Component({
   selector: 'app-pride',
@@ -36,6 +37,14 @@ export class PrideComponent {
   readonly sortDirection = signal<'asc' | 'desc'>('desc');
 
   readonly apiBaseUrl = environment.apiUrl;
+  private readonly seo = inject(SeoService);
+  ngOnInit(): void {
+  this.seo.set(
+    'فخر الشروق',
+    'إنجازات طلاب ومنسوبي مدارس الشروق النموذجية في المسابقات الأكاديمية والأنشطة.',
+    '/pride'
+  );
+}
 
   constructor() {
     this.refreshPage

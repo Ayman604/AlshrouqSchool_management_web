@@ -30,9 +30,13 @@ export class AuthService {
   private readonly baseUrl = `${environment.apiUrl}/Authentication`;
   private static readonly LOGGED_IN_KEY = 'isLoggedIn';
 
+  // static hasSessionHint(): boolean {
+  //   return AuthService.getStorage()?.getItem(AuthService.LOGGED_IN_KEY) === '1';
+  // }
+
   static hasSessionHint(): boolean {
-    return localStorage.getItem(AuthService.LOGGED_IN_KEY) === '1';
-  }
+  return AuthService.getStorage()?.getItem(AuthService.LOGGED_IN_KEY) === '1';
+}
 
   private publicContext(skipGlobalError = false): HttpContext {
     let context = new HttpContext();
@@ -71,12 +75,12 @@ export class AuthService {
         tap((user) => {
           this.state.setUser(user);
           this.state.markInitialized();
-          localStorage.setItem(AuthService.LOGGED_IN_KEY, '1');
+          AuthService.getStorage()?.setItem(AuthService.LOGGED_IN_KEY, '1');
         }),
         catchError(() => {
           this.state.clear();
           this.state.markInitialized();
-          localStorage.removeItem(AuthService.LOGGED_IN_KEY);
+          AuthService.getStorage()?.removeItem(AuthService.LOGGED_IN_KEY);
           return of(null);
         }),
       );
@@ -91,7 +95,7 @@ logout(): Observable<void> {
       finalize(() => {
         this.state.clear();
         clearCsrfToken();
-        localStorage.removeItem(AuthService.LOGGED_IN_KEY);
+        AuthService.getStorage()?.removeItem(AuthService.LOGGED_IN_KEY);
       }),
     );
 }
@@ -129,7 +133,7 @@ deleteAccount(request: DeleteAccountRequest): Observable<void> {
     .pipe(
       finalize(() => {
         this.state.clear();
-        localStorage.removeItem(AuthService.LOGGED_IN_KEY);
+        AuthService.getStorage()?.removeItem(AuthService.LOGGED_IN_KEY);
       }),
     );
 }
@@ -148,7 +152,7 @@ verifyResetOtp(request: VerifyOtpRequest): Observable<void> {
 
 clearLocalState(): void {
   this.state.clear();
-  localStorage.removeItem(AuthService.LOGGED_IN_KEY); 
+  AuthService.getStorage()?.removeItem(AuthService.LOGGED_IN_KEY); 
 }
 
   private applyAuthResponse(response: AuthenticationResponse): void {
@@ -160,7 +164,7 @@ clearLocalState(): void {
 
     this.state.setUser(user);
     this.state.markInitialized();
-    localStorage.setItem(AuthService.LOGGED_IN_KEY, '1');
+    AuthService.getStorage()?.setItem(AuthService.LOGGED_IN_KEY, '1');
     
     
   }
@@ -173,4 +177,8 @@ clearLocalState(): void {
     if (roles.includes('Student')) return '/student-portal';
     return '/';
   }
+
+  private static getStorage(): Storage | null {
+  return typeof localStorage !== 'undefined' ? localStorage : null;
+}
 }

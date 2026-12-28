@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { JobsService } from '../../services/jobs.service';
+import { SeoService } from '../../core/services/seo.service';
 
 @Component({
   selector: 'app-careers',
@@ -13,6 +14,7 @@ import { JobsService } from '../../services/jobs.service';
 export class CareersComponent {
   private readonly fb = inject(FormBuilder);
   private readonly jobs = inject(JobsService);
+  private readonly seo = inject(SeoService);
   submitted = false;
   sending = false;
   sent = false;
@@ -45,7 +47,13 @@ export class CareersComponent {
       this.sending = false;
     }
   }
-
+  ngOnInit(): void {
+  this.seo.set(
+    'الوظائف',
+    'انضم إلى فريق العمل في مدارس الشروق النموذجية بنجران وقدّم طلب التوظيف للكوادر التعليمية والإدارية.',
+    '/careers'
+  );
+}
   reset(): void {
     this.form.reset();
     this.submitted = false;

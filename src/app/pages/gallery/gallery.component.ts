@@ -9,6 +9,7 @@ import { ContentSkeletonComponent } from '../../core/components/content-skeleton
 import { environment } from '../../../environments/environment';
 import { placeholderImageUrl, resolveMediaUrl } from '../../core/utils/media-url.util';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
+import { SeoService } from '../../core/services/seo.service';
 
 @Component({
   selector: 'app-gallery',
@@ -21,6 +22,7 @@ import { RevealDirective } from '../../shared/directives/reveal.directive';
 export class GalleryComponent {
   private readonly galleryService = inject(GalleryService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly seo = inject(SeoService);
   private readonly refreshPage = new Subject<void>();
 
   readonly items = signal<GalleryMedia[]>([]);
@@ -73,7 +75,13 @@ export class GalleryComponent {
 
         this.loadPage();
   }
-
+  ngOnInit(): void {
+  this.seo.set(
+    'معرض الصور',
+    'شاهد صور الأنشطة والفعاليات والمرافق التعليمية في مدارس الشروق النموذجية بنجران.',
+    '/gallery'
+  );
+}
   mediaUrl(path: string | null | undefined): string {
     return resolveMediaUrl(path, this.apiBaseUrl);
   }

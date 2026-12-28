@@ -11,6 +11,7 @@ import {
   placeholderImageUrl,
   resolveMediaUrl,
 } from '../../core/utils/media-url.util';
+import { SeoService } from '../../core/services/seo.service';
 
 @Component({
   selector: 'app-team',
@@ -47,6 +48,14 @@ export class TeamComponent {
         this.norm(item.title).includes(term),
     );
   });
+  private readonly seo = inject(SeoService);
+  ngOnInit(): void {
+  this.seo.set(
+    'الهيئة التعليمية',
+    'تعرّف على الكوادر التعليمية والإدارية في مدارس الشروق النموذجية بنجران.',
+    '/team'
+  );
+}
 
   constructor() {
     this.loadPage();

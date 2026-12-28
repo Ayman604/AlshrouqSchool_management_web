@@ -124,54 +124,112 @@
 //   }
 // }
 
-import { Directive, ElementRef, Input, OnDestroy, OnInit } from '@angular/core';
+// import { Directive, ElementRef, Input, OnDestroy, OnInit } from '@angular/core';
+
+// @Directive({
+//   selector: '[appReveal]',
+//   standalone: true
+// })
+// export class RevealDirective implements OnInit, OnDestroy {
+//   @Input('data-reveal-delay') revealDelay: string | number = 0;
+
+//   private observer?: IntersectionObserver;
+
+//   constructor(private el: ElementRef<HTMLElement>) {}
+
+//   ngOnInit(): void {
+//     const host = this.el.nativeElement;
+
+//     // 1) الحالة الابتدائية
+//     host.classList.add('reveal-hidden');
+//     host.style.transitionDelay = `${Number(this.revealDelay) || 0}ms`;
+
+//     // 2) إجبار المتصفح يرسم الحالة دي فعليًا
+//     void host.offsetWidth; // force reflow
+
+//     // 3) استنى frame واحد قبل ما تبدأ المراقبة
+//     requestAnimationFrame(() => {
+//       if (typeof IntersectionObserver === 'undefined') {
+//         host.classList.add('reveal-visible');
+//         return;
+//       }
+
+//       this.observer = new IntersectionObserver(
+//         (entries) => {
+//           for (const entry of entries) {
+//             if (entry.isIntersecting) {
+//               // 4) تأجيل إضافة الكلاس لـ frame جديد
+//               //    عشان الـ transition يلحق يشتغل
+//               requestAnimationFrame(() => {
+//                 entry.target.classList.add('reveal-visible');
+//               });
+//               this.observer?.unobserve(entry.target);
+//             }
+//           }
+//         },
+//         {
+//           threshold: 0.15,
+//           rootMargin: '0px 0px -40px 0px'
+//         }
+//       );
+
+//       this.observer.observe(host);
+//     });
+//   }
+
+//   ngOnDestroy(): void {
+//     this.observer?.disconnect();
+//   }
+// }
+import {
+  Directive,
+  ElementRef,
+  Inject,
+  OnDestroy,
+  OnInit,
+  PLATFORM_ID,
+} from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 
 @Directive({
   selector: '[appReveal]',
-  standalone: true
+  standalone: true,
 })
 export class RevealDirective implements OnInit, OnDestroy {
-  @Input('data-reveal-delay') revealDelay: string | number = 0;
-
   private observer?: IntersectionObserver;
 
-  constructor(private el: ElementRef<HTMLElement>) {}
+  constructor(
+    private el: ElementRef<HTMLElement>,
+    @Inject(PLATFORM_ID) private platformId: object,
+  ) {}
 
   ngOnInit(): void {
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+
     const host = this.el.nativeElement;
 
-    // 1) الحالة الابتدائية
     host.classList.add('reveal-hidden');
-    host.style.transitionDelay = `${Number(this.revealDelay) || 0}ms`;
+    host.style.transitionDelay = '0ms';
 
-    // 2) إجبار المتصفح يرسم الحالة دي فعليًا
-    void host.offsetWidth; // force reflow
-
-    // 3) استنى frame واحد قبل ما تبدأ المراقبة
     requestAnimationFrame(() => {
       if (typeof IntersectionObserver === 'undefined') {
         host.classList.add('reveal-visible');
         return;
       }
 
-      this.observer = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              // 4) تأجيل إضافة الكلاس لـ frame جديد
-              //    عشان الـ transition يلحق يشتغل
-              requestAnimationFrame(() => {
-                entry.target.classList.add('reveal-visible');
-              });
-              this.observer?.unobserve(entry.target);
-            }
+      this.observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            requestAnimationFrame(() => {
+              entry.target.classList.add('reveal-visible');
+            });
+
+            this.observer?.unobserve(entry.target);
           }
-        },
-        {
-          threshold: 0.15,
-          rootMargin: '0px 0px -40px 0px'
         }
-      );
+      });
 
       this.observer.observe(host);
     });
