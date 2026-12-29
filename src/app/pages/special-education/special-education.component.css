@@ -58,6 +58,7 @@
 .hero-content {
   position: relative;
   z-index: 1;
+  width: 100%;
   max-width: 760px;
   margin-inline: auto;
   padding-block: 2rem;
@@ -67,7 +68,8 @@
 .hero-content h1 {
   margin: 1rem 0 0.8rem;
   color: var(--white);
-  font-size: clamp(2.5rem, 10vw, 5.8rem);
+  /*font-size: clamp(2.5rem, 10vw, 5.8rem);*/
+  font-size: clamp(2rem, 4.2vw, 4.2rem);
   line-height: 1.2;
 }
 
@@ -89,9 +91,12 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  color: var(--gold);
+  background: var(--navy);
+  color: var(--pale-blue);
+  padding: 0.65rem 1rem;
+  border-radius: 150px;
   font-size: 0.8rem;
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: 0.04em;
 }
 
@@ -680,22 +685,31 @@
 /* الشاشات الكبيرة */
 @media (min-width: 992px) {
   .hero-layout {
-    grid-template-columns: 1fr 1fr;
-    gap: 5rem;
+    /* grid-template-columns: 1fr 1fr;
+    gap: 5rem; */
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(2rem, 4vw, 4rem);
   }
 
   .hero-video {
     grid-column: 1;
     grid-row: 1;
-    width: min(26vw, 360px);
+    /* width: min(26vw, 360px); */
+    width: min(100%, 340px); 
+    margin-inline: auto;
   }
 
   .hero-content {
     grid-column: 2;
     grid-row: 1;
-    margin-inline-start: max(1rem, calc((100vw - var(--content-max)) / 2));
-    margin-inline-end: auto;
+    width: 100%;
+    max-width: 100%;
+    /* margin-inline-start: max(1rem, calc((100vw - var(--content-max)) / 2));
+    margin-inline-end: auto; */
+    margin-inline: 0;
+    padding-block: 0;
     text-align: right;
+    justify-self: start;
   }
 
   .feature-grid {

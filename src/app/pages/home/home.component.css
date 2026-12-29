@@ -38,13 +38,16 @@
 }
 .eyebrow,
 .section-kicker {
-  color: var(--gold);
-  font-size: 0.8rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
   display: inline-flex;
-  gap: 0.5rem;
   align-items: center;
+  gap: 0.5rem;
+  background: var(--navy);
+  color: var(--pale-blue);
+  padding: 0.65rem 1rem;
+  border-radius: 150px;
+  font-size: 0.8rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
 }
 .hero-content h1 {
   font-size: clamp(2.65rem, 5vw, 5rem);

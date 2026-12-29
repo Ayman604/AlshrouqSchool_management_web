@@ -6,13 +6,14 @@
 
 .main-content {
   flex: 1;
-  padding-top: 86px;
+  /* padding-top: 86px; */
+  padding-top: var(--site-header-height);
   min-width: 0;
 }
 
-@media (max-width: 991px) {
+/* @media (max-width: 991px) {
   .main-content
  {
     padding-top: 72px;
   }
-}
+} */

@@ -18,12 +18,26 @@
   --radius: 10px;
   --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   --content-max: 1320px;
+  --font-body: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+  --font-heading: 'El Messiri', var(--font-body);
   --page-gutter: clamp(1rem, 3vw, 2rem);
   --section-space: clamp(3rem, 7vw, 7rem);
-
+  --site-header-height: 124px;
   /* legacy aliases */
   --primary-blue: var(--primary-green);
   --accent-orange: var(--accent-green);
+}
+
+@media (max-width: 991px) {
+  :root {
+    --site-header-height: 117px;
+  }
+}
+
+@media (max-width: 450px) {
+  :root {
+    --site-header-height: 108px;
+  }
 }
 
 *,
@@ -39,7 +53,8 @@ html {
 
 body {
   direction: rtl;
-  font-family: 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
+  /* font-family: 'Tajawal', 'Segoe UI', Tahoma, sans-serif; */
+  font-family: var(--font-body);
   margin: 0;
   padding: 0;
   background-color: var(--bg-light);
@@ -102,6 +117,7 @@ h3,
 h4,
 h5,
 h6 {
+  font-family: var(--font-heading);
   line-height: 1.4;
   font-weight: 700;
 }

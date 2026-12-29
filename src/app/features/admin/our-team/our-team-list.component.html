@@ -76,3 +76,25 @@
     </tbody>
   </table>
 </div>
+
+<div class="pager" aria-label="التنقل بين صفحات المعلمين">
+  <button
+    type="button"
+    class="admin-btn"
+    [disabled]="loading() || pageIndex() <= 1"
+    (click)="load(pageIndex() - 1)"
+  >
+    السابق
+  </button>
+
+  <span>صفحة {{ pageIndex() }} من {{ totalPages() }}</span>
+
+  <button
+    type="button"
+    class="admin-btn"
+    [disabled]="loading() || pageIndex() >= totalPages()"
+    (click)="load(pageIndex() + 1)"
+  >
+    التالي
+  </button>
+</div>

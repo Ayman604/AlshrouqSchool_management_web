@@ -5,6 +5,7 @@ import { ToastrService } from 'ngx-toastr';
 
 import { AdminOurTeamService } from '../services/admin-our-team.service';
 import { OurTeamItem } from '../../../models/our-team.model';
+import { PAGINATION } from '../models/pagination.model';
 
 @Component({
   selector: 'app-our-team-list',
@@ -19,21 +20,28 @@ export class OurTeamListComponent {
 
   readonly items = signal<OurTeamItem[]>([]);
   readonly loading = signal(false);
+  readonly pageIndex = signal(1);
+  readonly totalPages = signal(1);
+  readonly pageSize = PAGINATION.MAX_PAGE_SIZE;
 
   constructor() {
     this.load();
   }
 
-  load(): void {
+  load(pageIndex = this.pageIndex()): void {
     this.loading.set(true);
+    this.pageIndex.set(pageIndex);
 
-    this.api.list({ pageIndex: 1, pageSize: 50 }).subscribe({
+    this.api.list({ pageIndex, pageSize: this.pageSize }).subscribe({
       next: (response) => {
         this.items.set(response.items);
+        this.totalPages.set(Math.max(1, response.totalPages));
         this.loading.set(false);
       },
       error: () => {
         this.loading.set(false);
+        this.items.set([]);
+        this.totalPages.set(1);
         this.toastr.error('تعذر تحميل المعلمين.');
       },
     });
